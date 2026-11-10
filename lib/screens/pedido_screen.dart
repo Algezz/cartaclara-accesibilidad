@@ -62,7 +62,8 @@ class _PedidoScreenState extends State<PedidoScreen> {
                     ),
                     IconButton(
                       tooltip: 'Añadir uno de ${l.plato.nombre}',
-                      onPressed: () => setState(() => l.cantidad++),
+                      // Mismo límite que en la ficha del plato (1 a 9): RC-01 de la revisión cruzada.
+                      onPressed: l.cantidad < 9 ? () => setState(() => l.cantidad++) : null,
                       icon: const Icon(Icons.add),
                     ),
                     // Acción destructiva separada, con texto e icono, y con Deshacer.
