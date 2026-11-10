@@ -1,0 +1,272 @@
+import 'package:flutter/material.dart';
+
+import '../app_state.dart';
+import '../data/demo_data.dart';
+import '../navigation/routes.dart';
+import '../theme/tokens.dart';
+
+/// Estructura común de pantalla (memoria v3, 17.2): «Volver» con destino,
+/// contexto de mesa, título como encabezado y bloque inferior.
+class CcPantalla extends StatelessWidget {
+  const CcPantalla({
+    super.key,
+    required this.titulo,
+    required this.cuerpo,
+    this.volverA,
+    this.inferior,
+  });
+
+  final String titulo;
+
+  /// Texto del destino de «Volver» («Carta», «Seguir eligiendo»…). Nulo si no hay.
+  final String? volverA;
+  final List<Widget> cuerpo;
+  final Widget? inferior;
+
+  @override
+  Widget build(BuildContext context) {
+    final mesa = MesaScope.of(context).mesa;
+    final tt = Theme.of(context).textTheme;
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(CcSpace.e2, CcSpace.e2, CcSpace.e4, CcSpace.e3),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      if (volverA != null)
+                        Flexible(
+                          child: TextButton.icon(
+                            onPressed: () => Navigator.of(context).maybePop(),
+                            icon: const Icon(Icons.chevron_left),
+                            // Semántica: «Volver a Carta, botón».
+                            label: Text(volverA!, semanticsLabel: 'Volver a $volverA'),
+                          ),
+                        ),
+                      const Spacer(),
+                      if (mesa != null)
+                        Text('Mesa $mesa', style: tt.labelMedium?.copyWith(color: CcColors.texto2)),
+                    ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: CcSpace.e2),
+                    child: Semantics(
+                      header: true,
+                      namesRoute: true,
+                      child: Text(titulo, style: tt.titleLarge),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Divider(height: 1),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.all(CcSpace.e4),
+                children: cuerpo,
+              ),
+            ),
+            if (inferior != null)
+              DecoratedBox(
+                decoration: const BoxDecoration(
+                  color: CcColors.superficie,
+                  border: Border(top: BorderSide(color: CcColors.borde)),
+                ),
+                child: Padding(padding: const EdgeInsets.all(CcSpace.e4), child: inferior),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+enum TipoMensaje { exito, error, info, aviso }
+
+/// Mensaje de estado: icono + texto + borde lateral. Nunca depende solo del
+/// color; los errores empiezan por «Error:» y se anuncian como región viva.
+class MensajeEstado extends StatelessWidget {
+  const MensajeEstado({super.key, required this.tipo, required this.titulo, this.detalle, this.accion});
+
+  final TipoMensaje tipo;
+  final String titulo;
+  final String? detalle;
+  final Widget? accion;
+
+  @override
+  Widget build(BuildContext context) {
+    final (fondo, texto, borde, icono) = switch (tipo) {
+      TipoMensaje.exito => (CcColors.exitoContenedor, CcColors.sobreExitoContenedor, CcColors.exito, Icons.check_circle),
+      TipoMensaje.error => (CcColors.errorContenedor, CcColors.sobreErrorContenedor, CcColors.error, Icons.error),
+      TipoMensaje.info => (CcColors.primarioContenedor, CcColors.sobrePrimarioContenedor, CcColors.primario, Icons.info),
+      TipoMensaje.aviso => (CcColors.avisoContenedor, CcColors.aviso, CcColors.aviso, Icons.info),
+    };
+    final tt = Theme.of(context).textTheme;
+    final tituloVisible = tipo == TipoMensaje.error ? 'Error: $titulo' : titulo;
+    return Semantics(
+      liveRegion: tipo == TipoMensaje.error || tipo == TipoMensaje.exito,
+      container: true,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: CcSpace.e3),
+        padding: const EdgeInsets.all(CcSpace.e3),
+        decoration: BoxDecoration(
+          color: fondo,
+          borderRadius: BorderRadius.circular(CcRadius.s),
+          border: Border(left: BorderSide(color: borde, width: 6)),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ExcludeSemantics(child: Icon(icono, color: borde)),
+            const SizedBox(width: CcSpace.e3),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(tituloVisible, style: tt.titleSmall?.copyWith(color: texto)),
+                  if (detalle != null) Text(detalle!, style: tt.bodyMedium?.copyWith(color: texto)),
+                  if (accion != null) accion!,
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Bloque fijo de mesa (A07): mismas dos acciones, mismo orden y lugar.
+class BloqueMesa extends StatelessWidget {
+  const BloqueMesa({super.key, this.mostrarPedido = false, this.encima});
+
+  final bool mostrarPedido;
+  final Widget? encima;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = MesaScope.of(context);
+    final avisado = s.camareroAvisado;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (encima != null) ...[encima!, const SizedBox(height: CcSpace.e3)],
+        if (avisado != null)
+          MensajeEstado(
+            tipo: TipoMensaje.exito,
+            titulo: 'Camarero avisado a las ${hora(avisado)} (demostración)',
+            detalle: 'Viene a tu mesa.',
+            accion: TextButton(onPressed: s.cancelarCamarero, child: const Text('Cancelar aviso')),
+          ),
+        if (mostrarPedido && s.platosSinEnviar > 0) ...[
+          FilledButton(
+            onPressed: () => Navigator.of(context).pushNamed(Rutas.pedido),
+            child: Row(
+              children: [
+                const Icon(Icons.shopping_cart),
+                const SizedBox(width: CcSpace.e2),
+                Expanded(child: Text('Revisar y enviar mi pedido · ${s.platosSinEnviar} sin enviar')),
+                Text(euros(s.totalSinEnviar)),
+              ],
+            ),
+          ),
+          const SizedBox(height: CcSpace.e3),
+        ],
+        Semantics(
+          container: true,
+          explicitChildNodes: true,
+          label: 'Acciones de la mesa',
+          child: Wrap(
+            spacing: CcSpace.e3,
+            runSpacing: CcSpace.e3,
+            children: [
+              _AccionMesa(
+                icono: avisado == null ? Icons.notifications : Icons.check,
+                texto: avisado == null ? 'Llamar al camarero' : 'Camarero avisado (${hora(avisado)})',
+                onPressed: s.avisarCamarero,
+              ),
+              _AccionMesa(
+                icono: s.cuentaPedida == null ? Icons.receipt_long : Icons.check,
+                texto: s.cuentaPedida == null ? 'Pedir la cuenta' : 'Cuenta pedida',
+                onPressed: () {
+                  s.pedirCuenta();
+                  Navigator.of(context).pushNamed(Rutas.cuenta);
+                },
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _AccionMesa extends StatelessWidget {
+  const _AccionMesa({required this.icono, required this.texto, required this.onPressed});
+  final IconData icono;
+  final String texto;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, c) {
+      // Dos columnas en pantallas normales; una por fila si el texto crece.
+      final ancho = MediaQuery.textScalerOf(context).scale(16) > 24 ? c.maxWidth : (c.maxWidth - CcSpace.e3) / 2;
+      return SizedBox(
+        width: ancho,
+        child: OutlinedButton.icon(
+          style: OutlinedButton.styleFrom(minimumSize: const Size(CcTarget.minimo, CcTarget.principal)),
+          onPressed: onPressed,
+          icon: Icon(icono),
+          label: Text(texto, textAlign: TextAlign.center),
+        ),
+      );
+    });
+  }
+}
+
+/// Indicador de fase del pedido (A09): texto, no solo color.
+class FasesPedido extends StatelessWidget {
+  const FasesPedido({super.key, required this.actual});
+  final int actual;
+
+  @override
+  Widget build(BuildContext context) {
+    const fases = ['Preparar pedido', 'Revisar y confirmar', 'Resultado'];
+    return Semantics(
+      label: 'Fase $actual de 3: ${fases[actual - 1]}',
+      excludeSemantics: true,
+      child: Row(
+        children: [
+          for (var i = 1; i <= 3; i++)
+            Expanded(
+              child: Container(
+                margin: const EdgeInsets.only(right: CcSpace.e1),
+                padding: const EdgeInsets.all(CcSpace.e2),
+                decoration: BoxDecoration(
+                  color: i == actual ? CcColors.primario : CcColors.superficie,
+                  border: Border.all(color: i == actual ? CcColors.primario : CcColors.borde),
+                  borderRadius: BorderRadius.circular(CcRadius.s),
+                ),
+                child: Text(
+                  '${i < actual ? 'Hecho · ' : ''}$i ${fases[i - 1]}',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: i == actual ? FontWeight.w700 : FontWeight.w400,
+                    color: i == actual ? CcColors.sobrePrimario : CcColors.texto2,
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
