@@ -1,0 +1,47 @@
+import 'package:flutter/material.dart';
+
+import '../app_state.dart';
+import '../data/demo_data.dart';
+import '../widgets/cc_widgets.dart';
+import '../theme/tokens.dart';
+
+/// P3 · Filtro de alérgenos a pantalla completa (RF03). Widgets estándar:
+/// [CheckboxListTile] ya expone nombre, rol «casilla» y estado marcado.
+class FiltroScreen extends StatefulWidget {
+  const FiltroScreen({super.key});
+
+  @override
+  State<FiltroScreen> createState() => _FiltroScreenState();
+}
+
+class _FiltroScreenState extends State<FiltroScreen> {
+  late final Set<String> _borrador = {...MesaScope.of(context).filtro};
+
+  @override
+  Widget build(BuildContext context) {
+    final n = carta.where((p) => p.cumple(_borrador)).length;
+    return CcPantalla(
+      titulo: 'Filtrar por alérgenos',
+      volverA: 'Carta (sin cambios)',
+      cuerpo: [
+        const Text('Marca lo que no puedes tomar. Se ocultarán los platos que lo contengan, los que '
+            'puedan tener trazas (pequeñas cantidades que pasan al plato en la cocina) y los que no tengan información.'),
+        const SizedBox(height: CcSpace.e3),
+        for (final a in alergenos)
+          CheckboxListTile(
+            value: _borrador.contains(a),
+            onChanged: (v) => setState(() => v! ? _borrador.add(a) : _borrador.remove(a)),
+            title: Text(a),
+            controlAffinity: ListTileControlAffinity.leading,
+          ),
+      ],
+      inferior: FilledButton(
+        onPressed: () {
+          MesaScope.of(context).aplicarFiltro(_borrador);
+          Navigator.of(context).pop();
+        },
+        child: Text('Mostrar $n platos'),
+      ),
+    );
+  }
+}

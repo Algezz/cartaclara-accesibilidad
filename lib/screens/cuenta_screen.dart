@@ -1,0 +1,53 @@
+import 'package:flutter/material.dart';
+
+import '../app_state.dart';
+import '../data/demo_data.dart';
+import '../navigation/routes.dart';
+import '../theme/tokens.dart';
+import '../widgets/cc_widgets.dart';
+
+/// P7 · Cuenta: total primero y aviso de platos sin enviar (RF09, RF10, PN-01).
+class CuentaScreen extends StatelessWidget {
+  const CuentaScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = MesaScope.of(context);
+    final tt = Theme.of(context).textTheme;
+    return CcPantalla(
+      titulo: 'Cuenta',
+      volverA: 'Volver',
+      cuerpo: [
+        if (s.platosSinEnviar > 0) ...[
+          MensajeEstado(
+            tipo: TipoMensaje.aviso,
+            titulo: 'Tienes ${s.platosSinEnviar} plato(s) sin enviar a cocina',
+            detalle: 'No están en la cuenta.',
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pushReplacementNamed(Rutas.pedido),
+            child: const Text('Revisar y enviar mi pedido'),
+          ),
+        ],
+        if (s.cuentaPedida != null)
+          MensajeEstado(
+            tipo: TipoMensaje.exito,
+            titulo: 'Cuenta pedida a las ${hora(s.cuentaPedida!)} (demostración)',
+            detalle: 'El camarero te la traerá a la mesa.',
+            accion: TextButton(onPressed: s.cancelarCuenta, child: const Text('Cancelar solicitud')),
+          ),
+        if (s.enviados.isEmpty)
+          const MensajeEstado(tipo: TipoMensaje.info, titulo: 'Todavía no has enviado ningún pedido',
+              detalle: 'La cuenta aparecerá aquí cuando lo hagas.')
+        else ...[
+          const SizedBox(height: CcSpace.e3),
+          Text('Total: ${euros(s.totalCuenta)}', style: tt.headlineSmall),
+          for (final l in s.enviados)
+            ListTile(title: Text('${l.cantidad} × ${l.plato.nombre}'), trailing: Text(euros(l.importe))),
+        ],
+        Text('El pago se hace con el camarero. No se cobra en la app.', style: tt.bodySmall),
+      ],
+      inferior: const BloqueMesa(),
+    );
+  }
+}
