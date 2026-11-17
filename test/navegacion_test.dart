@@ -80,4 +80,49 @@ void main() {
     expect(find.textContaining('Camarero avisado a las'), findsOneWidget);
     expect(find.byType(Scaffold), findsOneWidget);
   });
+
+  testWidgets('R2: si el envío falla, el pedido se conserva y se puede reintentar', (t) async {
+    await pantallaMovil(t);
+    final s = mesaDePrueba(conPedido: true)..simularFallo = true;
+    await t.pumpWidget(CartaClaraApp(estado: s, rutaInicial: Rutas.pedido));
+    await t.pumpAndSettle();
+    await pulsar(t, find.textContaining('Enviar pedido a cocina'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Error: no se ha podido enviar'), findsOneWidget);
+    expect(find.text('Mi pedido'), findsOneWidget); // no cambia de pantalla
+    expect(s.platosSinEnviar, 2);
+    await pulsar(t, find.textContaining('Reintentar el envío'));
+    await t.pumpAndSettle();
+    expect(find.text('Pedido enviado'), findsOneWidget);
+    expect(s.enviados.length, 2);
+  });
+
+  testWidgets('R2 completo: carta → plato → pedido → envío', (t) async {
+    await pantallaMovil(t);
+    final s = mesaDePrueba();
+    await t.pumpWidget(CartaClaraApp(estado: s, rutaInicial: Rutas.carta));
+    await pulsar(t, find.text('Croquetas caseras (6 uds.)'));
+    await t.pumpAndSettle();
+    await pulsar(t, find.byTooltip('Añadir uno'));
+    await t.pump();
+    await pulsar(t, find.textContaining('Añadir al pedido'));
+    await t.pumpAndSettle();
+    await pulsar(t, find.textContaining('Revisar y enviar mi pedido'));
+    await t.pumpAndSettle();
+    await pulsar(t, find.textContaining('Enviar pedido a cocina'));
+    await t.pumpAndSettle();
+    expect(find.text('Pedido enviado'), findsOneWidget);
+    expect(s.totalCuenta, 1800);
+  });
+
+  testWidgets('R3 completo: con pedido enviado, la cuenta queda pedida', (t) async {
+    await pantallaMovil(t);
+    final s = mesaDePrueba(conPedido: true)..enviar();
+    await t.pumpWidget(CartaClaraApp(estado: s, rutaInicial: Rutas.carta));
+    await pulsar(t, find.text('Pedir la cuenta'));
+    await t.pumpAndSettle();
+    expect(s.cuentaPedida, isNotNull);
+    expect(find.textContaining('Cuenta pedida a las'), findsOneWidget);
+    expect(find.text('Total: 27,00 €'), findsOneWidget);
+  });
 }

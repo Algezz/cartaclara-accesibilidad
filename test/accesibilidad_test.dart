@@ -33,17 +33,25 @@ void main() {
     });
   }
 
-  testWidgets('La carta sigue siendo operable con texto al 200 %', (t) async {
-    t.view.physicalSize = const Size(1080, 2400);
-    t.view.devicePixelRatio = 3;
-    t.platformDispatcher.textScaleFactorTestValue = 2.0;
-    addTearDown(t.view.reset);
-    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
-    await t.pumpWidget(CartaClaraApp(estado: mesaDePrueba(conPedido: true), rutaInicial: Rutas.carta));
-    await t.pumpAndSettle();
-    expect(t.takeException(), isNull);
-    expect(find.text('Llamar al camarero'), findsOneWidget);
-  });
+  for (final ruta in [...pantallas.keys, Rutas.envio]) {
+    testWidgets('$ruta sigue siendo operable con texto al 200 %', (t) async {
+      t.view.physicalSize = const Size(1080, 2340);
+      t.view.devicePixelRatio = 3;
+      t.platformDispatcher.textScaleFactorTestValue = 2.0;
+      addTearDown(t.view.reset);
+      addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+      final s = mesaDePrueba(conPedido: true)..avisarCamarero();
+      await t.pumpWidget(CartaClaraApp(estado: s, rutaInicial: ruta));
+      await t.pumpAndSettle();
+      // Sin desbordamientos y con las acciones principales alcanzables.
+      expect(t.takeException(), isNull);
+      if (ruta != Rutas.acceso && ruta != Rutas.filtro) {
+        await t.scrollUntilVisible(find.text('Pedir la cuenta'), 200,
+            scrollable: find.byType(Scrollable).last);
+        expect(find.text('Pedir la cuenta'), findsOneWidget);
+      }
+    });
+  }
 
   test('La paleta cumple los umbrales medidos', () {
     double ratio(Color a, Color b) {
