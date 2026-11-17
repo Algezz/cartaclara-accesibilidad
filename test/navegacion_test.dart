@@ -11,10 +11,18 @@ Future<void> pantallaMovil(WidgetTester t) async {
 }
 
 Future<void> pulsar(WidgetTester t, Finder f) async {
+  // La lista crea sus elementos al desplazarse: si aún no existe, se busca bajando.
+  if (f.evaluate().isEmpty) {
+    await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
+  }
   await t.ensureVisible(f);
   await t.pumpAndSettle();
   await t.tap(f);
 }
+
+/// El botón, no el texto de ayuda que también lo menciona (PN-05).
+Finder boton(String texto) =>
+    find.descendant(of: find.byType(FilledButton), matching: find.textContaining(texto));
 
 void main() {
   testWidgets('P1 → P2: el código erróneo muestra el error y conserva el texto', (t) async {
@@ -86,12 +94,12 @@ void main() {
     final s = mesaDePrueba(conPedido: true)..simularFallo = true;
     await t.pumpWidget(CartaClaraApp(estado: s, rutaInicial: Rutas.pedido));
     await t.pumpAndSettle();
-    await pulsar(t, find.textContaining('Enviar pedido a cocina'));
+    await pulsar(t, boton('Enviar pedido a cocina'));
     await t.pumpAndSettle();
     expect(find.textContaining('Error: no se ha podido enviar'), findsOneWidget);
     expect(find.text('Mi pedido'), findsOneWidget); // no cambia de pantalla
     expect(s.platosSinEnviar, 2);
-    await pulsar(t, find.textContaining('Reintentar el envío'));
+    await pulsar(t, boton('Reintentar el envío'));
     await t.pumpAndSettle();
     expect(find.text('Pedido enviado'), findsOneWidget);
     expect(s.enviados.length, 2);
@@ -109,7 +117,7 @@ void main() {
     await t.pumpAndSettle();
     await pulsar(t, find.textContaining('Revisar y enviar mi pedido'));
     await t.pumpAndSettle();
-    await pulsar(t, find.textContaining('Enviar pedido a cocina'));
+    await pulsar(t, boton('Enviar pedido a cocina'));
     await t.pumpAndSettle();
     expect(find.text('Pedido enviado'), findsOneWidget);
     expect(s.totalCuenta, 1800);
