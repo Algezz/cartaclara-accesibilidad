@@ -14,7 +14,13 @@ roja y jugosa por dentro · opción · sin marcar
 rosada por dentro · opción · sin marcar
 12. Muy hecha
 sin rosa por dentro · opción · sin marcar
-13. Añadir al pedido · 18,00 € · botón
-14. Acciones de la mesa
-15. Llamar al camarero · botón
-16. Pedir la cuenta · botón
+13. Acompañamiento (opcional) · encabezado
+14. Sin extras · opción · marcada
+15. Patatas fritas
+más 1,50 € · opción · sin marcar
+16. Ensalada
+más 1,50 € · opción · sin marcar
+17. Añadir al pedido · 18,00 € · botón
+18. Acciones de la mesa
+19. Llamar al camarero · botón
+20. Pedir la cuenta · botón

@@ -33,10 +33,19 @@ class _PlatoScreenState extends State<PlatoScreen> {
   late String _acompanamiento = widget.editar?.acompanamiento ?? _sinExtras; // Opcional: «Sin extras».
   late int _cantidad = widget.editar?.cantidad ?? 1;
   bool _faltaPunto = false;
+  final _claveError = GlobalKey();
 
   void _confirmar(Plato p) {
     if (p.pideElPunto && _punto == null) {
       setState(() => _faltaPunto = true);
+      // El botón está abajo y el error junto a las opciones: se desplaza hasta
+      // él para que se vea y se construya (si no, TalkBack no lo lee).
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final c = _claveError.currentContext;
+        if (c != null && c.mounted) {
+          Scrollable.ensureVisible(c, duration: const Duration(milliseconds: 250));
+        }
+      });
       return;
     }
     final s = MesaScope.of(context);
@@ -79,7 +88,10 @@ class _PlatoScreenState extends State<PlatoScreen> {
               detalle: 'Este plato no se puede añadir al pedido. Pregunta al camarero por alternativas.'),
         if (p.pideElPunto && !p.agotado) ...[
           const SizedBox(height: CcSpace.e4),
-          Semantics(header: true, child: Text('Punto de la carne (obligatorio: elige uno)', style: tt.titleMedium)),
+          Semantics(
+              key: _claveError, // se desplaza hasta aquí: encabezado y error debajo
+              header: true,
+              child: Text('Punto de la carne (obligatorio: elige uno)', style: tt.titleMedium)),
           if (_faltaPunto)
             const MensajeEstado(tipo: TipoMensaje.error, titulo: 'falta elegir el punto de la carne.',
                 detalle: 'Elige una opción para poder añadir el plato.'),

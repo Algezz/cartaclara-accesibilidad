@@ -56,7 +56,6 @@ class _CartaScreenState extends State<CartaScreen> {
             detalle: 'Sin: ${s.filtro.join(', ').toLowerCase()}. Se ocultan también los platos con posibles trazas o sin información.',
             accion: TextButton(onPressed: () => s.aplicarFiltro({}), child: const Text('Quitar filtros')),
           ),
-        if (_aviso != null) MensajeEstado(tipo: TipoMensaje.exito, titulo: _aviso!),
         if (visibles.isEmpty)
           const MensajeEstado(tipo: TipoMensaje.aviso, anunciar: true, titulo: 'Ningún plato cumple todos los filtros',
               detalle: 'Quita algún alérgeno o pregunta al camarero.'),
@@ -69,7 +68,12 @@ class _CartaScreenState extends State<CartaScreen> {
             for (final p in visibles.where((p) => p.seccion == sec)) _FilaPlato(plato: p, onTap: () => _abrirPlato(p.id)),
           ],
       ],
-      inferior: const BloqueMesa(mostrarPedido: true),
+      // El resultado va en el bloque fijo: dentro de la lista quedaba fuera de
+      // la pantalla si la carta estaba desplazada, y TalkBack no lo leía.
+      inferior: BloqueMesa(
+        mostrarPedido: true,
+        encima: _aviso == null ? null : MensajeEstado(tipo: TipoMensaje.exito, titulo: _aviso!),
+      ),
     );
   }
 }

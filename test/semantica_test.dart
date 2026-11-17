@@ -245,4 +245,56 @@ void main() {
     expect(orden.firstWhere((l) => l.contains('Croquetas')), contains('1 × 9,00\u00A0€'));
     h.dispose();
   });
+
+  // ---- Fase 3: en el emulador, con la lista desplazada, los mensajes quedaban fuera ----
+
+  testWidgets('P2: con la carta desplazada, «Añadido al pedido» se ve en el bloque fijo', (t) async {
+    pantallaMovil(t);
+    final h = t.ensureSemantics();
+    await t.pumpWidget(CartaClaraApp(estado: mesaDePrueba(), rutaInicial: Rutas.carta));
+    await t.pumpAndSettle();
+    final agua = find.text('Agua mineral 50 cl');
+    await t.scrollUntilVisible(agua, 300, scrollable: find.byType(Scrollable).first);
+    await t.tap(agua);
+    await t.pumpAndSettle();
+    await t.tap(find.textContaining('Añadir al pedido'));
+    await t.pumpAndSettle();
+    final aviso = find.textContaining('Añadido al pedido: 1 × Agua mineral');
+    expect(aviso.hitTestable(), findsOneWidget); // en pantalla, no oculto arriba
+    expect(enRegionViva(t.getSemantics(aviso)), isTrue);
+    h.dispose();
+  });
+
+  testWidgets('P4: el error del punto se desplaza a la vista aunque se pulse desde abajo', (t) async {
+    pantallaMovil(t);
+    final h = t.ensureSemantics();
+    await t.pumpWidget(CartaClaraApp(estado: mesaDePrueba(), rutaInicial: Rutas.plato));
+    await t.pumpAndSettle();
+    await t.scrollUntilVisible(find.text('Cantidad'), 300, scrollable: find.byType(Scrollable).first);
+    await t.tap(find.textContaining('Añadir al pedido'));
+    await t.pumpAndSettle();
+    final error = find.textContaining('Error: falta elegir el punto');
+    expect(error.hitTestable(), findsOneWidget);
+    expect(enRegionViva(t.getSemantics(error)), isTrue);
+    h.dispose();
+  });
+
+  testWidgets('P5 al 200 %: «Eliminado» y «Deshacer» se ven junto al botón de envío', (t) async {
+    pantallaMovil(t, escalaTexto: 2.0);
+    final h = t.ensureSemantics();
+    final s = mesaDePrueba(conPedido: true);
+    await t.pumpWidget(CartaClaraApp(estado: s, rutaInicial: Rutas.pedido));
+    await t.pumpAndSettle();
+    final eliminar = find.bySemanticsLabel('Eliminar Entrecot de ternera');
+    await t.scrollUntilVisible(eliminar, 300, scrollable: find.byType(Scrollable).first);
+    await t.ensureVisible(eliminar); // entero, no asomando bajo el bloque inferior
+    await t.pumpAndSettle();
+    await t.tap(eliminar);
+    await t.pumpAndSettle();
+    expect(find.text('Eliminado: Entrecot de ternera').hitTestable(), findsOneWidget);
+    await t.tap(find.text('Deshacer'));
+    await t.pumpAndSettle();
+    expect(s.pedido.length, 2);
+    h.dispose();
+  });
 }

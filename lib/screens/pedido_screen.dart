@@ -51,25 +51,6 @@ class _PedidoScreenState extends State<PedidoScreen> {
       volverA: 'Seguir eligiendo',
       cuerpo: [
         const FasesPedido(actual: 2),
-        if (_enviando)
-          const MensajeEstado(tipo: TipoMensaje.info, anunciar: true, titulo: 'Enviando el pedido a cocina…'),
-        if (_falloEnvio)
-          const MensajeEstado(
-            tipo: TipoMensaje.error,
-            titulo: 'no se ha podido enviar el pedido.',
-            detalle: 'No se ha perdido nada: tu pedido sigue guardado. Comprueba la conexión y vuelve a intentarlo.',
-          ),
-        if (_guardado != null) MensajeEstado(tipo: TipoMensaje.exito, titulo: _guardado!),
-        if (_eliminado != null)
-          MensajeEstado(
-            tipo: TipoMensaje.info,
-            anunciar: true,
-            titulo: 'Eliminado: ${_eliminado!.$2.plato.nombre}',
-            accion: TextButton(
-              onPressed: () => setState(() { s.recuperar(_eliminado!.$1, _eliminado!.$2); _eliminado = null; }),
-              child: const Text('Deshacer'),
-            ),
-          ),
         if (s.pedido.isEmpty) const MensajeEstado(tipo: TipoMensaje.info, titulo: 'Tu pedido está vacío'),
         for (final (i, l) in s.pedido.indexed)
           Card(
@@ -136,10 +117,35 @@ class _PedidoScreenState extends State<PedidoScreen> {
               'Al enviarlo llega a cocina y después puedes seguir pidiendo.', style: tt.bodySmall),
         ],
       ],
+      // Los mensajes de resultado van en el bloque fijo, junto al botón que los
+      // provoca: dentro de la lista quedaban fuera de la pantalla si estaba
+      // desplazada y TalkBack no los leía (comprobado en el emulador).
       inferior: BloqueMesa(
-        encima: s.pedido.isEmpty
-            ? null
-            : FilledButton(
+        encima: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (_enviando)
+              const MensajeEstado(tipo: TipoMensaje.info, anunciar: true, titulo: 'Enviando el pedido a cocina…'),
+            if (_falloEnvio)
+              const MensajeEstado(
+                tipo: TipoMensaje.error,
+                titulo: 'no se ha podido enviar el pedido.',
+                detalle: 'No se ha perdido nada: tu pedido sigue guardado. Comprueba la conexión y vuelve a intentarlo.',
+              ),
+            if (_guardado != null) MensajeEstado(tipo: TipoMensaje.exito, titulo: _guardado!),
+            if (_eliminado != null)
+              MensajeEstado(
+                tipo: TipoMensaje.info,
+                anunciar: true,
+                titulo: 'Eliminado: ${_eliminado!.$2.plato.nombre}',
+                accion: TextButton(
+                  onPressed: () => setState(() { s.recuperar(_eliminado!.$1, _eliminado!.$2); _eliminado = null; }),
+                  child: const Text('Deshacer'),
+                ),
+              ),
+            if (s.pedido.isNotEmpty)
+              FilledButton(
                 onPressed: _enviando ? null : () => _enviar(s),
                 child: _enviando
                     ? const Row(mainAxisSize: MainAxisSize.min, children: [
@@ -152,6 +158,8 @@ class _PedidoScreenState extends State<PedidoScreen> {
                       ])
                     : Text(_falloEnvio ? 'Reintentar el envío · $total' : 'Enviar pedido a cocina · $total'),
               ),
+          ],
+        ),
       ),
     );
   }
