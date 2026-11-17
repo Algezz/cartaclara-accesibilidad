@@ -5,28 +5,63 @@ import '../data/demo_data.dart';
 import '../theme/tokens.dart';
 import '../widgets/cc_widgets.dart';
 
-/// P4 · Plato: detalle y configuración (RF02, RF04).
+/// P4 · Plato: detalle y configuración (RF02, RF04). Con [editar] cambia las
+/// opciones de una línea de Mi pedido (RF05).
+///
+/// Al salir devuelve a la pantalla anterior el mensaje de resultado, que esta
+/// muestra y anuncia («Añadido al pedido…», «Cambios guardados…»).
 class PlatoScreen extends StatefulWidget {
-  const PlatoScreen({super.key, required this.platoId});
+  const PlatoScreen({super.key, required this.platoId, this.editar});
   final int platoId;
+  final LineaPedido? editar;
 
   @override
   State<PlatoScreen> createState() => _PlatoScreenState();
 }
 
 class _PlatoScreenState extends State<PlatoScreen> {
-  static const _puntos = ['Poco hecha', 'Al punto', 'Muy hecha'];
-  String? _punto; // Obligatoria sin preselección (A09).
-  int _cantidad = 1;
+  // Términos de cocina explicados (A09).
+  static const _puntos = {
+    'Poco hecha': 'roja y jugosa por dentro',
+    'Al punto': 'rosada por dentro',
+    'Muy hecha': 'sin rosa por dentro',
+  };
+  static const _sinExtras = 'Sin extras';
+  static const _acompanamientos = [_sinExtras, 'Patatas fritas', 'Ensalada'];
+
+  late String? _punto = widget.editar?.punto; // Obligatoria sin preselección (A09).
+  late String _acompanamiento = widget.editar?.acompanamiento ?? _sinExtras; // Opcional: «Sin extras».
+  late int _cantidad = widget.editar?.cantidad ?? 1;
   bool _faltaPunto = false;
+
+  void _confirmar(Plato p) {
+    if (p.pideElPunto && _punto == null) {
+      setState(() => _faltaPunto = true);
+      return;
+    }
+    final s = MesaScope.of(context);
+    final acomp = p.pideElPunto && _acompanamiento != _sinExtras ? _acompanamiento : null;
+    final String mensaje;
+    if (widget.editar case final l?) {
+      s.actualizar(l, cantidad: _cantidad, punto: _punto, acompanamiento: acomp);
+      mensaje = 'Cambios guardados: $_cantidad × ${p.nombre}';
+    } else {
+      s.anadir(LineaPedido(plato: p, cantidad: _cantidad, punto: _punto, acompanamiento: acomp));
+      mensaje = 'Añadido al pedido: $_cantidad × ${p.nombre}. Tu pedido: ${s.platosSinEnviar} plato(s), '
+          '${euros(s.totalSinEnviar)}. Aún no se ha enviado.';
+    }
+    Navigator.of(context).pop(mensaje);
+  }
 
   @override
   Widget build(BuildContext context) {
     final p = platoPorId(widget.platoId);
     final tt = Theme.of(context).textTheme;
+    final unitario = p.precioCentimos + (p.pideElPunto && _acompanamiento != _sinExtras ? suplementoAcompanamiento : 0);
+    final accion = widget.editar == null ? 'Añadir al pedido' : 'Guardar cambios';
     return CcPantalla(
       titulo: p.nombre,
-      volverA: 'Carta',
+      volverA: widget.editar == null ? 'Carta' : 'Mi pedido',
       cuerpo: [
         const FasesPedido(actual: 1),
         const SizedBox(height: CcSpace.e3),
@@ -35,6 +70,10 @@ class _PlatoScreenState extends State<PlatoScreen> {
         const SizedBox(height: CcSpace.e4),
         Semantics(header: true, child: Text('Alérgenos', style: tt.titleMedium)),
         Text('${p.textoAlergenos}.'),
+        // «Trazas» se explica donde aparece (PN-03 de la semana 3).
+        if (p.trazas.isNotEmpty)
+          Text('Trazas: pequeñas cantidades que pueden pasar al plato en la cocina. Si tienes alergia, evítalas.',
+              style: tt.bodySmall),
         if (p.agotado)
           const MensajeEstado(tipo: TipoMensaje.aviso, titulo: 'Agotado hoy',
               detalle: 'Este plato no se puede añadir al pedido. Pregunta al camarero por alternativas.'),
@@ -48,7 +87,26 @@ class _PlatoScreenState extends State<PlatoScreen> {
             groupValue: _punto,
             onChanged: (v) => setState(() { _punto = v; _faltaPunto = false; }),
             child: Column(
-              children: [for (final o in _puntos) RadioListTile<String>(value: o, title: Text(o))],
+              children: [
+                for (final MapEntry(key: o, value: explicacion) in _puntos.entries)
+                  RadioListTile<String>(value: o, title: Text(o), subtitle: Text(explicacion)),
+              ],
+            ),
+          ),
+          const SizedBox(height: CcSpace.e4),
+          Semantics(header: true, child: Text('Acompañamiento (opcional)', style: tt.titleMedium)),
+          RadioGroup<String>(
+            groupValue: _acompanamiento,
+            onChanged: (v) => setState(() => _acompanamiento = v!),
+            child: Column(
+              children: [
+                for (final o in _acompanamientos)
+                  RadioListTile<String>(
+                    value: o,
+                    title: Text(o),
+                    subtitle: o == _sinExtras ? null : Text('más ${euros(suplementoAcompanamiento)}'),
+                  ),
+              ],
             ),
           ),
         ],
@@ -57,8 +115,9 @@ class _PlatoScreenState extends State<PlatoScreen> {
           Semantics(header: true, child: Text('Cantidad', style: tt.titleMedium)),
           Row(
             children: [
+              // El nombre del plato va en el nombre accesible (memoria v4, apartado 23).
               IconButton(
-                tooltip: 'Quitar uno',
+                tooltip: 'Quitar uno de ${p.nombre}',
                 onPressed: _cantidad > 1 ? () => setState(() => _cantidad--) : null,
                 icon: const Icon(Icons.remove),
               ),
@@ -67,7 +126,7 @@ class _PlatoScreenState extends State<PlatoScreen> {
                   child: Text('$_cantidad', style: tt.headlineSmall)),
               const SizedBox(width: CcSpace.e4),
               IconButton(
-                tooltip: 'Añadir uno',
+                tooltip: 'Añadir uno de ${p.nombre}',
                 onPressed: _cantidad < 9 ? () => setState(() => _cantidad++) : null,
                 icon: const Icon(Icons.add),
               ),
@@ -77,17 +136,8 @@ class _PlatoScreenState extends State<PlatoScreen> {
       ],
       inferior: BloqueMesa(
         encima: FilledButton(
-          onPressed: p.agotado
-              ? null
-              : () {
-                  if (p.pideElPunto && _punto == null) {
-                    setState(() => _faltaPunto = true);
-                    return;
-                  }
-                  MesaScope.of(context).anadir(LineaPedido(plato: p, cantidad: _cantidad, punto: _punto));
-                  Navigator.of(context).pop();
-                },
-          child: Text(p.agotado ? 'No disponible' : 'Añadir al pedido · ${euros(p.precioCentimos * _cantidad)}'),
+          onPressed: p.agotado ? null : () => _confirmar(p),
+          child: Text(p.agotado ? 'No disponible' : '$accion · ${euros(unitario * _cantidad)}'),
         ),
       ),
     );

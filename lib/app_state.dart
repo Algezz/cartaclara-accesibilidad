@@ -2,20 +2,44 @@ import 'package:flutter/widgets.dart';
 
 import 'data/demo_data.dart';
 
+/// Suplemento de un acompañamiento opcional (memoria v4, RF04).
+const suplementoAcompanamiento = 150;
+
 class LineaPedido {
-  LineaPedido({required this.plato, this.cantidad = 1, this.punto});
+  LineaPedido({required this.plato, this.cantidad = 1, this.punto, this.acompanamiento});
   final Plato plato;
   int cantidad;
   String? punto;
-  int get importe => plato.precioCentimos * cantidad;
+
+  /// Nulo equivale a «Sin extras».
+  String? acompanamiento;
+  int get unitario => plato.precioCentimos + (acompanamiento == null ? 0 : suplementoAcompanamiento);
+  int get importe => unitario * cantidad;
+
+  /// Opciones elegidas en texto, para P5, P6 y P7.
+  String get opciones => [
+        if (punto != null) punto!,
+        if (acompanamiento != null) 'con ${acompanamiento!.toLowerCase()}',
+      ].join(' · ');
+}
+
+/// Un envío a cocina con su número, para confirmarlo en P6 (PN-05).
+class Envio {
+  Envio(this.numero, this.hora, this.lineas);
+  final String numero;
+  final DateTime hora;
+  final List<LineaPedido> lineas;
 }
 
 /// Estado de la mesa en memoria. Sin caducidad por inactividad (RNF-A10).
 class MesaState extends ChangeNotifier {
+  /// Hora actual; los tests la fijan para que las capturas no cambien.
+  DateTime Function() reloj = DateTime.now;
   String? mesa;
   final Set<String> filtro = {};
   final List<LineaPedido> pedido = [];
   final List<LineaPedido> enviados = [];
+  final List<Envio> envios = [];
   DateTime? camareroAvisado;
   DateTime? cuentaPedida;
 
@@ -28,6 +52,13 @@ class MesaState extends ChangeNotifier {
   void anadir(LineaPedido l) { pedido.add(l); notifyListeners(); }
   void eliminar(LineaPedido l) { pedido.remove(l); notifyListeners(); }
   void recuperar(int i, LineaPedido l) { pedido.insert(i, l); notifyListeners(); }
+  void actualizar(LineaPedido l, {required int cantidad, String? punto, String? acompanamiento}) {
+    l
+      ..cantidad = cantidad
+      ..punto = punto
+      ..acompanamiento = acompanamiento;
+    notifyListeners();
+  }
   /// Simula un fallo de conexión al enviar (para probar el mensaje de error).
   /// Se activa con `flutter run --dart-define=FALLO_ENVIO=true`.
   bool simularFallo = const bool.fromEnvironment('FALLO_ENVIO');
@@ -39,18 +70,19 @@ class MesaState extends ChangeNotifier {
       notifyListeners();
       return false;
     }
+    envios.add(Envio((42 + envios.length).toString().padLeft(4, '0'), reloj(), [...pedido]));
     enviados.addAll(pedido);
     pedido.clear();
     notifyListeners();
     return true;
   }
-  void avisarCamarero() { camareroAvisado ??= DateTime.now(); notifyListeners(); }
+  void avisarCamarero() { camareroAvisado ??= reloj(); notifyListeners(); }
   void cancelarCamarero() { camareroAvisado = null; notifyListeners(); }
 
   /// No se registra la cuenta si aún no hay pedidos enviados (PN-01, semana 3).
   bool pedirCuenta() {
     if (enviados.isEmpty) return false;
-    cuentaPedida ??= DateTime.now();
+    cuentaPedida ??= reloj();
     notifyListeners();
     return true;
   }

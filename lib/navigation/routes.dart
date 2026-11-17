@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../app_state.dart';
 import '../screens/acceso_screen.dart';
 import '../screens/carta_screen.dart';
 import '../screens/cuenta_screen.dart';
@@ -26,13 +27,18 @@ Route<dynamic> generarRuta(RouteSettings settings) {
     Rutas.acceso => const AccesoScreen(),
     Rutas.carta => const CartaScreen(),
     Rutas.filtro => const FiltroScreen(),
-    Rutas.plato => PlatoScreen(platoId: settings.arguments as int? ?? 4),
+    Rutas.plato => switch (settings.arguments) {
+        final LineaPedido l => PlatoScreen(platoId: l.plato.id, editar: l),
+        final int id => PlatoScreen(platoId: id),
+        _ => const PlatoScreen(platoId: 4),
+      },
     Rutas.pedido => const PedidoScreen(),
     Rutas.envio => const EnvioScreen(),
     Rutas.cuenta => CuentaScreen(volverA: settings.arguments as String? ?? 'Carta'),
     _ => const CartaScreen(),
   };
-  return MaterialPageRoute<void>(settings: settings, builder: (_) => pantalla);
+  // Sin tipo fijo: P4 devuelve a la pantalla anterior el mensaje de resultado.
+  return MaterialPageRoute<Object?>(settings: settings, builder: (_) => pantalla);
 }
 
 /// Nombre visible de cada pantalla, para el botón «Volver».

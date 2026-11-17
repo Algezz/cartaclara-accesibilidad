@@ -7,8 +7,22 @@ import '../theme/tokens.dart';
 import '../widgets/cc_widgets.dart';
 
 /// P2 · Carta: secciones con encabezado y alérgenos en texto (RF02, A05).
-class CartaScreen extends StatelessWidget {
+class CartaScreen extends StatefulWidget {
   const CartaScreen({super.key});
+
+  @override
+  State<CartaScreen> createState() => _CartaScreenState();
+}
+
+class _CartaScreenState extends State<CartaScreen> {
+  /// Resultado que devuelve P4 al añadir un plato (A08: se ve y se anuncia).
+  String? _aviso;
+
+  Future<void> _abrirPlato(int id) async {
+    setState(() => _aviso = null);
+    final r = await Navigator.of(context).pushNamed(Rutas.plato, arguments: id);
+    if (mounted) setState(() => _aviso = r as String?);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +41,10 @@ class CartaScreen extends StatelessWidget {
             alignment: Alignment.centerLeft,
             side: const BorderSide(color: CcColors.primario, width: 2),
           ),
-          onPressed: () => Navigator.of(context).pushNamed(Rutas.filtro),
+          onPressed: () {
+            setState(() => _aviso = null);
+            Navigator.of(context).pushNamed(Rutas.filtro);
+          },
           icon: const Icon(Icons.filter_list),
           label: Text('¿Tienes alguna alergia? Filtrar la carta por alérgenos · '
               '${s.filtro.isEmpty ? 'ningún filtro activo' : '${s.filtro.length} activos'}'),
@@ -39,13 +56,17 @@ class CartaScreen extends StatelessWidget {
             detalle: 'Sin: ${s.filtro.join(', ').toLowerCase()}. Se ocultan también los platos con posibles trazas o sin información.',
             accion: TextButton(onPressed: () => s.aplicarFiltro({}), child: const Text('Quitar filtros')),
           ),
+        if (_aviso != null) MensajeEstado(tipo: TipoMensaje.exito, titulo: _aviso!),
+        if (visibles.isEmpty)
+          const MensajeEstado(tipo: TipoMensaje.aviso, anunciar: true, titulo: 'Ningún plato cumple todos los filtros',
+              detalle: 'Quita algún alérgeno o pregunta al camarero.'),
         for (final sec in secciones)
           if (visibles.any((p) => p.seccion == sec)) ...[
             Padding(
               padding: const EdgeInsets.only(top: CcSpace.e5, bottom: CcSpace.e2),
               child: Semantics(header: true, child: Text(sec, style: tt.titleMedium)),
             ),
-            for (final p in visibles.where((p) => p.seccion == sec)) _FilaPlato(plato: p),
+            for (final p in visibles.where((p) => p.seccion == sec)) _FilaPlato(plato: p, onTap: () => _abrirPlato(p.id)),
           ],
       ],
       inferior: const BloqueMesa(mostrarPedido: true),
@@ -54,8 +75,9 @@ class CartaScreen extends StatelessWidget {
 }
 
 class _FilaPlato extends StatelessWidget {
-  const _FilaPlato({required this.plato});
+  const _FilaPlato({required this.plato, required this.onTap});
   final Plato plato;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -76,7 +98,7 @@ class _FilaPlato extends StatelessWidget {
             ),
             child: InkWell(
               borderRadius: BorderRadius.circular(CcRadius.m),
-              onTap: () => Navigator.of(context).pushNamed(Rutas.plato, arguments: plato.id),
+              onTap: onTap,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: CcTarget.principal),
                 child: Padding(
