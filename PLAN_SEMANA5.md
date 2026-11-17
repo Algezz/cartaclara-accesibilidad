@@ -80,3 +80,48 @@ Corrijo con cambios pequeños, siempre con widgets estándar antes que `Semantic
 1. **¿Se sube `android/` al repo?** El README dice que cada integrante genera las carpetas de plataforma con su Flutter para no fijar versiones de Gradle, y por eso hoy no están. Propongo generarla en local y **no subirla**, respetando esa decisión. Los integration tests y el APK se reproducen con el comando del README. Si preferís que el repo sea ejecutable sin pasos previos, la subo.
 2. **¿Solo Android o también iOS?** Tu prompt dice `--platforms=android` y el README dice `android,ios`. Propongo solo Android, porque no hay simulador de iOS instalado y VoiceOver (C01) no entra esta semana, y corregir el README.
 3. **¿Se sube `PLAN_SEMANA5.md`?** Propongo subirlo en el primer commit de la fase 0 como registro del trabajo. Si no, lo dejo fuera de git.
+
+---
+
+## Estado al pausar (17/11/2026)
+
+### Hecho
+
+| Fase | Estado | Commits clave |
+|---|---|---|
+| 0 · Entorno | Hecha. Flutter 3.47.3, emulador `Pixel_10` (Android 16, API 36) con TalkBack 16.0 instalado. `android/` se genera en local y no se sube | `9280e1b` |
+| 1 · Tests en verde | Hecha. Arreglados la cabecera al 200 %, dos tests de R2 y la fuente de los botones. Capturas golden en `test/capturas/` | `719e908` … `cc290b9` |
+| 2 · Recorridos y semántica | Hecha. 17 correcciones: RF04 acompañamiento, RF05 «Cambiar», carga «Enviando…», n.º de pedido, detalle de la cuenta, fases apiladas, textos sin cortar… Detalle en `docs/semana5/revision_fase2.md` | `aca2ed6` … `4743d79` |
+| 3 · Emulador | **A medias** (ver abajo) | Ver `git log` |
+
+Decisiones del grupo en la fase 2:
+- Implementar RF04 y RF05.
+- El fallo de envío se queda en P5. Es un cambio respecto al prototipo, que lo mostraba en P6.
+- Simular la carga del envío durante 800 ms.
+
+### Fase 3: qué hay y qué falta
+
+Hecho:
+- `integration_test/r1_test.dart`, `r2_test.dart` y `r3_test.dart`, más `comun.dart`.
+- `tool/capturas_emulador.sh <carpeta> <sufijo>`: ejecuta los integration tests con `--dart-define=CAPTURAS=true` y hace `adb exec-out screencap` en cada `CAPTURA:<nombre>`.
+- **Al 100 %:** R1, R2 y R3 pasan en el emulador. Hay 14 capturas reales en `docs/semana5/capturas_emulador/*_100.png` y la salida está en `docs/semana5/salidas/fase3_integration_100.txt`.
+- **Fallo encontrado en el emulador y corregido:**
+  - Problema: con la lista desplazada, «Añadido al pedido» (P2) y los mensajes de P5 quedaban fuera de la pantalla y sin construir, así que TalkBack no los leía (A08).
+  - Corrección: los mensajes pasan al bloque fijo inferior. En P4, el error del punto se desplaza a la vista.
+  - Tests de regresión: los tres de «Fase 3» en `test/semantica_test.dart`. Fallan con el código anterior.
+- `flutter analyze` sin avisos y 57 tests de widgets en verde.
+
+Falta:
+1. **Al 200 %:** repetir los recorridos con `font_scale 2.0`. Se cortó a medias por la pausa: R3 había pasado, R1 y R2 no llegaron a terminar. Las capturas parciales se han borrado. Comando:
+   ```bash
+   adb shell settings put system font_scale 2.0
+   tool/capturas_emulador.sh docs/semana5/capturas_emulador 200 > docs/semana5/salidas/fase3_integration_200.txt 2>&1
+   adb shell settings put system font_scale 1.0
+   ```
+   El emulador ha quedado otra vez en `font_scale 1.0`.
+2. **Árbol de P2:** volcarlo con `adb shell uiautomator dump` y compararlo con `test/salida/orden_lectura_P2_carta.txt`. Si sale vacío (un solo `FlutterView`), repetirlo en la fase 4 con TalkBack activo.
+3. **Revisión:** actualizar `docs/semana5/revision_fase2.md` con el hallazgo del emulador, hacer los commits y escribir el resumen de la fase 3.
+
+### Fases 4 y 5: sin empezar
+
+Lo que hay que comprobar con TalkBack está en la sección final de `docs/semana5/revision_fase2.md`.
