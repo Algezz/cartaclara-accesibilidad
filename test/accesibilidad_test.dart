@@ -3,6 +3,7 @@ import 'package:cartaclara/app_state.dart';
 import 'package:cartaclara/navigation/routes.dart';
 import 'package:cartaclara/theme/tokens.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Comprobaciones automáticas con la Accessibility Guideline API de Flutter
@@ -49,6 +50,22 @@ void main() {
         await t.scrollUntilVisible(find.text('Pedir la cuenta'), 200,
             scrollable: find.byType(Scrollable).last);
         expect(find.text('Pedir la cuenta'), findsOneWidget);
+      }
+    });
+  }
+
+  // Los botones se dibujaban con la fuente por defecto: su TextStyle no llevaba familia.
+  for (final ruta in [Rutas.carta, Rutas.pedido, Rutas.cuenta]) {
+    testWidgets('$ruta: todo el texto usa Atkinson Hyperlegible (19.2)', (t) async {
+      await t.pumpWidget(CartaClaraApp(estado: mesaDePrueba(conPedido: true), rutaInicial: ruta));
+      await t.pumpAndSettle();
+      final textos = t.allRenderObjects.whereType<RenderParagraph>().where((p) {
+        final familia = p.text.style?.fontFamily;
+        return familia != 'MaterialIcons'; // los iconos son glifos de su propia fuente
+      }).toList();
+      expect(textos, isNotEmpty);
+      for (final p in textos) {
+        expect(p.text.style?.fontFamily, 'AtkinsonHyperlegible', reason: p.text.toPlainText());
       }
     });
   }

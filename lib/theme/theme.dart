@@ -45,18 +45,20 @@ ThemeData buildCartaClaraTheme() {
     outlineVariant: CcColors.borde,
   );
 
+  // La familia va en cada estilo: los botones usan estos TextStyle tal cual y,
+  // sin ella, se dibujaban con la fuente por defecto (Roboto) y no con Atkinson.
   const family = 'AtkinsonHyperlegible';
   const textTheme = TextTheme(
-    headlineSmall: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, height: 1.25),
-    titleLarge: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 1.25),
-    titleMedium: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, height: 1.3),
-    titleSmall: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, height: 1.3),
-    bodyLarge: TextStyle(fontSize: 16, height: 1.4),
-    bodyMedium: TextStyle(fontSize: 16, height: 1.4),
-    bodySmall: TextStyle(fontSize: 14, height: 1.4, color: CcColors.texto2),
-    labelLarge: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-    labelMedium: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
-    labelSmall: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+    headlineSmall: TextStyle(fontFamily: family, fontSize: 26, fontWeight: FontWeight.w700, height: 1.25),
+    titleLarge: TextStyle(fontFamily: family, fontSize: 22, fontWeight: FontWeight.w700, height: 1.25),
+    titleMedium: TextStyle(fontFamily: family, fontSize: 18, fontWeight: FontWeight.w700, height: 1.3),
+    titleSmall: TextStyle(fontFamily: family, fontSize: 17, fontWeight: FontWeight.w700, height: 1.3),
+    bodyLarge: TextStyle(fontFamily: family, fontSize: 16, height: 1.4),
+    bodyMedium: TextStyle(fontFamily: family, fontSize: 16, height: 1.4),
+    bodySmall: TextStyle(fontFamily: family, fontSize: 14, height: 1.4, color: CcColors.texto2),
+    labelLarge: TextStyle(fontFamily: family, fontSize: 16, fontWeight: FontWeight.w700),
+    labelMedium: TextStyle(fontFamily: family, fontSize: 14, fontWeight: FontWeight.w700),
+    labelSmall: TextStyle(fontFamily: family, fontSize: 13, fontWeight: FontWeight.w700),
   );
 
   WidgetStateProperty<BorderSide?> lado(Color normal, double grosor) =>
@@ -135,7 +137,7 @@ ThemeData buildCartaClaraTheme() {
         padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: CcSpace.e2)),
         foregroundColor: const WidgetStatePropertyAll(CcColors.primario),
         textStyle: const WidgetStatePropertyAll(
-          TextStyle(fontSize: 16, fontWeight: FontWeight.w700, decoration: TextDecoration.underline),
+          TextStyle(fontFamily: family, fontSize: 16, fontWeight: FontWeight.w700, decoration: TextDecoration.underline),
         ),
         side: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.focused)
             ? const BorderSide(color: CcColors.foco, width: CcFocus.grosor)
@@ -155,7 +157,7 @@ ThemeData buildCartaClaraTheme() {
       fillColor: CcColors.fondo,
       contentPadding: const EdgeInsets.symmetric(horizontal: CcSpace.e4, vertical: CcSpace.e4),
       helperStyle: textTheme.bodySmall,
-      errorStyle: const TextStyle(fontSize: 14, color: CcColors.sobreErrorContenedor, fontWeight: FontWeight.w700),
+      errorStyle: const TextStyle(fontFamily: family, fontSize: 14, color: CcColors.sobreErrorContenedor, fontWeight: FontWeight.w700),
       errorMaxLines: 3,
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(CcRadius.s),
