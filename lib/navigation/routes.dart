@@ -29,8 +29,17 @@ Route<dynamic> generarRuta(RouteSettings settings) {
     Rutas.plato => PlatoScreen(platoId: settings.arguments as int? ?? 4),
     Rutas.pedido => const PedidoScreen(),
     Rutas.envio => const EnvioScreen(),
-    Rutas.cuenta => const CuentaScreen(),
+    Rutas.cuenta => CuentaScreen(volverA: settings.arguments as String? ?? 'Carta'),
     _ => const CartaScreen(),
   };
   return MaterialPageRoute<void>(settings: settings, builder: (_) => pantalla);
 }
+
+/// Nombre visible de cada pantalla, para el botón «Volver».
+String nombreDeRuta(String? ruta) => switch (ruta) {
+      Rutas.filtro => 'Filtro',
+      Rutas.plato => 'Plato',
+      Rutas.pedido => 'Mi pedido',
+      Rutas.envio => 'Pedido enviado',
+      _ => 'Carta',
+    };
