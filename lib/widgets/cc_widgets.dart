@@ -27,55 +27,67 @@ class CcPantalla extends StatelessWidget {
   Widget build(BuildContext context) {
     final mesa = MesaScope.of(context).mesa;
     final tt = Theme.of(context).textTheme;
+    // Con texto muy grande (más de 1,5×) la cabecera fija se comía la pantalla
+    // (729 de 780 px al 200 % en P3): pasa a desplazarse con el contenido.
+    final grande = MediaQuery.textScalerOf(context).scale(16) > 24;
+    final cabecera = Padding(
+      padding: grande
+          ? const EdgeInsets.only(bottom: CcSpace.e3)
+          : const EdgeInsets.fromLTRB(CcSpace.e2, CcSpace.e2, CcSpace.e4, CcSpace.e3),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Wrap y no Row con Spacer: en la fila, el botón solo tenía la mitad
+          // del ancho y partía el texto palabra a palabra; ahora, si no caben,
+          // «Mesa N» baja a la línea siguiente.
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              if (volverA != null)
+                TextButton.icon(
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  icon: const Icon(Icons.chevron_left),
+                  // Semántica: «Volver a Carta, botón».
+                  label: Text(volverA!, semanticsLabel: 'Volver a $volverA'),
+                )
+              else
+                const SizedBox.shrink(),
+              // El número de mesa se lee como valor del título (abajo).
+              // Si se deja aquí, TalkBack lo anunciaba antes que el título.
+              if (mesa != null)
+                ExcludeSemantics(
+                  child: Text('Mesa $mesa', style: tt.labelMedium?.copyWith(color: CcColors.texto2)),
+                ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.only(left: CcSpace.e2),
+            child: Semantics(
+              header: true,
+              namesRoute: true,
+              label: titulo,
+              value: mesa == null ? null : 'Mesa $mesa',
+              excludeSemantics: true,
+              child: Text(titulo, style: tt.titleLarge),
+            ),
+          ),
+        ],
+      ),
+    );
     return Scaffold(
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(CcSpace.e2, CcSpace.e2, CcSpace.e4, CcSpace.e3),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      if (volverA != null)
-                        Flexible(
-                          child: TextButton.icon(
-                            onPressed: () => Navigator.of(context).maybePop(),
-                            icon: const Icon(Icons.chevron_left),
-                            // Semántica: «Volver a Carta, botón».
-                            label: Text(volverA!, semanticsLabel: 'Volver a $volverA'),
-                          ),
-                        ),
-                      const Spacer(),
-                      // El número de mesa se lee como valor del título (abajo).
-                      // Si se deja aquí, TalkBack lo anunciaba antes que el título.
-                      if (mesa != null)
-                        ExcludeSemantics(
-                          child: Text('Mesa $mesa', style: tt.labelMedium?.copyWith(color: CcColors.texto2)),
-                        ),
-                    ],
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: CcSpace.e2),
-                    child: Semantics(
-                      header: true,
-                      namesRoute: true,
-                      label: titulo,
-                      value: mesa == null ? null : 'Mesa $mesa',
-                      excludeSemantics: true,
-                      child: Text(titulo, style: tt.titleLarge),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const Divider(height: 1),
+            if (!grande) ...[cabecera, const Divider(height: 1)],
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.all(CcSpace.e4),
-                children: cuerpo,
+                children: [
+                  if (grande) ...[cabecera, const Divider(height: 1), const SizedBox(height: CcSpace.e4)],
+                  ...cuerpo,
+                ],
               ),
             ),
             if (inferior != null)
