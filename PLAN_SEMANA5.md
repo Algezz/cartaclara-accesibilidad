@@ -92,7 +92,7 @@ Corrijo con cambios pequeños, siempre con widgets estándar antes que `Semantic
 | 0 · Entorno | Hecha. Flutter 3.47.3, emulador `Pixel_10` (Android 16, API 36) con TalkBack 16.0 instalado. `android/` se genera en local y no se sube | `9280e1b` |
 | 1 · Tests en verde | Hecha. Arreglados la cabecera al 200 %, dos tests de R2 y la fuente de los botones. Capturas golden en `test/capturas/` | `719e908` … `cc290b9` |
 | 2 · Recorridos y semántica | Hecha. 17 correcciones: RF04 acompañamiento, RF05 «Cambiar», carga «Enviando…», n.º de pedido, detalle de la cuenta, fases apiladas, textos sin cortar… Detalle en `docs/semana5/revision_fase2.md` | `aca2ed6` … `4743d79` |
-| 3 · Emulador | **A medias** (ver abajo) | Ver `git log` |
+| 3 · Emulador | Hecha (ver «Fase 3 terminada») | Ver `git log` |
 
 Decisiones del grupo en la fase 2:
 - Implementar RF04 y RF05.
@@ -125,3 +125,10 @@ Falta:
 ### Fases 4 y 5: sin empezar
 
 Lo que hay que comprobar con TalkBack está en la sección final de `docs/semana5/revision_fase2.md`.
+
+### Fase 3 terminada (17/11/2026, tras la pausa)
+
+- **Recorridos:** R1, R2 y R3 pasan en el emulador al 100 % y al 200 %, con 14 capturas reales por escala.
+- **Ajustes de los tests:** `buscar()` desplaza la lista en las dos direcciones. En R2 se comprueba la pantalla y no el título, porque al 200 % el título se desplaza con el contenido.
+- **Árbol de P2:** el volcado de `uiautomator` coincide con el orden esperado (`docs/semana5/comparacion_orden_P2.md`). Destapó que Android anunciaba «Mesa 12, Carta»; ya está corregido a «Carta, Mesa 12».
+- **Siguiente:** fase 4, TalkBack con persona.

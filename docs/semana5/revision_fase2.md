@@ -49,6 +49,16 @@ Leyenda de la columna «Prueba»:
 | 6 · Deshabilitado | Plato agotado: «No disponible». − en 1 y + en 9 | sem, cap |
 | Navegación | El fallo de envío no cambia de pantalla. «Volver» nombra el destino. La cuenta vuelve a la pantalla de origen | nav, sem «Volver nombra…» |
 
+## Fase 3: hallazgos en el emulador
+
+Emulador `Pixel_10`, Android 16 (API 36). R1, R2 y R3 en `integration_test/` pasan con `font_scale` 1.0 y 2.0. Hay 14 capturas reales por escala en `capturas_emulador/`.
+
+| # | Hallazgo | Corrección | Archivo | Prueba |
+|---|---|---|---|---|
+| 18 | Con la carta desplazada, «Añadido al pedido» quedaba arriba, fuera de la pantalla y sin construir, así que TalkBack no lo leía (A08). Lo mismo con los mensajes de P5 | Los mensajes de resultado pasan al bloque fijo inferior, junto al botón que los provoca | `carta_screen.dart`, `pedido_screen.dart` | sem «P2: con la carta desplazada…», «P5 al 200 %: «Eliminado»…»; capturas `emulador_P2_anadido_*` |
+| 19 | El error del punto (P4) quedaba arriba mientras el botón «Añadir» estaba abajo | La lista se desplaza hasta el encabezado «Punto de la carne», con el error debajo. El foco no se mueve | `plato_screen.dart` | sem «P4: el error del punto se desplaza a la vista…» |
+| 20 | Android anunciaba «Mesa 12, Carta», con la mesa delante, porque la mesa estaba en `value` y Android compone valor, etiqueta, pista | La mesa pasa a la etiqueta: «Carta, Mesa 12». El ayudante de los tests sigue el orden de Android | `cc_widgets.dart`, `test/utilidades.dart` | `comparacion_orden_P2.md`; sem «P2 Carta: el orden de lectura…» |
+
 ## Queda para comprobar con TalkBack (fase 4) o para la semana 6
 
 1. **P1:** el error forma parte del campo y además es una parada propia, así que puede oírse dos veces.
@@ -56,6 +66,10 @@ Leyenda de la columna «Prueba»:
 3. **Regiones vivas en Android 16:** comprobar que TalkBack lee «Añadido al pedido», «Enviando…», «Camarero avisado» y «Eliminado» sin mover el foco (A08).
 4. **Cambio de pantalla:** comprobar que el foco va al título (A07).
 5. **Símbolo «×»:** cómo lo lee TalkBack en «1 × Croquetas», y si los importes se leen como «euros» (K12).
-6. **P2 al 200 %:** el bloque inferior ocupa hasta el 45 % de la pantalla y de la carta solo se ve el filtro. Las dos zonas se desplazan y no se pierde nada, pero es incómodo. Se puede reducir en la semana 6.
+6. **P2 y P5 al 200 %:** el bloque inferior ocupa hasta el 45 % de la pantalla.
+   - En P2, de la carta solo se ve el filtro.
+   - En P5, con un mensaje largo (el fallo de envío), «Reintentar el envío» queda debajo del mensaje y hay que desplazar el bloque para llegar a él.
+   - No se pierde nada, porque las dos zonas se desplazan, pero la acción principal puede quedar oculta. Para la semana 6.
 7. **Iconos:** no crecen con el texto. Es un detalle visual, no bloquea nada.
 8. **P3:** no tiene «Desmarcar todo» como el prototipo. Es una función secundaria.
+9. **Capturas de P1 con error en el emulador:** sale la barra flotante del teclado del emulador. No es de la app.
