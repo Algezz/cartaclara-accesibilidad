@@ -44,9 +44,18 @@ class CuentaScreen extends StatelessWidget {
               detalle: 'La cuenta aparecerá aquí cuando lo hagas.')
         else ...[
           const SizedBox(height: CcSpace.e3),
+          // Total primero y después el detalle (RF10, B12).
           Text('Total: ${euros(s.totalCuenta)}', style: tt.headlineSmall),
+          const SizedBox(height: CcSpace.e3),
+          Semantics(header: true, child: Text('Detalle', style: tt.titleMedium)),
           for (final l in s.enviados)
-            ListTile(title: Text('${l.cantidad} × ${l.plato.nombre}'), trailing: Text(euros(l.importe))),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text('${l.cantidad} × ${l.plato.nombre}'),
+              // Cantidad, precio por unidad y opciones; el subtotal va a la derecha.
+              subtitle: Text('${l.cantidad} × ${euros(l.unitario)}${l.opciones.isEmpty ? '' : ' · ${l.opciones}'}'),
+              trailing: Text(euros(l.importe), style: tt.titleSmall),
+            ),
         ],
         Text('El pago se hace con el camarero. No se cobra en la app.', style: tt.bodySmall),
       ],
