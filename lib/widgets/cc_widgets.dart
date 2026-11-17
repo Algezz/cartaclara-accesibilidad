@@ -49,8 +49,12 @@ class CcPantalla extends StatelessWidget {
                           ),
                         ),
                       const Spacer(),
+                      // El número de mesa se lee como valor del título (abajo).
+                      // Si se deja aquí, TalkBack lo anunciaba antes que el título.
                       if (mesa != null)
-                        Text('Mesa $mesa', style: tt.labelMedium?.copyWith(color: CcColors.texto2)),
+                        ExcludeSemantics(
+                          child: Text('Mesa $mesa', style: tt.labelMedium?.copyWith(color: CcColors.texto2)),
+                        ),
                     ],
                   ),
                   Padding(
@@ -58,6 +62,9 @@ class CcPantalla extends StatelessWidget {
                     child: Semantics(
                       header: true,
                       namesRoute: true,
+                      label: titulo,
+                      value: mesa == null ? null : 'Mesa $mesa',
+                      excludeSemantics: true,
                       child: Text(titulo, style: tt.titleLarge),
                     ),
                   ),
@@ -77,7 +84,15 @@ class CcPantalla extends StatelessWidget {
                   color: CcColors.superficie,
                   border: Border(top: BorderSide(color: CcColors.borde)),
                 ),
-                child: Padding(padding: const EdgeInsets.all(CcSpace.e4), child: inferior),
+                // Con texto muy grande el bloque inferior podría tapar la carta:
+                // se limita a algo menos de la mitad de la pantalla y se desplaza.
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.45),
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(CcSpace.e4),
+                    child: inferior,
+                  ),
+                ),
               ),
           ],
         ),
@@ -91,12 +106,22 @@ enum TipoMensaje { exito, error, info, aviso }
 /// Mensaje de estado: icono + texto + borde lateral. Nunca depende solo del
 /// color; los errores empiezan por «Error:» y se anuncian como región viva.
 class MensajeEstado extends StatelessWidget {
-  const MensajeEstado({super.key, required this.tipo, required this.titulo, this.detalle, this.accion});
+  const MensajeEstado({
+    super.key,
+    required this.tipo,
+    required this.titulo,
+    this.detalle,
+    this.accion,
+    this.anunciar,
+  });
 
   final TipoMensaje tipo;
   final String titulo;
   final String? detalle;
   final Widget? accion;
+
+  /// Si TalkBack debe leerlo al aparecer. Por defecto, errores y éxitos.
+  final bool? anunciar;
 
   @override
   Widget build(BuildContext context) {
@@ -109,7 +134,7 @@ class MensajeEstado extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     final tituloVisible = tipo == TipoMensaje.error ? 'Error: $titulo' : titulo;
     return Semantics(
-      liveRegion: tipo == TipoMensaje.error || tipo == TipoMensaje.exito,
+      liveRegion: anunciar ?? (tipo == TipoMensaje.error || tipo == TipoMensaje.exito),
       container: true,
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: CcSpace.e3),
@@ -196,7 +221,10 @@ class BloqueMesa extends StatelessWidget {
                 texto: s.cuentaPedida == null ? 'Pedir la cuenta' : 'Cuenta pedida',
                 onPressed: () {
                   s.pedirCuenta();
-                  Navigator.of(context).pushNamed(Rutas.cuenta);
+                  final actual = ModalRoute.of(context)?.settings.name;
+                  if (actual == Rutas.cuenta) return; // ya estamos en la cuenta
+                  // «Volver» de la cuenta nombra la pantalla de la que se viene.
+                  Navigator.of(context).pushNamed(Rutas.cuenta, arguments: nombreDeRuta(actual));
                 },
               ),
             ],
@@ -258,7 +286,7 @@ class FasesPedido extends StatelessWidget {
                   '${i < actual ? 'Hecho · ' : ''}$i ${fases[i - 1]}',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: i == actual ? FontWeight.w700 : FontWeight.w400,
                     color: i == actual ? CcColors.sobrePrimario : CcColors.texto2,
                   ),
