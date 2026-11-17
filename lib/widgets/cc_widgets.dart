@@ -57,7 +57,7 @@ class CcPantalla extends StatelessWidget {
                 )
               else
                 const SizedBox.shrink(),
-              // El número de mesa se lee como valor del título (abajo).
+              // El número de mesa se lee con el título (abajo).
               // Si se deja aquí, TalkBack lo anunciaba antes que el título.
               if (mesa != null)
                 ExcludeSemantics(
@@ -71,8 +71,10 @@ class CcPantalla extends StatelessWidget {
             child: Semantics(
               header: true,
               namesRoute: true,
-              label: titulo,
-              value: mesa == null ? null : 'Mesa $mesa',
+              // La mesa va en la etiqueta, detrás del título. Como «value» se
+              // anunciaba antes: Android compone valor, etiqueta, pista
+              // (AccessibilityBridge.getValueLabelHint), visto en uiautomator.
+              label: mesa == null ? titulo : '$titulo, Mesa $mesa',
               excludeSemantics: true,
               child: Text(titulo, style: tt.titleLarge),
             ),

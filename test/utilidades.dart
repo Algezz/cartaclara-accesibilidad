@@ -50,9 +50,14 @@ Future<void> cargarFuentes() async {
 /// Texto que anunciaría un lector de pantalla para un nodo semántico.
 String describirNodo(SemanticsNode n) {
   final d = n.getSemanticsData();
+  // Mismo orden que Android (AccessibilityBridge.getValueLabelHint): valor,
+  // etiqueta y pista. En los campos de texto, la etiqueta va primero.
+  // ignore: deprecated_member_use
+  final campo = d.hasFlag(ui.SemanticsFlag.isTextField);
   final partes = <String>[
-    if (d.label.isNotEmpty) d.label,
+    if (campo && d.label.isNotEmpty) d.label,
     if (d.value.isNotEmpty) d.value,
+    if (!campo && d.label.isNotEmpty) d.label,
     if (d.tooltip.isNotEmpty) d.tooltip,
   ];
   if (partes.isEmpty) return '';
