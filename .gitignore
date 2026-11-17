@@ -21,3 +21,7 @@ ios/Pods/
 ios/.symlinks/
 ios/Flutter/Generated.xcconfig
 ios/Flutter/flutter_export_environment.sh
+# Carpetas de plataforma: se generan en local con flutter create (ver README)
+android/
+ios/
+.metadata
