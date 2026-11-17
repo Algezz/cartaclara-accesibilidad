@@ -42,6 +42,7 @@ void main() {
     // Detalle de un plato compatible, con precio y alérgenos en texto.
     await pulsar(t, find.text('Entrecot de ternera'));
     expect(find.text('18,00 €'), findsOneWidget);
+    await buscar(t, find.text('Sin alérgenos declarados.')); // al 200 % queda más abajo
     expect(find.text('Sin alérgenos declarados.'), findsOneWidget);
     await captura(t, 'P4_plato');
 

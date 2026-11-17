@@ -23,11 +23,21 @@ Future<MesaState> arrancar(WidgetTester t, {bool falloEnvio = false}) async {
   return s;
 }
 
-/// Pulsa un elemento; si la lista aún no lo ha construido, baja hasta él.
-Future<void> pulsar(WidgetTester t, Finder f) async {
-  if (f.evaluate().isEmpty) {
-    await t.scrollUntilVisible(f, 300, scrollable: find.byType(Scrollable).first);
+/// Busca un elemento que la lista aún no ha construido: primero bajando y, si
+/// no aparece, subiendo (al volver a una pantalla la lista puede estar desplazada).
+Future<void> buscar(WidgetTester t, Finder f) async {
+  if (f.evaluate().isNotEmpty) return;
+  final lista = find.byType(Scrollable).first;
+  try {
+    await t.scrollUntilVisible(f, 300, scrollable: lista, maxScrolls: 30);
+  } on StateError {
+    await t.scrollUntilVisible(f, -300, scrollable: lista, maxScrolls: 30);
   }
+}
+
+/// Pulsa un elemento, desplazando la lista hasta él si hace falta.
+Future<void> pulsar(WidgetTester t, Finder f) async {
+  await buscar(t, f);
   await t.ensureVisible(f);
   await t.pumpAndSettle();
   await t.tap(f);

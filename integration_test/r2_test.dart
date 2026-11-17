@@ -1,3 +1,4 @@
+import 'package:cartaclara/screens/pedido_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
@@ -33,7 +34,7 @@ void main() {
 
     // Mi pedido: cambiar el punto, eliminar y deshacer.
     await pulsar(t, boton('Revisar y enviar mi pedido'));
-    expect(find.text('Mi pedido'), findsOneWidget);
+    expect(find.byType(PedidoScreen), findsOneWidget);
     await captura(t, 'P5_pedido');
     await pulsar(t, find.text('Cambiar'));
     await pulsar(t, find.text('Muy hecha'));
@@ -49,7 +50,9 @@ void main() {
     // Envío que falla: el pedido se conserva y no se cambia de pantalla.
     await pulsar(t, boton('Enviar pedido a cocina'));
     expect(find.textContaining('Error: no se ha podido enviar el pedido'), findsOneWidget);
-    expect(find.text('Mi pedido'), findsOneWidget);
+    // Sigue en P5. Se mira la pantalla, no el título: al 200 % el título se
+    // desplaza con el contenido y, con la lista abajo, no está construido.
+    expect(find.byType(PedidoScreen), findsOneWidget);
     expect(s.platosSinEnviar, 3);
     await captura(t, 'P5_fallo_envio');
 
