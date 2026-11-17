@@ -1,0 +1,61 @@
+# Semana 5 · Fase 2: revisión de recorridos y semántica
+
+Revisión de P1–P7 frente a los puntos 1 a 6 del enunciado. Las referencias son la memoria v4 (RF01–RF10, A01–A10, apartados 19.3 y 23) y el prototipo de alta fidelidad. Base: commit `cc290b9`.
+
+Decisiones del grupo (17/11):
+- Implementar RF04 (acompañamiento) y RF05 («Cambiar»).
+- Mantener el fallo de envío en P5. Es un cambio respecto al prototipo, que lo llevaba a P6: así no se cambia de contexto y el pedido sigue a la vista.
+- Simular el estado de carga del envío.
+
+Leyenda de la columna «Prueba»:
+- `sem`: `test/semantica_test.dart`
+- `acc`: `test/accesibilidad_test.dart`
+- `nav`: `test/navegacion_test.dart`
+- `cap`: `test/capturas/`
+
+## Hallazgos y correcciones
+
+| # | Punto | Pantalla | Hallazgo | Corrección | Archivo | Prueba |
+|---|---|---|---|---|---|---|
+| 1 | 1 · Funcional | P4 | Faltaba el acompañamiento opcional con «Sin extras» por defecto (RF04) | Grupo de `RadioListTile` «Acompañamiento (opcional)», con un suplemento de 1,50 € que se suma al botón | `plato_screen.dart`, `app_state.dart` | sem «P4: el acompañamiento es opcional…» |
+| 2 | 1 · Funcional | P5 | No se podían cambiar las opciones de un plato ya añadido (RF05) | Botón «Cambiar», que abre P4 en modo edición con «Guardar cambios» y vuelve a P5 con «Cambios guardados» | `pedido_screen.dart`, `plato_screen.dart`, `routes.dart` | sem «P5: «Cambiar» nombra el plato…» |
+| 3 | 1 · Funcional | P6 | La confirmación no tenía número de pedido ni detalle de lo enviado (P6 y PN-05 de la memoria) | «Pedido n.º 0042 recibido en cocina», con la hora y las líneas enviadas | `envio_screen.dart`, `app_state.dart` | sem «P6: la confirmación lleva número…», cap `P6_envio_*` |
+| 4 | 1 · Funcional | P7 | El desglose no daba el precio por unidad (RF10) | Encabezado «Detalle» y, en cada línea, «1 × 9,00 €» con las opciones; el subtotal va a la derecha | `cuenta_screen.dart` | sem «P7: total primero y detalle…», cap `P7_cuenta_*` |
+| 5 | 2 · Semántica | P4 | «Quitar uno» y «Añadir uno» no nombraban el plato (memoria v4, apartado 23) | «Añadir uno de Entrecot de ternera». Se desactivan en 1 y en 9 | `plato_screen.dart` | sem «P4: − y + nombran el plato…» |
+| 6 | 2 · Semántica | P4 | Los términos de cocina no se explicaban (A09) | Cada punto lleva su explicación como subtítulo del `RadioListTile` («Al punto · rosada por dentro»). Se lee en el mismo nodo | `plato_screen.dart` | sem «P4: el punto de la carne explica…» |
+| 7 | 2 · Semántica | P4 | «Trazas» no se explicaba en la ficha (PN-03) | Texto explicativo cuando el plato tiene trazas | `plato_screen.dart` | Revisión manual (Tarta de queso) |
+| 8 | 2 · Semántica | P5 | «Cambiar» necesita el plato en su nombre accesible | `semanticsLabel`: «Cambiar opciones de Entrecot de ternera» | `pedido_screen.dart` | sem «P5: «Cambiar» nombra el plato…» |
+| 9 | 4 · Texto | P1 | Al 200 % la ayuda «4 cifras, por ejemplo 4821.» salía cortada con «…» | `helperMaxLines: 3` y `errorMaxLines: 5` | `acceso_screen.dart` | acc «/ sigue siendo operable con texto al 200 %», que ahora falla si hay texto cortado; cap `P1_acceso_200` |
+| 10 | 4 · Texto | P4, P5, P6 | Al 200 % las fases del pedido partían palabras («Prep / arar / pedid / o») | Con texto por encima de 1,5× las fases se apilan | `cc_widgets.dart` | acc «P4 al 200 %: las fases del pedido se apilan…», cap `P4_plato_error_200` |
+| 11 | 4 · Texto | P7 y todas | Al 200 % el importe se partía del símbolo («27,00 / €») | Espacio de no separación en `euros()` | `demo_data.dart` | cap `P7_cuenta_200` |
+| 12 | 4 · Texto | Todas | El test del 200 % solo comprobaba desbordamientos | Comprueba además que no haya texto cortado y que se cumplan `androidTapTargetGuideline` y `labeledTapTargetGuideline` con la fuente real | `accesibilidad_test.dart` | acc «… sigue siendo operable con texto al 200 %» (7 pantallas) |
+| 13 | 5 · Targets | P5 | Con «Cambiar», «Eliminar» baja de fila y quedaba a 8 px de «−». La memoria pide al menos 12 px para el destructivo | `runSpacing` de 12 px | `pedido_screen.dart` | cap `P5_pedido_100` |
+| 14 | 6 · Estados | P5 | No había estado de carga, y una doble pulsación podía reenviar | «Enviando el pedido a cocina…» en una región viva y el botón desactivado («Enviando…») durante 800 ms simulados | `pedido_screen.dart` | sem «P5: mientras se envía…» |
+| 15 | 6 · Estados | P2 | Al añadir un plato se volvía a la carta sin ninguna confirmación (A08) | P4 devuelve «Añadido al pedido: 1 × … Tu pedido: N plato(s), total. Aún no se ha enviado.» y P2 lo muestra en un mensaje de éxito que se anuncia | `plato_screen.dart`, `carta_screen.dart` | sem «P2: al añadir un plato…» |
+| 16 | 6 · Estados | P2 | Faltaba el aviso de que ningún plato cumple el filtro | Mensaje de aviso. Con los datos de demostración no se da, porque la ensalada y el agua no tienen alérgenos | `carta_screen.dart` | Sin test: no se alcanza con los datos actuales |
+| 17 | 1 · Funcional | P1, P3 | Faltaban dos textos del prototipo: «Sin cuenta ni registro…» (S01) y la nota sobre alergias graves | Textos añadidos | `acceso_screen.dart`, `filtro_screen.dart` | cap `P1_*` |
+
+## Ya correcto, sin cambios
+
+| Punto | Comprobación | Evidencia |
+|---|---|---|
+| 2 · Widget estándar | P3: `CheckboxListTile` da nombre, rol de casilla y estado sin código adicional | sem «P3 Filtro: CheckboxListTile…» |
+| 2 · Widget estándar | P1: `TextField` con `InputDecoration` incluye el error en la semántica del campo («Código de mesa, 12», con la pista «Error: El código debe tener 4 cifras…») | sem «P1: el error del código forma parte del campo» |
+| 2 · `Semantics` explícito | P2: `MergeSemantics` + `Semantics(button: true)` en la fila de plato, para una sola parada con nombre, alérgenos, precio y rol | sem «P2 Carta: cada plato es una sola parada…» |
+| 2 · `Semantics` explícito | El título lleva el número de mesa como valor (`header`, `namesRoute`). «Mesa 12» se lee una vez | sem «P2 Carta: el orden de lectura…» |
+| 3 · Orden | P2: título, filtro, secciones con sus platos, barra del pedido y acciones de mesa | `test/salida/orden_lectura_P2_carta.txt` |
+| 5 · Targets | Pautas de Android, iOS y etiquetas, más contraste, en 6 pantallas al 100 % y ahora también al 200 % | acc «Guidelines en …» |
+| 6 · Error | P1 (código), P4 (punto obligatorio) y P5 (envío) empiezan por «Error:», con icono, texto que explica cómo corregir y anuncio por región viva | cap `P1_error_*`, `P4_plato_error_*` |
+| 6 · Deshabilitado | Plato agotado: «No disponible». − en 1 y + en 9 | sem, cap |
+| Navegación | El fallo de envío no cambia de pantalla. «Volver» nombra el destino. La cuenta vuelve a la pantalla de origen | nav, sem «Volver nombra…» |
+
+## Queda para comprobar con TalkBack (fase 4) o para la semana 6
+
+1. **P1:** el error forma parte del campo y además es una parada propia, así que puede oírse dos veces.
+2. **«Acciones de la mesa»:** el grupo es una parada sin acción. Hay que ver si orienta o solo hace ruido (punto 3).
+3. **Regiones vivas en Android 16:** comprobar que TalkBack lee «Añadido al pedido», «Enviando…», «Camarero avisado» y «Eliminado» sin mover el foco (A08).
+4. **Cambio de pantalla:** comprobar que el foco va al título (A07).
+5. **Símbolo «×»:** cómo lo lee TalkBack en «1 × Croquetas», y si los importes se leen como «euros» (K12).
+6. **P2 al 200 %:** el bloque inferior ocupa hasta el 45 % de la pantalla y de la carta solo se ve el filtro. Las dos zonas se desplazan y no se pierde nada, pero es incómodo. Se puede reducir en la semana 6.
+7. **Iconos:** no crecen con el texto. Es un detalle visual, no bloquea nada.
+8. **P3:** no tiene «Desmarcar todo» como el prototipo. Es una función secundaria.

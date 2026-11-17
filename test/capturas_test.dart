@@ -21,6 +21,15 @@ void main() {
   // Ruta, si lleva pedido de prueba y acción previa a la captura.
   final casos = <String, (String, bool, Future<void> Function(WidgetTester)?)>{
     'P1_acceso': (Rutas.acceso, false, null),
+    'P1_error': (
+      Rutas.acceso,
+      false,
+      (t) async {
+        await t.enterText(find.byType(TextField), '12');
+        await t.tap(find.text('Continuar'));
+        await t.pumpAndSettle();
+      }
+    ),
     'P2_carta': (Rutas.carta, true, null),
     'P4_plato_error': (
       Rutas.plato,
@@ -31,6 +40,7 @@ void main() {
       }
     ),
     'P5_pedido': (Rutas.pedido, true, null),
+    'P6_envio': (Rutas.envio, true, null),
     'P7_cuenta': (Rutas.cuenta, true, null),
   };
 
@@ -39,7 +49,12 @@ void main() {
       final pct = (escala * 100).round();
       testWidgets('Captura $nombre al $pct %', (t) async {
         pantallaMovil(t, escalaTexto: escala);
-        await t.pumpWidget(CartaClaraApp(estado: mesaDePrueba(conPedido: conPedido), rutaInicial: ruta));
+        // P1 se ve antes de abrir la mesa: sin «Mesa 12» en la cabecera.
+        final estado = ruta == Rutas.acceso ? MesaState() : mesaDePrueba(conPedido: conPedido);
+        estado.reloj = () => DateTime(2026, 11, 17, 13, 30);
+        // P6 y P7 muestran lo enviado: el número de pedido y el desglose de la cuenta.
+        if (ruta == Rutas.envio || ruta == Rutas.cuenta) estado.enviar();
+        await t.pumpWidget(CartaClaraApp(estado: estado, rutaInicial: ruta));
         await t.pumpAndSettle();
         if (accion != null) await accion(t);
         // Sigue siendo operable: sin desbordamientos y con el bloque de mesa visible.

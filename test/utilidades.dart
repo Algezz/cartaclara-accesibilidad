@@ -98,3 +98,18 @@ void guardarTexto(String ruta, String contenido) {
     ..createSync(recursive: true)
     ..writeAsStringSync(contenido);
 }
+
+/// Si el nodo, o un antecesor, es una región viva: TalkBack la lee al cambiar.
+bool enRegionViva(SemanticsNode? n) {
+  for (; n != null; n = n.parent) {
+    // ignore: deprecated_member_use
+    if (n.getSemanticsData().hasFlag(ui.SemanticsFlag.isLiveRegion)) return true;
+  }
+  return false;
+}
+
+/// Textos que se cortan con «…» o pierden líneas.
+List<String> textosCortados(WidgetTester t) => [
+      for (final p in t.allRenderObjects.whereType<RenderParagraph>())
+        if (p.didExceedMaxLines) p.text.toPlainText(),
+    ];

@@ -111,7 +111,7 @@ void main() {
     await t.pumpWidget(CartaClaraApp(estado: s, rutaInicial: Rutas.carta));
     await pulsar(t, find.text('Croquetas caseras (6 uds.)'));
     await t.pumpAndSettle();
-    await pulsar(t, find.byTooltip('Añadir uno'));
+    await pulsar(t, find.byTooltip('Añadir uno de Croquetas caseras (6 uds.)'));
     await t.pump();
     await pulsar(t, find.textContaining('Añadir al pedido'));
     await t.pumpAndSettle();
@@ -131,6 +131,6 @@ void main() {
     await t.pumpAndSettle();
     expect(s.cuentaPedida, isNotNull);
     expect(find.textContaining('Cuenta pedida a las'), findsOneWidget);
-    expect(find.text('Total: 27,00 €'), findsOneWidget);
+    expect(find.text('Total: 27,00\u00A0€'), findsOneWidget);
   });
 }

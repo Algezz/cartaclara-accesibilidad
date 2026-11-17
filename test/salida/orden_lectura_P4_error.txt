@@ -1,18 +1,20 @@
 1. Volver a Carta · botón
 2. Entrecot de ternera, Mesa 12 · encabezado
 3. Fase 1 de 3: Preparar pedido
-4. 18,00 €
+4. 18,00 €
 5. 250 g a la plancha.
 6. Alérgenos · encabezado
 7. Sin alérgenos declarados.
 8. Punto de la carne (obligatorio: elige uno) · encabezado
 9. Error: falta elegir el punto de la carne.
 Elige una opción para poder añadir el plato.
-10. Poco hecha · opción · sin marcar
-11. Al punto · opción · sin marcar
-12. Muy hecha · opción · sin marcar
-13. Cantidad · encabezado
-14. Añadir al pedido · 18,00 € · botón
-15. Acciones de la mesa
-16. Llamar al camarero · botón
-17. Pedir la cuenta · botón
+10. Poco hecha
+roja y jugosa por dentro · opción · sin marcar
+11. Al punto
+rosada por dentro · opción · sin marcar
+12. Muy hecha
+sin rosa por dentro · opción · sin marcar
+13. Añadir al pedido · 18,00 € · botón
+14. Acciones de la mesa
+15. Llamar al camarero · botón
+16. Pedir la cuenta · botón
