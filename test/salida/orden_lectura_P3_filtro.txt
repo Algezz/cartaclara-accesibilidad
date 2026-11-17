@@ -1,0 +1,14 @@
+1. Volver a Carta (sin cambios) · botón
+2. Filtrar por alérgenos, Mesa 12 · encabezado
+3. Marca lo que no puedes tomar. Se ocultarán los platos que lo contengan, los que puedan tener trazas (pequeñas cantidades que pasan al plato en la cocina) y los que no tengan información.
+4. Gluten · casilla · marcada
+5. Crustáceos · casilla · sin marcar
+6. Huevo · casilla · sin marcar
+7. Pescado · casilla · sin marcar
+8. Cacahuete · casilla · sin marcar
+9. Soja · casilla · sin marcar
+10. Leche · casilla · sin marcar
+11. Frutos de cáscara · casilla · sin marcar
+12. Apio · casilla · sin marcar
+13. Mostaza · casilla · sin marcar
+14. Mostrar 5 platos · botón
