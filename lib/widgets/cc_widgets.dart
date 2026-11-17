@@ -40,7 +40,11 @@ class CcPantalla extends StatelessWidget {
           // Wrap y no Row con Spacer: en la fila, el botón solo tenía la mitad
           // del ancho y partía el texto palabra a palabra; ahora, si no caben,
           // «Mesa N» baja a la línea siguiente.
-          Wrap(
+          // Ancho completo: sin él, el Wrap se ajusta a su contenido y «Mesa N»
+          // no se va a la derecha.
+          SizedBox(
+            width: double.infinity,
+            child: Wrap(
             alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
@@ -60,6 +64,7 @@ class CcPantalla extends StatelessWidget {
                   child: Text('Mesa $mesa', style: tt.labelMedium?.copyWith(color: CcColors.texto2)),
                 ),
             ],
+            ),
           ),
           Padding(
             padding: const EdgeInsets.only(left: CcSpace.e2),
