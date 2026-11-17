@@ -284,34 +284,35 @@ class FasesPedido extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const fases = ['Preparar pedido', 'Revisar y confirmar', 'Resultado'];
+    // Con texto grande, tres columnas partían las palabras («Prep / arar»): se apilan.
+    final grande = MediaQuery.textScalerOf(context).scale(16) > 24;
+    final cajas = [
+      for (var i = 1; i <= 3; i++)
+        Container(
+          margin: grande ? const EdgeInsets.only(bottom: CcSpace.e1) : const EdgeInsets.only(right: CcSpace.e1),
+          padding: const EdgeInsets.all(CcSpace.e2),
+          decoration: BoxDecoration(
+            color: i == actual ? CcColors.primario : CcColors.superficie,
+            border: Border.all(color: i == actual ? CcColors.primario : CcColors.borde),
+            borderRadius: BorderRadius.circular(CcRadius.s),
+          ),
+          child: Text(
+            '${i < actual ? 'Hecho · ' : ''}$i ${fases[i - 1]}',
+            textAlign: grande ? TextAlign.start : TextAlign.center,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: i == actual ? FontWeight.w700 : FontWeight.w400,
+              color: i == actual ? CcColors.sobrePrimario : CcColors.texto2,
+            ),
+          ),
+        ),
+    ];
     return Semantics(
       label: 'Fase $actual de 3: ${fases[actual - 1]}',
       excludeSemantics: true,
-      child: Row(
-        children: [
-          for (var i = 1; i <= 3; i++)
-            Expanded(
-              child: Container(
-                margin: const EdgeInsets.only(right: CcSpace.e1),
-                padding: const EdgeInsets.all(CcSpace.e2),
-                decoration: BoxDecoration(
-                  color: i == actual ? CcColors.primario : CcColors.superficie,
-                  border: Border.all(color: i == actual ? CcColors.primario : CcColors.borde),
-                  borderRadius: BorderRadius.circular(CcRadius.s),
-                ),
-                child: Text(
-                  '${i < actual ? 'Hecho · ' : ''}$i ${fases[i - 1]}',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: i == actual ? FontWeight.w700 : FontWeight.w400,
-                    color: i == actual ? CcColors.sobrePrimario : CcColors.texto2,
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
+      child: grande
+          ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: cajas)
+          : Row(children: [for (final c in cajas) Expanded(child: c)]),
     );
   }
 }

@@ -81,6 +81,9 @@ class _AccesoScreenState extends State<AccesoScreen> {
           decoration: InputDecoration(
             labelText: 'Código de mesa',
             helperText: '4 cifras, por ejemplo 4821.',
+            // Sin límite de una línea: al 200 % la ayuda salía cortada con «…».
+            helperMaxLines: 3,
+            errorMaxLines: 5,
             counterText: '',
             errorText: _error == null ? null : 'Error: $_error',
             prefixIcon: _error == null ? null : const Icon(Icons.error, color: CcColors.error),
@@ -90,6 +93,9 @@ class _AccesoScreenState extends State<AccesoScreen> {
         FilledButton(onPressed: _continuar, child: const Text('Continuar')),
         const SizedBox(height: CcSpace.e4),
         Text('También puedes abrir la carta escaneando el QR con la cámara. No es obligatorio.',
+            style: Theme.of(context).textTheme.bodySmall),
+        const SizedBox(height: CcSpace.e2),
+        Text('Sin cuenta ni registro. Los datos se guardan solo en este móvil.',
             style: Theme.of(context).textTheme.bodySmall),
       ],
     );

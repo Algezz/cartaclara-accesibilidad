@@ -34,6 +34,9 @@ class _FiltroScreenState extends State<FiltroScreen> {
             title: Text(a),
             controlAffinity: ListTileControlAffinity.leading,
           ),
+        const SizedBox(height: CcSpace.e3),
+        Text('Información declarada por el restaurante de demostración. Si tienes una alergia grave, '
+            'confírmalo también con el personal.', style: Theme.of(context).textTheme.bodySmall),
       ],
       inferior: FilledButton(
         onPressed: () {

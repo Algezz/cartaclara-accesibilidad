@@ -46,7 +46,8 @@ class Plato {
       (conInformacion && !contiene.any(filtro.contains) && !trazas.any(filtro.contains));
 }
 
-String euros(int centimos) => '${(centimos / 100).toStringAsFixed(2).replaceAll('.', ',')} €';
+/// Espacio de no separación: el importe y «€» no se parten de línea con texto grande.
+String euros(int centimos) => '${(centimos / 100).toStringAsFixed(2).replaceAll('.', ',')}\u00A0€';
 
 const carta = <Plato>[
   Plato(id: 1, seccion: 'Entrantes', nombre: 'Ensalada de la huerta', precioCentimos: 850,
