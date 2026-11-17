@@ -16,6 +16,7 @@ class PedidoScreen extends StatefulWidget {
 
 class _PedidoScreenState extends State<PedidoScreen> {
   (int, LineaPedido)? _eliminado;
+  bool _falloEnvio = false;
 
   @override
   Widget build(BuildContext context) {
@@ -26,9 +27,16 @@ class _PedidoScreenState extends State<PedidoScreen> {
       volverA: 'Seguir eligiendo',
       cuerpo: [
         const FasesPedido(actual: 2),
+        if (_falloEnvio)
+          const MensajeEstado(
+            tipo: TipoMensaje.error,
+            titulo: 'no se ha podido enviar el pedido.',
+            detalle: 'No se ha perdido nada: tu pedido sigue guardado. Comprueba la conexión y vuelve a intentarlo.',
+          ),
         if (_eliminado != null)
           MensajeEstado(
             tipo: TipoMensaje.info,
+            anunciar: true,
             titulo: 'Eliminado: ${_eliminado!.$2.plato.nombre}',
             accion: TextButton(
               onPressed: () => setState(() { s.recuperar(_eliminado!.$1, _eliminado!.$2); _eliminado = null; }),
@@ -48,10 +56,16 @@ class _PedidoScreenState extends State<PedidoScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(children: [
-                    Expanded(child: Text('${l.cantidad} × ${l.plato.nombre}', style: tt.titleSmall)),
-                    Text(euros(l.importe), style: tt.titleSmall),
-                  ]),
+                  // Al cambiar la cantidad, TalkBack lee la línea actualizada.
+                  Semantics(
+                    liveRegion: true,
+                    label: '${l.cantidad} × ${l.plato.nombre}, ${euros(l.importe)}',
+                    excludeSemantics: true,
+                    child: Row(children: [
+                      Expanded(child: Text('${l.cantidad} × ${l.plato.nombre}', style: tt.titleSmall)),
+                      Text(euros(l.importe), style: tt.titleSmall),
+                    ]),
+                  ),
                   if (l.punto != null) Text(l.punto!, style: tt.bodySmall),
                   const SizedBox(height: CcSpace.e2),
                   Wrap(spacing: CcSpace.e3, runSpacing: CcSpace.e2, children: [
@@ -93,10 +107,15 @@ class _PedidoScreenState extends State<PedidoScreen> {
             ? null
             : FilledButton(
                 onPressed: () {
-                  s.enviar();
+                  if (!s.enviar()) {
+                    setState(() => _falloEnvio = true);
+                    return;
+                  }
                   Navigator.of(context).pushReplacementNamed(Rutas.envio);
                 },
-                child: Text('Enviar pedido a cocina · ${euros(s.totalSinEnviar)}'),
+                child: Text(_falloEnvio
+                    ? 'Reintentar el envío · ${euros(s.totalSinEnviar)}'
+                    : 'Enviar pedido a cocina · ${euros(s.totalSinEnviar)}'),
               ),
       ),
     );

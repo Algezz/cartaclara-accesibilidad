@@ -8,7 +8,10 @@ import '../widgets/cc_widgets.dart';
 
 /// P7 · Cuenta: total primero y aviso de platos sin enviar (RF09, RF10, PN-01).
 class CuentaScreen extends StatelessWidget {
-  const CuentaScreen({super.key});
+  const CuentaScreen({super.key, this.volverA = 'Carta'});
+
+  /// Pantalla a la que vuelve «Volver» (la de origen).
+  final String volverA;
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +19,7 @@ class CuentaScreen extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     return CcPantalla(
       titulo: 'Cuenta',
-      volverA: 'Volver',
+      volverA: volverA,
       cuerpo: [
         if (s.platosSinEnviar > 0) ...[
           MensajeEstado(

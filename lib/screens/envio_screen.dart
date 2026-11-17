@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import '../widgets/cc_widgets.dart';
 import '../theme/tokens.dart';
 
-/// P6 · Resultado del envío (RF06, RF07). En la semana 5 se simulará también el fallo.
+/// P6 · Resultado del envío (RF06, RF07). El fallo se muestra en P5, sin
+/// cambiar de pantalla, para no perder el pedido ni el contexto.
 class EnvioScreen extends StatelessWidget {
   const EnvioScreen({super.key});
 

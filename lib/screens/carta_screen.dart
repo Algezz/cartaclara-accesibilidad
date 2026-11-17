@@ -60,22 +60,23 @@ class _FilaPlato extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tt = Theme.of(context).textTheme;
+    // Semantics explícito: MergeSemantics por fuera del InkWell para que
+    // TalkBack tenga una sola parada con nombre, alérgenos, precio, rol de
+    // botón y la acción de abrir el plato en el mismo nodo.
     return Padding(
       padding: const EdgeInsets.only(bottom: CcSpace.e2),
-      child: Material(
-        color: plato.agotado ? CcColors.deshabilitado : CcColors.fondo,
-        shape: RoundedRectangleBorder(
-          side: const BorderSide(color: CcColors.borde),
-          borderRadius: BorderRadius.circular(CcRadius.m),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(CcRadius.m),
-          onTap: () => Navigator.of(context).pushNamed(Rutas.plato, arguments: plato.id),
-          // Semantics explícito: una sola parada para TalkBack con nombre,
-          // precio, alérgenos y estado, en lugar de tres textos sueltos.
-          child: MergeSemantics(
-            child: Semantics(
-              button: true,
+      child: MergeSemantics(
+        child: Semantics(
+          button: true,
+          child: Material(
+            color: plato.agotado ? CcColors.deshabilitado : CcColors.fondo,
+            shape: RoundedRectangleBorder(
+              side: const BorderSide(color: CcColors.borde),
+              borderRadius: BorderRadius.circular(CcRadius.m),
+            ),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(CcRadius.m),
+              onTap: () => Navigator.of(context).pushNamed(Rutas.plato, arguments: plato.id),
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: CcTarget.principal),
                 child: Padding(
