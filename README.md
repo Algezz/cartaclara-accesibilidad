@@ -7,18 +7,20 @@ Estado: **semana 5** · app funcional v1. Los tres recorridos (R1 consultar y fi
 ## Puesta en marcha
 
 ```bash
-flutter create --platforms=android,ios --org es.unileon.grupoe .   # solo la primera vez: genera android/ e ios/
+flutter create --platforms=android --org es.unileon.grupoe .   # solo la primera vez: genera android/
+rm test/widget_test.dart                                        # test del contador que añade la plantilla
 flutter pub get
 flutter analyze
-flutter test
-flutter test --update-goldens --tags capturas   # capturas al 100 % y al 200 % en test/capturas/
+flutter test                                    # todo, incluidas las capturas golden
+flutter test --exclude-tags capturas            # sin capturas (en otro equipo pueden variar unos píxeles)
+flutter test --update-goldens --tags capturas   # regenera las capturas al 100 % y al 200 % en test/capturas/
 flutter run
 flutter run --dart-define=FALLO_ENVIO=true       # simula un fallo al enviar el pedido
 ```
 
 `flutter test` deja en `test/salida/` el orden de lectura que anunciaría el lector de pantalla en P2, P3 y P4, para compararlo con TalkBack.
 
-Las carpetas de plataforma se generan con la versión de Flutter de cada integrante para no fijar versiones de Gradle/AGP distintas a las de su SDK. Código de mesa de demostración: **4821**.
+`android/` no se sube al repositorio: cada integrante la genera con su versión de Flutter para no fijar versiones de Gradle/AGP distintas a las de su SDK. Probado con Flutter 3.47.3 y un emulador con Android 16 (API 36). Las capturas golden de `test/capturas/` se generaron en macOS: en otro sistema pueden diferir en el suavizado del texto; en ese caso, usad `--exclude-tags capturas` o regeneradlas. Código de mesa de demostración: **4821**.
 
 ## Estructura
 
