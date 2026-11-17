@@ -28,7 +28,22 @@ class MesaState extends ChangeNotifier {
   void anadir(LineaPedido l) { pedido.add(l); notifyListeners(); }
   void eliminar(LineaPedido l) { pedido.remove(l); notifyListeners(); }
   void recuperar(int i, LineaPedido l) { pedido.insert(i, l); notifyListeners(); }
-  void enviar() { enviados.addAll(pedido); pedido.clear(); notifyListeners(); }
+  /// Simula un fallo de conexión al enviar (para probar el mensaje de error).
+  /// Se activa con `flutter run --dart-define=FALLO_ENVIO=true`.
+  bool simularFallo = const bool.fromEnvironment('FALLO_ENVIO');
+
+  /// Devuelve false si el envío falla. En ese caso el pedido no se pierde.
+  bool enviar() {
+    if (simularFallo) {
+      simularFallo = false; // el reintento sale bien
+      notifyListeners();
+      return false;
+    }
+    enviados.addAll(pedido);
+    pedido.clear();
+    notifyListeners();
+    return true;
+  }
   void avisarCamarero() { camareroAvisado ??= DateTime.now(); notifyListeners(); }
   void cancelarCamarero() { camareroAvisado = null; notifyListeners(); }
 
