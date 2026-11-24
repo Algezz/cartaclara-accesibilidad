@@ -77,7 +77,7 @@ class _PlatoScreenState extends State<PlatoScreen> {
         Text(euros(p.precioCentimos), style: tt.headlineSmall?.copyWith(color: CcColors.primario)),
         if (p.descripcion.isNotEmpty) Text(p.descripcion),
         const SizedBox(height: CcSpace.e4),
-        Semantics(header: true, child: Text('Alérgenos', style: tt.titleMedium)),
+        Semantics(header: true, headingLevel: 2, child: Text('Alérgenos', style: tt.titleMedium)),
         Text('${p.textoAlergenos}.'),
         // «Trazas» se explica donde aparece (PN-03 de la semana 3).
         if (p.trazas.isNotEmpty)
@@ -91,6 +91,7 @@ class _PlatoScreenState extends State<PlatoScreen> {
           Semantics(
               key: _claveError, // se desplaza hasta aquí: encabezado y error debajo
               header: true,
+              headingLevel: 2,
               child: Text('Punto de la carne (obligatorio: elige uno)', style: tt.titleMedium)),
           if (_faltaPunto)
             const MensajeEstado(tipo: TipoMensaje.error, titulo: 'falta elegir el punto de la carne.',
@@ -106,7 +107,7 @@ class _PlatoScreenState extends State<PlatoScreen> {
             ),
           ),
           const SizedBox(height: CcSpace.e4),
-          Semantics(header: true, child: Text('Acompañamiento (opcional)', style: tt.titleMedium)),
+          Semantics(header: true, headingLevel: 2, child: Text('Acompañamiento (opcional)', style: tt.titleMedium)),
           RadioGroup<String>(
             groupValue: _acompanamiento,
             onChanged: (v) => setState(() => _acompanamiento = v!),
@@ -124,7 +125,7 @@ class _PlatoScreenState extends State<PlatoScreen> {
         ],
         if (!p.agotado) ...[
           const SizedBox(height: CcSpace.e4),
-          Semantics(header: true, child: Text('Cantidad', style: tt.titleMedium)),
+          Semantics(header: true, headingLevel: 2, child: Text('Cantidad', style: tt.titleMedium)),
           Row(
             children: [
               // El nombre del plato va en el nombre accesible (memoria v4, apartado 23).

@@ -34,6 +34,5 @@ Sin alérgenos declarados
 2,00 € · botón
 16. Revisar y enviar mi pedido · 2 sin enviar
 27,00 € · botón
-17. Acciones de la mesa
-18. Llamar al camarero · botón
-19. Pedir la cuenta · botón
+17. Llamar al camarero · botón
+18. Pedir la cuenta · botón

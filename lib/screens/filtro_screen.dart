@@ -43,7 +43,9 @@ class _FiltroScreenState extends State<FiltroScreen> {
           MesaScope.of(context).aplicarFiltro(_borrador);
           Navigator.of(context).pop();
         },
-        child: Text('Mostrar $n platos'),
+        // Región viva: al marcar una casilla, TalkBack lee el nuevo recuento
+        // (antes solo decía «seleccionado», fase 4).
+        child: Semantics(liveRegion: true, child: Text('Mostrar $n platos')),
       ),
     );
   }

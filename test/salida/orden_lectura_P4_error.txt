@@ -21,6 +21,5 @@ más 1,50 € · opción · sin marcar
 16. Ensalada
 más 1,50 € · opción · sin marcar
 17. Añadir al pedido · 18,00 € · botón
-18. Acciones de la mesa
-19. Llamar al camarero · botón
-20. Pedir la cuenta · botón
+18. Llamar al camarero · botón
+19. Pedir la cuenta · botón

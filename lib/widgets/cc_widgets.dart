@@ -70,6 +70,9 @@ class CcPantalla extends StatelessWidget {
             padding: const EdgeInsets.only(left: CcSpace.e2),
             child: Semantics(
               header: true,
+              // Sin nivel, Android no lo marca como encabezado fuera de una
+              // lista (TalkBack no decía «Encabezado» en el título, fase 4).
+              headingLevel: 1,
               namesRoute: true,
               // La mesa va en la etiqueta, detrás del título. Como «value» se
               // anunciaba antes: Android compone valor, etiqueta, pista
@@ -222,10 +225,10 @@ class BloqueMesa extends StatelessWidget {
           ),
           const SizedBox(height: CcSpace.e3),
         ],
+        // Sin etiqueta de grupo: con TalkBack era una parada sin acción (fase 4).
         Semantics(
           container: true,
           explicitChildNodes: true,
-          label: 'Acciones de la mesa',
           child: Wrap(
             spacing: CcSpace.e3,
             runSpacing: CcSpace.e3,

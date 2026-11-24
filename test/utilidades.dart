@@ -61,8 +61,9 @@ String describirNodo(SemanticsNode n) {
     if (d.tooltip.isNotEmpty) d.tooltip,
   ];
   if (partes.isEmpty) return '';
+  // Android solo marca como encabezado un nodo con nivel (headingLevel > 0).
   // ignore: deprecated_member_use
-  final rol = d.hasFlag(ui.SemanticsFlag.isHeader)
+  final rol = d.hasFlag(ui.SemanticsFlag.isHeader) && d.headingLevel > 0
       ? 'encabezado'
       // ignore: deprecated_member_use
       : d.hasFlag(ui.SemanticsFlag.isInMutuallyExclusiveGroup)

@@ -9,6 +9,7 @@ Estado: **semana 5** · app funcional v1. Los tres recorridos (R1 consultar y fi
 ```bash
 flutter create --platforms=android --org es.unileon.grupoe .   # solo la primera vez: genera android/
 rm test/widget_test.dart                                        # test del contador que añade la plantilla
+sed -i '' 's/android:label="cartaclara"/android:label="CartaClara"/' android/app/src/main/AndroidManifest.xml  # nombre que anuncia TalkBack (en Linux: sed -i)
 flutter pub get
 flutter analyze
 flutter test                                    # todo, incluidas las capturas golden

@@ -47,7 +47,7 @@ class CuentaScreen extends StatelessWidget {
           // Total primero y después el detalle (RF10, B12).
           Text('Total: ${euros(s.totalCuenta)}', style: tt.headlineSmall),
           const SizedBox(height: CcSpace.e3),
-          Semantics(header: true, child: Text('Detalle', style: tt.titleMedium)),
+          Semantics(header: true, headingLevel: 2, child: Text('Detalle', style: tt.titleMedium)),
           for (final l in s.enviados)
             ListTile(
               contentPadding: EdgeInsets.zero,

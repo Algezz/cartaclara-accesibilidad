@@ -46,8 +46,11 @@ class _CartaScreenState extends State<CartaScreen> {
             Navigator.of(context).pushNamed(Rutas.filtro);
           },
           icon: const Icon(Icons.filter_list),
-          label: Text('¿Tienes alguna alergia? Filtrar la carta por alérgenos · '
-              '${s.filtro.isEmpty ? 'ningún filtro activo' : '${s.filtro.length} activos'}'),
+          label: Text('¿Tienes alguna alergia? Filtrar la carta por alérgenos · ${switch (s.filtro.length) {
+            0 => 'ningún filtro activo',
+            1 => '1 filtro activo', // antes «1 activos» (fase 4)
+            final n => '$n filtros activos',
+          }}'),
         ),
         if (s.filtro.isNotEmpty)
           MensajeEstado(
@@ -63,7 +66,7 @@ class _CartaScreenState extends State<CartaScreen> {
           if (visibles.any((p) => p.seccion == sec)) ...[
             Padding(
               padding: const EdgeInsets.only(top: CcSpace.e5, bottom: CcSpace.e2),
-              child: Semantics(header: true, child: Text(sec, style: tt.titleMedium)),
+              child: Semantics(header: true, headingLevel: 2, child: Text(sec, style: tt.titleMedium)),
             ),
             for (final p in visibles.where((p) => p.seccion == sec)) _FilaPlato(plato: p, onTap: () => _abrirPlato(p.id)),
           ],

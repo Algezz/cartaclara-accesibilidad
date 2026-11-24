@@ -297,4 +297,53 @@ void main() {
     expect(s.pedido.length, 2);
     h.dispose();
   });
+
+  // ---- Fase 4: hallazgos de la prueba con TalkBack ----
+
+  testWidgets('TalkBack: el título y las secciones tienen nivel de encabezado', (t) async {
+    pantallaMovil(t);
+    final h = t.ensureSemantics();
+    await t.pumpWidget(CartaClaraApp(estado: mesaDePrueba(), rutaInicial: Rutas.carta));
+    await t.pumpAndSettle();
+    final orden = ordenDeLectura(t);
+    expect(orden.first, 'Carta, Mesa 12 · encabezado');
+    expect(orden, contains('Entrantes · encabezado'));
+    expect(t.getSemantics(find.text('Entrantes')).getSemanticsData().headingLevel, 2);
+    h.dispose();
+  });
+
+  testWidgets('TalkBack: el bloque de mesa no añade una parada sin acción', (t) async {
+    pantallaMovil(t, altoLogico: 2400);
+    final h = t.ensureSemantics();
+    await t.pumpWidget(CartaClaraApp(estado: mesaDePrueba(), rutaInicial: Rutas.carta));
+    await t.pumpAndSettle();
+    final orden = ordenDeLectura(t);
+    expect(orden.where((l) => l.contains('Acciones de la mesa')), isEmpty);
+    expect(orden.last, 'Pedir la cuenta · botón');
+    h.dispose();
+  });
+
+  testWidgets('TalkBack: el filtro dice «1 filtro activo» y no «1 activos»', (t) async {
+    pantallaMovil(t);
+    final s = mesaDePrueba()..aplicarFiltro({'Frutos de cáscara'});
+    await t.pumpWidget(CartaClaraApp(estado: s, rutaInicial: Rutas.carta));
+    await t.pumpAndSettle();
+    expect(find.textContaining('· 1 filtro activo'), findsOneWidget);
+    s.aplicarFiltro({'Gluten', 'Leche'});
+    await t.pumpAndSettle();
+    expect(find.textContaining('· 2 filtros activos'), findsOneWidget);
+  });
+
+  testWidgets('TalkBack: en P3 el recuento «Mostrar N platos» es región viva', (t) async {
+    pantallaMovil(t, altoLogico: 2400);
+    final h = t.ensureSemantics();
+    await t.pumpWidget(CartaClaraApp(estado: mesaDePrueba(), rutaInicial: Rutas.filtro));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Frutos de cáscara'));
+    await t.pumpAndSettle();
+    final boton = find.text('Mostrar 5 platos');
+    expect(boton, findsOneWidget);
+    expect(enRegionViva(t.getSemantics(boton)), isTrue);
+    h.dispose();
+  });
 }
