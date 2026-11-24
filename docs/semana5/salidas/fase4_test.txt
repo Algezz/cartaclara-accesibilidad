@@ -1,0 +1,65 @@
+00:00 +0: loading /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart
+00:00 +0: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/accesibilidad_test.dart: (setUpAll)
+00:00 +0: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:01 +1: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:01 +2: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:01 +3: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:01 +4: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:01 +5: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:01 +6: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:01 +7: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: P3 Filtro: CheckboxListTile da nombre, rol y estado sin código extra
+00:01 +8: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P1_error al 100 %
+00:01 +9: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P1_error al 100 %
+00:01 +10: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R1: filtrar por alérgenos y volver a la carta
+00:01 +11: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R1: filtrar por alérgenos y volver a la carta
+00:01 +12: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R1: filtrar por alérgenos y volver a la carta
+00:01 +13: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R1: filtrar por alérgenos y volver a la carta
+00:01 +14: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R1: filtrar por alérgenos y volver a la carta
+00:02 +15: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R1: filtrar por alérgenos y volver a la carta
+00:02 +16: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P2_carta al 100 %
+00:02 +17: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: Volver nombra la pantalla de destino
+00:02 +18: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: Volver nombra la pantalla de destino
+00:02 +19: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: el punto obligatorio muestra un error con texto
+00:02 +20: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: el punto obligatorio muestra un error con texto
+00:02 +21: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: el punto obligatorio muestra un error con texto
+00:02 +22: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: el punto obligatorio muestra un error con texto
+00:02 +23: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: el punto obligatorio muestra un error con texto
+00:02 +24: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: el punto obligatorio muestra un error con texto
+00:02 +25: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: el punto obligatorio muestra un error con texto
+00:02 +26: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: el punto obligatorio muestra un error con texto
+00:02 +27: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: el punto obligatorio muestra un error con texto
+00:02 +28: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: P4: − y + nombran el plato y se desactivan en 1 y en 9
+00:02 +29: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: P4: − y + nombran el plato y se desactivan en 1 y en 9
+00:02 +30: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: P4: − y + nombran el plato y se desactivan en 1 y en 9
+00:02 +31: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: P4: − y + nombran el plato y se desactivan en 1 y en 9
+00:02 +32: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: P4: − y + nombran el plato y se desactivan en 1 y en 9
+00:02 +33: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: P4: − y + nombran el plato y se desactivan en 1 y en 9
+00:02 +34: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: P4: − y + nombran el plato y se desactivan en 1 y en 9
+00:02 +35: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P6_envio al 100 %
+00:03 +36: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: si el envío falla, el pedido se conserva y se puede reintentar
+00:03 +37: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: si el envío falla, el pedido se conserva y se puede reintentar
+00:03 +38: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: si el envío falla, el pedido se conserva y se puede reintentar
+00:03 +39: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: si el envío falla, el pedido se conserva y se puede reintentar
+00:03 +40: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: P2: al añadir un plato, la carta lo confirma en una región viva (A08)
+00:03 +41: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P1_acceso al 200 %
+00:03 +42: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2 completo: carta → plato → pedido → envío
+00:03 +43: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2 completo: carta → plato → pedido → envío
+00:03 +44: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2 completo: carta → plato → pedido → envío
+00:03 +45: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P2_carta al 200 %
+00:03 +46: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P2_carta al 200 %
+00:03 +47: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: P5: mientras se envía, el estado se anuncia y el botón no admite otra pulsación (F01)
+00:03 +48: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P4_plato_error al 200 %
+00:03 +49: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P4_plato_error al 200 %
+00:03 +50: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P4_plato_error al 200 %
+00:03 +51: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: P2: con la carta desplazada, «Añadido al pedido» se ve en el bloque fijo
+00:04 +52: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P5_pedido al 200 %
+00:04 +53: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: P4: el error del punto se desplaza a la vista aunque se pulse desde abajo
+00:04 +54: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P6_envio al 200 %
+00:04 +55: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P6_envio al 200 %
+00:04 +56: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: TalkBack: el título y las secciones tienen nivel de encabezado
+00:04 +57: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P7_cuenta al 200 %
+00:04 +58: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P7_cuenta al 200 %
+00:04 +59: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P7_cuenta al 200 %
+00:04 +60: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P7_cuenta al 200 %
+00:04 +61: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: (tearDownAll)
+00:04 +61: All tests passed!

@@ -59,12 +59,30 @@ Emulador `Pixel_10`, Android 16 (API 36). R1, R2 y R3 en `integration_test/` pas
 | 19 | El error del punto (P4) quedaba arriba mientras el botón «Añadir» estaba abajo | La lista se desplaza hasta el encabezado «Punto de la carne», con el error debajo. El foco no se mueve | `plato_screen.dart` | sem «P4: el error del punto se desplaza a la vista…» |
 | 20 | Android anunciaba «Mesa 12, Carta», con la mesa delante, porque la mesa estaba en `value` y Android compone valor, etiqueta, pista | La mesa pasa a la etiqueta: «Carta, Mesa 12». El ayudante de los tests sigue el orden de Android | `cc_widgets.dart`, `test/utilidades.dart` | `comparacion_orden_P2.md`; sem «P2 Carta: el orden de lectura…» |
 
+## Fase 4: prueba con TalkBack (R1)
+
+Registro completo en `registro_talkback.md`: prueba automatizada con lo que dice TalkBack sacado de `logcat` y gestos por la consola del emulador.
+
+| # | Hallazgo | Corrección | Archivo | Prueba |
+|---|---|---|---|---|
+| 21 | El título no se anunciaba como «Encabezado»: Android exige `headingLevel > 0` | `headingLevel: 1` en el título y `2` en las secciones | `cc_widgets.dart` y pantallas | sem «TalkBack: el título y las secciones…»; logcat [v4b] |
+| 22 | «Acciones de la mesa» era una parada sin acción | Quitada la etiqueta del grupo | `cc_widgets.dart` | sem «TalkBack: el bloque de mesa…»; logcat [v6] |
+| 23 | Al marcar un alérgeno no se anunciaba el recuento | Región viva en «Mostrar N platos» | `filtro_screen.dart` | sem «TalkBack: en P3 el recuento…»; logcat [v8] |
+| 24 | «1 activos» | «1 filtro activo» / «N filtros activos» | `carta_screen.dart` | sem «TalkBack: el filtro dice…»; logcat [v12] |
+| 25 | La app se anunciaba como «cartaclara» | `android:label="CartaClara"` (README) | `AndroidManifest.xml` local | logcat [v2] |
+
+Comprobado y sin problema:
+- el error de P1 se lee una sola vez;
+- la mesa va detrás del título;
+- los platos se leen en una sola parada con rol de botón;
+- las casillas dicen estado, nombre y rol.
+
 ## Queda para comprobar con TalkBack (fase 4) o para la semana 6
 
-1. **P1:** el error forma parte del campo y además es una parada propia, así que puede oírse dos veces.
-2. **«Acciones de la mesa»:** el grupo es una parada sin acción. Hay que ver si orienta o solo hace ruido (punto 3).
-3. **Regiones vivas en Android 16:** comprobar que TalkBack lee «Añadido al pedido», «Enviando…», «Camarero avisado» y «Eliminado» sin mover el foco (A08).
-4. **Cambio de pantalla:** comprobar que el foco va al título (A07).
+1. ~~**P1:** el error puede oírse dos veces~~. Comprobado en la fase 4: se oye una sola vez.
+2. ~~**«Acciones de la mesa»:**~~ era ruido. Corregido en la fase 4 (#22).
+3. **Regiones vivas en Android 16:** en R1 se comprobó que se leen el error de P1 y el recuento de P3 sin mover el foco. Quedan sin probar con TalkBack los mensajes de R2 y R3 («Añadido al pedido», «Enviando…», «Camarero avisado», «Eliminado») (A08).
+4. **Cambio de pantalla (A07):** comprobado en la fase 4. TalkBack lee el título como título de la ventana, pero el foco va al primer elemento («Volver»), no al título. Abierto (A1 de `registro_talkback.md`).
 5. **Símbolo «×»:** cómo lo lee TalkBack en «1 × Croquetas», y si los importes se leen como «euros» (K12).
 6. **P2 y P5 al 200 %:** el bloque inferior ocupa hasta el 45 % de la pantalla.
    - En P2, de la carta solo se ve el filtro.

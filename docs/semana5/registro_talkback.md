@@ -2,64 +2,78 @@
 
 Semana 5, punto 7 del enunciado. Recorrido R1: del acceso a la mesa al detalle de un plato compatible con una alergia a los frutos de cáscara.
 
+> **Cómo se hizo.** No es una prueba con persona. La hizo Claude de forma automatizada el 24/11/2026, a petición del grupo.
+>
+> - **Gestos:** se enviaron por la consola del emulador (`adb emu event mouse`). TalkBack los recibe como toques reales: en el registro aparece `GESTURE_SWIPE_RIGHT detected`. Con `adb shell input` no valía, porque esos toques se saltan TalkBack.
+> - **Lo que dice TalkBack:** sale del registro detallado de TalkBack en `logcat` (`SpeechControllerImpl: Speaking fragment text=…`) y no se ha escuchado. Por eso no se puede valorar cómo pronuncia la voz, por ejemplo si dice «euros».
+> - **Evidencia en bruto:** `docs/semana5/talkback/registro_logcat.md` y una captura por paso en `docs/semana5/talkback/paso_*.jpg`. La franja oscura de abajo en cada captura es la «salida de voz» de TalkBack.
+> - **Pendiente:** queda la prueba con una persona del grupo en un móvil real, para oír la voz y probar los gestos con el dedo.
+
 ## Datos de la prueba
 
 | Dato | Valor |
 |---|---|
-| Fecha | |
-| Persona que hace la prueba | |
-| Dispositivo | Emulador `Pixel_10` (Android Studio) |
+| Fecha | 24/11/2026 |
+| Persona que hace la prueba | Ninguna: prueba automatizada (ver arriba) |
+| Dispositivo | Emulador `Pixel_10` (Android Studio), 1080 × 2424 |
 | Android | 16 (API 36) |
-| TalkBack | 16.0.0.777931756 |
-| Idioma del sistema y voz | |
-| Velocidad de voz | |
-| App | CartaClara, commit |
-| Navegación usada | Gestos o teclado |
+| TalkBack | 16.0.0.777931756, con «Mostrar salida de voz» y registro VERBOSE |
+| Idioma del sistema y voz | Español (España). Voz de «Speech Recognition and Synthesis from Google» |
+| Velocidad de voz | Predeterminada |
+| App | CartaClara, commit `7337b2e` (antes de las correcciones de esta fase) |
+| Navegación usada | Deslizar a la derecha o izquierda, doble toque y explorar al tocar, enviados por la consola del emulador. Para escribir el código, `adb input text` |
 
-La columna «Debería anunciar» sale del orden de lectura esperado (`test/salida/orden_lectura_P*.txt`) y del volcado de Android (`comparacion_orden_P2.md`). Los roles se escriben como los suele decir TalkBack en español; pueden variar algo en la forma («botón», «encabezado», «casilla», «cuadro de edición»). Lo que importa es el nombre, el rol, el estado y el orden.
-
-Las columnas «Anuncia», «Problema» y «Corrección» se rellenan **solo** con lo que dicta la persona que hace la prueba.
+En la columna «Anuncia», cada «|» separa los fragmentos que TalkBack manda a la voz. El número entre corchetes es el paso de `registro_logcat.md`.
 
 ## Recorrido
 
-| Paso | Acción | Debería anunciar | Anuncia (dictado) | Problema | Corrección |
+| Paso | Acción | Debería anunciar | Anuncia (logcat) | Problema | Corrección |
 |---|---|---|---|---|---|
-| 1 | Abrir CartaClara | «Abrir la carta de tu mesa, encabezado». Es el título de P1 | | | |
-| 2 | Deslizar a la derecha | «Escribe el código de 4 cifras que aparece en la tarjeta de tu mesa, junto al QR.» | | | |
-| 3 | Deslizar a la derecha | «Código de mesa, cuadro de edición», con la ayuda «4 cifras, por ejemplo 4821» | | | |
-| 4 | Doble toque y escribir «12» | Las cifras al escribirlas | | | |
-| 5 | Ir a «Continuar» y activarlo | «Continuar, botón». Al activarlo, el foco vuelve al campo y se oye «Error: El código debe tener 4 cifras. Lo encontrarás en la tarjeta de la mesa, junto al QR.» | | | |
-| 6 | Deslizar desde el campo | ¿Se oye el error otra vez como elemento aparte? Es el punto 1 pendiente de la revisión | | | |
-| 7 | Borrar, escribir «4821» y «Continuar» | Cambia la pantalla: «¿Es tu mesa?, encabezado» | | | |
-| 8 | Deslizar a la derecha | «Mesa 12 · Terraza, Restaurante de demostración CartaClara». Luego «Comprueba que el número coincide…» | | | |
-| 9 | Ir a «Sí, ver la carta» y activarlo | «Sí, ver la carta, botón». Al activarlo, «Carta, Mesa 12, encabezado» y no «Mesa 12, Carta» (corregido en la fase 3) | | | |
-| 10 | Deslizar a la derecha | «¿Tienes alguna alergia? Filtrar la carta por alérgenos · ningún filtro activo, botón» | | | |
-| 11 | Activar el filtro | Cambia la pantalla: «Filtrar por alérgenos, encabezado». Antes o después, «Volver a Carta (sin cambios), botón» | | | |
-| 12 | Recorrer hasta «Frutos de cáscara» | Explicación de trazas. Luego cada alérgeno: «Gluten, casilla, no marcada»… | | | |
-| 13 | Activar «Frutos de cáscara» | «Marcada». El botón inferior cambia a «Mostrar 5 platos» | | | |
-| 14 | Ir a «Mostrar 5 platos» y activarlo | «Mostrar 5 platos, botón». Vuelve a P2 | | | |
-| 15 | Recorrer P2 | «Carta, Mesa 12, encabezado». Luego el filtro «… · 1 activos, botón» y «Mostrando 5 de 9 platos. Sin: frutos de cáscara. Se ocultan también…». Luego «Quitar filtros, botón» | | | |
-| 16 | Seguir deslizando | «Entrantes, encabezado». Después cada plato en **una sola parada**: «Ensalada de la huerta, Sin alérgenos declarados, 8,50 euros, botón». No deben aparecer la ensalada de queso, el arroz, la tarta ni el brownie | | | |
-| 17 | Navegar por encabezados (control de lectura «Encabezados») | Salta entre «Carta», «Entrantes», «Principales» y «Bebidas» | | | |
-| 18 | Llegar al final de la carta | «Acciones de la mesa» (¿parada sin acción?, punto 2 pendiente). Luego «Llamar al camarero, botón» y «Pedir la cuenta, botón» | | | |
-| 19 | Volver a «Entrecot de ternera» y activarlo | «Entrecot de ternera, Sin alérgenos declarados, 18,00 euros, botón». Cambia la pantalla: «Entrecot de ternera, Mesa 12, encabezado» | | | |
-| 20 | Recorrer P4 | «Fase 1 de 3: Preparar pedido». Luego «18,00 €» (¿dice «euros»?), «250 g a la plancha.», «Alérgenos, encabezado» y «Sin alérgenos declarados.» | | | |
-| 21 | Volver a la carta | «Volver a Carta, botón» o el gesto atrás. El filtro sigue activo | | | |
+| 1 | Abrir CartaClara | «Abrir la carta de tu mesa, encabezado» | «cartaclara» [1] | La app se anuncia en minúsculas, con el nombre que puso `flutter create`. El título no se lee al abrir | `android:label="CartaClara"` en el manifiesto. Verificado: «CartaClara» [v2] |
+| 2 | Deslizar a la derecha | Instrucciones | «Escribe el código de 4 cifras que aparece en la tarjeta de tu mesa, junto al QR.» [2] | — | — |
+| 3 | Deslizar a la derecha | «Código de mesa, cuadro de edición», con ayuda | «Cuadro de edición, \| Código de mesa \| 3 de 9» [3] y luego «Toca dos veces para editar texto» [4] | La ayuda «4 cifras, por ejemplo 4821.» es una parada aparte [4] | Ninguna (menor) |
+| 4 | Doble toque y escribir «12» | Las cifras | «Mostrando Teclado numérico \| 12» [7] | — | — |
+| 5 | Ir a «Continuar» y activarlo | «Continuar, botón». Luego el error | «Continuar \| Botón, 5 de 9 \| Toca dos veces para activar» [10]. Al activarlo: «Error: El código debe tener 4 cifras. Lo encontrarás en la tarjeta de la mesa, junto al QR.» [11] | — El error se anuncia sin mover el foco (A08) | — |
+| 6 | Desde el campo, ¿se repite el error? | Error una sola vez | Hacia atrás: «Continuar…» [15], «Error: El código debe tener 4 cifras…» [16], «Editando, \| 12 \| Cuadro de edición, \| Código de mesa,» [17] | No se repite: el error es una parada propia y el campo no lo vuelve a leer | Cerrado el punto 1 pendiente de la revisión |
+| 7 | Borrar, escribir «4821» y «Continuar» | «¿Es tu mesa?, encabezado» | «¿Es tu mesa? \| Fuera de la lista» [21] | — | — |
+| 8 | Deslizar a la derecha | «Mesa 12 · Terraza, Restaurante de demostración CartaClara» | «Mesa 12 · Terraza / Restaurante de demostración CartaClara» [22c] y «Comprueba que el número coincide con el de la tarjeta de tu mesa.» [23] | — | — |
+| 9 | Activar «Sí, ver la carta» | «Sí, ver la carta, botón». Luego «Carta, Mesa 12, encabezado» | «Sí, ver la carta \| Botón, 4 de 6» [24]. Al activarlo: «Carta, Mesa 12 \| ¿Tienes alguna alergia? Filtrar la carta por alérgenos · ningún filtro activo» [26] | El título va delante de la mesa (corrección de la fase 3 confirmada). Leído al navegar: «Carta, Mesa 12», **sin «Encabezado»** [46] | `headingLevel: 1` en el título. Verificado: «Carta, Mesa 12 \| Encabezado» [v4b] |
+| 10 | Deslizar a la derecha | Botón del filtro | El foco ya estaba en el filtro al entrar [26]: «¿Tienes alguna alergia? …ningún filtro activo \| Botón \| Toca dos veces para activar» [45] | — | — |
+| 11 | Activar el filtro | «Filtrar por alérgenos, encabezado» y «Volver a Carta (sin cambios), botón» | «Filtrar por alérgenos, Mesa 12 \| Volver a Carta (sin cambios) \| Botón \| Toca dos veces para activar» [48]. Al navegar, el título también sin «Encabezado» [49] | El foco va a «Volver», no al título (A07) | Título como encabezado: corregido con el paso 9. El foco en «Volver» queda abierto |
+| 12 | Recorrer hasta «Frutos de cáscara» | Explicación de trazas y las casillas | «Marca lo que no puedes tomar… (pequeñas cantidades que pasan al plato en la cocina)…» [50], «no seleccionado, \| Gluten \| Casilla de verificación \| Toca dos veces para alternar» [51] y «…Frutos de cáscara…» [52] | — | — |
+| 13 | Activar «Frutos de cáscara» | «Marcada». El botón cambia a «Mostrar 5 platos» | «seleccionado» [53] | El nuevo recuento no se anuncia | `liveRegion` en el texto del botón. Verificado: «Mostrar 5 platos \| Botón \| seleccionado» [v8] |
+| 14 | Activar «Mostrar 5 platos» | «Mostrar 5 platos, botón». Vuelve a P2 | «Mostrar 5 platos \| Botón \| Toca dos veces para activar» [54] | — | — |
+| 15 | Recorrer P2 | Título, filtro con estado, «Mostrando 5 de 9…» y «Quitar filtros» | «Carta, Mesa 12 \| ¿Tienes alguna alergia? … · **1 activos** \| Botón \| ¿Tienes alguna alergia? … · 1 activos» [56], «Mostrando 5 de 9 platos / Sin: frutos de cáscara. Se ocultan también…» [57] y «Quitar filtros \| Botón…» [58] | «1 activos» no concuerda. Además, la etiqueta del botón se lee dos veces al volver | «1 filtro activo» / «N filtros activos». Verificado [v12, v13]. La lectura doble queda abierta |
+| 16 | Seguir deslizando | «Entrantes, encabezado» y cada plato en una sola parada, sin la ensalada de queso, el arroz, la tarta ni el brownie | «Entrantes \| Encabezado» [59], «Ensalada de la huerta / Sin alérgenos declarados / 8,50 € \| Botón \| Toca dos veces para activar» [60], «Croquetas…» [61], «Principales \| Encabezado» [62] y «Entrecot de ternera…» [63]. No aparecen los platos ocultos | — | — |
+| 17 | Navegar por encabezados | Salta entre «Carta» y las secciones | No probado con el control de lectura. Las secciones dicen «Encabezado» [27, 31, 37, 40]. El título no, hasta la corrección [v4b] | Ver el paso 9 | Ver el paso 9 |
+| 18 | Final de la carta (sin filtro) | «Llamar al camarero» y «Pedir la cuenta» | «Agua mineral 50 cl… \| Botón…» [41], «**Acciones de la mesa**» [42], «Llamar al camarero \| Botón…» [43] y «Pedir la cuenta \| Botón…» [44] | «Acciones de la mesa» es una parada sin rol ni acción (ruido, punto 3) | Quitada la etiqueta del grupo. Verificado: antes de «Llamar al camarero» ya no aparece [v6] |
+| 19 | Activar «Entrecot de ternera» | Plato y luego «Entrecot de ternera, Mesa 12, encabezado» | «Entrecot de ternera / Sin alérgenos declarados / 18,00 € \| Botón…» [63]. Al activarlo: «Entrecot de ternera, Mesa 12 \| Volver a Carta \| Botón…» [64] | Igual que en el paso 11: foco en «Volver». El título sin «Encabezado» [65] | Ver los pasos 9 y 11 |
+| 20 | Recorrer P4 | Fase, precio, descripción, «Alérgenos, encabezado» y alérgenos | «Fase 1 de 3: Preparar pedido» [66], «18,00 €» [67], «250 g a la plancha.» [68], «Alérgenos \| Encabezado» [69] y «Sin alérgenos declarados.» [70] | No se puede saber si la voz dice «euros» (no se escuchó) | Abierto (K12) |
+| 21 | Volver a la carta | Vuelve a P2 con el filtro activo | «Carta, Mesa 12 \| Entrecot de ternera / … / 18,00 € \| Botón \| Entrecot de ternera / … / 18,00 €» [71] | El foco vuelve al plato, bien, pero se lee dos veces | Abierto |
 
-## Comprobaciones generales (anotar sí/no y lo que se oiga)
+## Comprobaciones generales
 
-| # | Comprobación | Resultado (dictado) |
+| # | Comprobación | Resultado (logcat) |
 |---|---|---|
-| G1 | Al cambiar de pantalla, ¿el foco va al título o a «Volver»? (A07) | |
-| G2 | ¿Hay algún elemento que no diga qué es o qué hace? (A01) | |
-| G3 | ¿Algún icono o decoración que se lea y sobre? (punto 3) | |
-| G4 | ¿Los importes se entienden («8,50 euros»)? (K12) | |
-| G5 | ¿Algún paso que no se pueda hacer sin ver la pantalla? | |
+| G1 | Al cambiar de pantalla, ¿el foco va al título o a «Volver»? (A07) | TalkBack lee el título de la pantalla y deja el foco en el primer elemento: «Volver…» en P3 y P4 [48, 64] y el filtro en P2 [26]. **No va al título**, como decía la memoria v4 (A07), pero el título siempre se oye |
+| G2 | ¿Algún elemento que no diga qué es o qué hace? (A01) | «Acciones de la mesa» [42]: corregido. Todos los botones, casillas y el campo dicen su rol |
+| G3 | ¿Algún icono o decoración que se lea y sobre? (punto 3) | No se leyó ningún icono. Ruido encontrado: «Acciones de la mesa» (corregido) y la lectura doble al volver a una pantalla (abierto) |
+| G4 | ¿Los importes se entienden («8,50 euros»)? (K12) | TalkBack manda «8,50 €» a la voz. Cómo lo pronuncia no se ha podido comprobar |
+| G5 | ¿Algún paso que no se pueda hacer sin ver la pantalla? | Ninguno: R1 se completó solo con gestos de TalkBack |
 
 ## Problemas encontrados y correcciones
 
-Se rellena después de la prueba, con lo que se haya dictado.
-
 | # | Paso | Problema | Gravedad | Corrección hecha | Archivo y test |
 |---|---|---|---|---|---|
-| | | | | | |
+| T1 | 9, 11, 19 | El título de cada pantalla no se anunciaba como «Encabezado». Android solo marca un nodo como encabezado si tiene `headingLevel > 0` (`BaseRoleConfigurator.configureHeading`). Las secciones lo decían porque están dentro de una lista | Media | `headingLevel: 1` en el título y `2` en las secciones | `cc_widgets.dart` y pantallas. Test sem «TalkBack: el título y las secciones tienen nivel de encabezado». El ayudante `describirNodo` exige ahora el nivel |
+| T2 | 18 | «Acciones de la mesa» era una parada sin rol ni acción | Baja | Sin etiqueta de grupo | `cc_widgets.dart`. Test sem «TalkBack: el bloque de mesa no añade una parada sin acción» |
+| T3 | 13 | Al marcar un alérgeno no se anunciaba cuántos platos quedan | Media | Región viva en «Mostrar N platos» | `filtro_screen.dart`. Test sem «TalkBack: en P3 el recuento… es región viva» |
+| T4 | 15 | «1 activos» | Baja | «1 filtro activo» / «N filtros activos» | `carta_screen.dart`. Test sem «TalkBack: el filtro dice «1 filtro activo»…» |
+| T5 | 1 | La app se anunciaba como «cartaclara» | Baja | `android:label="CartaClara"`. `android/` no está en el repo: el README lo indica tras `flutter create` | Manifiesto local y README. Sin test automático |
+| A1 | 11, 19 | El foco va a «Volver» y no al título al cambiar de pantalla (A07) | Baja | **Abierto** (semana 6). El título se oye siempre como título de la ventana | — |
+| A2 | 15, 21 | Al volver a una pantalla, el elemento con foco se lee dos veces | Baja | **Abierto** (semana 6) | — |
+| A3 | 20 | Pronunciación de los importes («€» o «euros») | Baja | **Abierto**: hay que comprobarlo de oído con una persona | — |
+
+Artefactos de la prueba, que no son de la app:
+- En el paso 64, TalkBack deletreó «Volver a Carta» al revés: es un efecto de los toques inyectados durante la transición de pantalla.
+- Avisos del sistema: el motor de voz [65] y el permiso de notificaciones de TalkBack, que se denegó.
