@@ -58,7 +58,7 @@ ThemeData buildCartaClaraTheme() {
     bodySmall: TextStyle(fontFamily: family, fontSize: 14, height: 1.4, color: CcColors.texto2),
     labelLarge: TextStyle(fontFamily: family, fontSize: 16, fontWeight: FontWeight.w700),
     labelMedium: TextStyle(fontFamily: family, fontSize: 14, fontWeight: FontWeight.w700),
-    labelSmall: TextStyle(fontFamily: family, fontSize: 13, fontWeight: FontWeight.w700),
+    labelSmall: TextStyle(fontFamily: family, fontSize: 14, fontWeight: FontWeight.w700),
   );
 
   WidgetStateProperty<BorderSide?> lado(Color normal, double grosor) =>

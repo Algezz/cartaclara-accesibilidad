@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../app_state.dart';
 import '../data/demo_data.dart';
@@ -236,7 +237,12 @@ class BloqueMesa extends StatelessWidget {
               _AccionMesa(
                 icono: avisado == null ? Icons.notifications : Icons.check,
                 texto: avisado == null ? 'Llamar al camarero' : 'Camarero avisado (${hora(avisado)})',
-                onPressed: s.avisarCamarero,
+                onPressed: () {
+                  // Vibración como tercer canal (texto, anuncio y tacto): en un
+                  // local ruidoso el sonido no basta (PN-04). Solo el primer aviso.
+                  if (avisado == null) HapticFeedback.mediumImpact();
+                  s.avisarCamarero();
+                },
               ),
               _AccionMesa(
                 icono: s.cuentaPedida == null ? Icons.receipt_long : Icons.check,

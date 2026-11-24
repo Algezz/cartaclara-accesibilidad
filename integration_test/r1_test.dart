@@ -34,7 +34,7 @@ void main() {
     await pulsar(t, find.text('Frutos de cáscara'));
     await captura(t, 'P3_filtro');
     await pulsar(t, find.textContaining('Mostrar'));
-    expect(find.textContaining('Mostrando 5 de 9 platos'), findsOneWidget);
+    expect(find.textContaining('Mostrando 7 de 12 platos'), findsOneWidget);
     expect(find.text('Ensalada de queso de cabra'), findsNothing);
     expect(find.text('Arroz del día'), findsNothing);
     await captura(t, 'P2_carta_filtrada');

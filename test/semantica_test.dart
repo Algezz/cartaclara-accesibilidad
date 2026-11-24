@@ -253,13 +253,15 @@ void main() {
     final h = t.ensureSemantics();
     await t.pumpWidget(CartaClaraApp(estado: mesaDePrueba(), rutaInicial: Rutas.carta));
     await t.pumpAndSettle();
-    final agua = find.text('Agua mineral 50 cl');
-    await t.scrollUntilVisible(agua, 300, scrollable: find.byType(Scrollable).first);
-    await t.tap(agua);
+    final ultimo = find.text('Refresco de cola'); // último plato de la carta
+    await t.scrollUntilVisible(ultimo, 300, scrollable: find.byType(Scrollable).first);
+    await t.ensureVisible(ultimo);
+    await t.pumpAndSettle();
+    await t.tap(ultimo);
     await t.pumpAndSettle();
     await t.tap(find.textContaining('Añadir al pedido'));
     await t.pumpAndSettle();
-    final aviso = find.textContaining('Añadido al pedido: 1 × Agua mineral');
+    final aviso = find.textContaining('Añadido al pedido: 1 × Refresco de cola');
     expect(aviso.hitTestable(), findsOneWidget); // en pantalla, no oculto arriba
     expect(enRegionViva(t.getSemantics(aviso)), isTrue);
     h.dispose();
@@ -341,7 +343,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('Frutos de cáscara'));
     await t.pumpAndSettle();
-    final boton = find.text('Mostrar 5 platos');
+    final boton = find.text('Mostrar 7 platos');
     expect(boton, findsOneWidget);
     expect(enRegionViva(t.getSemantics(boton)), isTrue);
     h.dispose();

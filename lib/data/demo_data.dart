@@ -1,4 +1,5 @@
-/// Datos de demostración de la carta (sin backend; semana 4).
+/// Datos de demostración de la carta (sin backend): los 12 platos del prototipo
+/// de alta fidelidad (array DISHES), con los mismos alérgenos, trazas y agotados.
 library;
 
 const alergenos = <String>[
@@ -60,13 +61,19 @@ const carta = <Plato>[
       descripcion: '250 g a la plancha.', pideElPunto: true),
   Plato(id: 5, seccion: 'Principales', nombre: 'Merluza a la gallega', precioCentimos: 1600,
       descripcion: 'Con patata cocida y pimentón.', contiene: ['Pescado']),
+  Plato(id: 6, seccion: 'Principales', nombre: 'Hamburguesa CartaClara', precioCentimos: 1350,
+      descripcion: 'Pan brioche, ternera y queso.', contiene: ['Gluten', 'Leche', 'Huevo', 'Sésamo'],
+      trazas: ['Frutos de cáscara'], pideElPunto: true),
   Plato(id: 7, seccion: 'Principales', nombre: 'Arroz del día', precioCentimos: 1400,
       descripcion: 'Consulta el arroz de hoy al camarero.', conInformacion: false),
   Plato(id: 8, seccion: 'Postres', nombre: 'Tarta de queso', precioCentimos: 600,
       descripcion: 'Con base de galleta.', contiene: ['Leche', 'Huevo', 'Gluten'], trazas: ['Frutos de cáscara']),
+  Plato(id: 9, seccion: 'Postres', nombre: 'Fruta de temporada', precioCentimos: 450,
+      descripcion: 'Según disponibilidad.'),
   Plato(id: 10, seccion: 'Postres', nombre: 'Brownie', precioCentimos: 650, descripcion: 'Con nueces.',
       contiene: ['Gluten', 'Huevo', 'Leche', 'Frutos de cáscara'], agotado: true),
   Plato(id: 11, seccion: 'Bebidas', nombre: 'Agua mineral 50 cl', precioCentimos: 200),
+  Plato(id: 12, seccion: 'Bebidas', nombre: 'Refresco de cola', precioCentimos: 280),
 ];
 
 Plato platoPorId(int id) => carta.firstWhere((p) => p.id == id);

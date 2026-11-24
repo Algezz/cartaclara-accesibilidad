@@ -11,4 +11,4 @@
 11. Frutos de cáscara · casilla · sin marcar
 12. Apio · casilla · sin marcar
 13. Mostaza · casilla · sin marcar
-14. Mostrar 5 platos · botón
+14. Mostrar 7 platos · botón
