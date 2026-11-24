@@ -10,7 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'utilidades.dart';
 
 /// La app coincide con lo que dicen la memoria v4 y el prototipo de alta
-/// fidelidad (ajustes de cierre de la semana 5, «Prompt_Claude_Code_ajustes_memoria.md»).
+/// fidelidad (ajustes de cierre de la semana 5).
 void main() {
   test('1 · La carta tiene los 12 platos del prototipo', () {
     expect(carta.length, 12);
