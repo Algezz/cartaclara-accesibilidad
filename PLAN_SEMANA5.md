@@ -89,9 +89,9 @@ Corrijo con cambios pequeños, siempre con widgets estándar antes que `Semantic
 
 | Fase | Estado | Commits clave |
 |---|---|---|
-| 0 · Entorno | Hecha. Flutter 3.47.3, emulador `Pixel_10` (Android 16, API 36) con TalkBack 16.0 instalado. `android/` se genera en local y no se sube | `9280e1b` |
-| 1 · Tests en verde | Hecha. Arreglados la cabecera al 200 %, dos tests de R2 y la fuente de los botones. Capturas golden en `test/capturas/` | `719e908` … `cc290b9` |
-| 2 · Recorridos y semántica | Hecha. 17 correcciones: RF04 acompañamiento, RF05 «Cambiar», carga «Enviando…», n.º de pedido, detalle de la cuenta, fases apiladas, textos sin cortar… Detalle en `docs/semana5/revision_fase2.md` | `aca2ed6` … `4743d79` |
+| 0 · Entorno | Hecha. Flutter 3.47.3, emulador `Pixel_10` (Android 16, API 36) con TalkBack 16.0 instalado. `android/` se genera en local y no se sube | `cd3f832` |
+| 1 · Tests en verde | Hecha. Arreglados la cabecera al 200 %, dos tests de R2 y la fuente de los botones. Capturas golden en `test/capturas/` | `813e1a1` … `49a5632` |
+| 2 · Recorridos y semántica | Hecha. 17 correcciones: RF04 acompañamiento, RF05 «Cambiar», carga «Enviando…», n.º de pedido, detalle de la cuenta, fases apiladas, textos sin cortar… Detalle en `docs/semana5/revision_fase2.md` | `8a85468` … `51ed1e9` |
 | 3 · Emulador | Hecha (ver «Fase 3 terminada») | Ver `git log` |
 
 Decisiones del grupo en la fase 2:

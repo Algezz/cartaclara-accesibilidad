@@ -20,7 +20,7 @@ Semana 5, punto 7 del enunciado. Recorrido R1: del acceso a la mesa al detalle d
 | TalkBack | 16.0.0.777931756, con «Mostrar salida de voz» y registro VERBOSE |
 | Idioma del sistema y voz | Español (España). Voz de «Speech Recognition and Synthesis from Google» |
 | Velocidad de voz | Predeterminada |
-| App | CartaClara, commit `7337b2e` (antes de las correcciones de esta fase) |
+| App | CartaClara, commit `2bd422e` (antes de las correcciones de esta fase) |
 | Navegación usada | Deslizar a la derecha o izquierda, doble toque y explorar al tocar, enviados por la consola del emulador. Para escribir el código, `adb input text` |
 
 En la columna «Anuncia», cada «|» separa los fragmentos que TalkBack manda a la voz. El número entre corchetes es el paso de `registro_logcat.md`.

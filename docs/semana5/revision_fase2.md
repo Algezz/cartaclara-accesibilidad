@@ -1,6 +1,6 @@
 # Semana 5 · Fase 2: revisión de recorridos y semántica
 
-Revisión de P1–P7 frente a los puntos 1 a 6 del enunciado. Las referencias son la memoria v4 (RF01–RF10, A01–A10, apartados 19.3 y 23) y el prototipo de alta fidelidad. Base: commit `cc290b9`.
+Revisión de P1–P7 frente a los puntos 1 a 6 del enunciado. Las referencias son la memoria v4 (RF01–RF10, A01–A10, apartados 19.3 y 23) y el prototipo de alta fidelidad. Base: commit `49a5632`.
 
 Decisiones del grupo (17/11):
 - Implementar RF04 (acompañamiento) y RF05 («Cambiar»).
