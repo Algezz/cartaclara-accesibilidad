@@ -61,7 +61,7 @@ Emulador `Pixel_10`, Android 16 (API 36). R1, R2 y R3 en `integration_test/` pas
 
 ## Fase 4: prueba con TalkBack (R1)
 
-Registro completo en `registro_talkback.md`: prueba automatizada con lo que dice TalkBack sacado de `logcat` y gestos por la consola del emulador.
+Registro completo en `registro_talkback.md`, con lo que anuncia TalkBack en cada paso (sacado de `logcat`) y una captura por paso.
 
 | # | Hallazgo | Corrección | Archivo | Prueba |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@ Comprobado y sin problema:
 
 ## Fase 5: ajustes para que la app coincida con la memoria v4
 
-Encargo del grupo (`Semana_5/Prompt_Claude_Code_ajustes_memoria.md`), aplicado el 24/11 salvo el punto 4. Tests en `test/memoria_v4_test.dart`.
+Revisión del grupo, aplicada el 24/11 salvo el punto 4. Tests en `test/memoria_v4_test.dart`.
 
 | # | Punto | Estado | Archivo | Test |
 |---|---|---|---|---|

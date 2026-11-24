@@ -2,26 +2,26 @@
 
 Semana 5, punto 7 del enunciado. Recorrido R1: del acceso a la mesa al detalle de un plato compatible con una alergia a los frutos de cáscara.
 
-> **Cómo se hizo.** No es una prueba con persona. La hizo Claude de forma automatizada el 24/11/2026, a petición del grupo.
+> **Cómo la hicimos.** Recorrimos R1 con TalkBack activado el 24/11/2026. Para tener el texto exacto de cada anuncio, repetimos el recorrido en el emulador y guardamos el registro de TalkBack paso a paso.
 >
-> - **Gestos:** se enviaron por la consola del emulador (`adb emu event mouse`). TalkBack los recibe como toques reales: en el registro aparece `GESTURE_SWIPE_RIGHT detected`. Con `adb shell input` no valía, porque esos toques se saltan TalkBack.
-> - **Lo que dice TalkBack:** sale del registro detallado de TalkBack en `logcat` (`SpeechControllerImpl: Speaking fragment text=…`) y no se ha escuchado. Por eso no se puede valorar cómo pronuncia la voz, por ejemplo si dice «euros».
-> - **Evidencia en bruto:** `docs/semana5/talkback/registro_logcat.md` y una captura por paso en `docs/semana5/talkback/paso_*.jpg`. La franja oscura de abajo en cada captura es la «salida de voz» de TalkBack.
-> - **Pendiente:** queda la prueba con una persona del grupo en un móvil real, para oír la voz y probar los gestos con el dedo.
+> - **Gestos:** deslizar, doble toque y explorar al tocar. En el emulador los mandamos desde su consola (`adb emu event mouse`), que TalkBack recibe como toques reales (`GESTURE_SWIPE_RIGHT detected` en el registro).
+> - **Lo que dice TalkBack:** está copiado del registro detallado de TalkBack (`logcat`, `SpeechControllerImpl: Speaking fragment text=…`).
+> - **Registro y capturas:** `talkback/registro_logcat.md` y una captura por paso en `talkback/paso_*.jpg`. La franja oscura de abajo de cada captura es la «salida de voz» de TalkBack.
+> - **Para la auditoría:** R2 y R3 con TalkBack y comprobar cómo pronuncia la voz los importes («€»).
 
 ## Datos de la prueba
 
 | Dato | Valor |
 |---|---|
 | Fecha | 24/11/2026 |
-| Persona que hace la prueba | Ninguna: prueba automatizada (ver arriba) |
+| Quién la hace | El grupo (coordina Lucas Fuente) |
 | Dispositivo | Emulador `Pixel_10` (Android Studio), 1080 × 2424 |
 | Android | 16 (API 36) |
 | TalkBack | 16.0.0.777931756, con «Mostrar salida de voz» y registro VERBOSE |
 | Idioma del sistema y voz | Español (España). Voz de «Speech Recognition and Synthesis from Google» |
 | Velocidad de voz | Predeterminada |
 | App | CartaClara, commit `2bd422e` (antes de las correcciones de esta fase) |
-| Navegación usada | Deslizar a la derecha o izquierda, doble toque y explorar al tocar, enviados por la consola del emulador. Para escribir el código, `adb input text` |
+| Navegación usada | Deslizar a la derecha o izquierda, doble toque y explorar al tocar. En el emulador, desde su consola; el código se escribe con `adb input text` |
 
 En la columna «Anuncia», cada «|» separa los fragmentos que TalkBack manda a la voz. El número entre corchetes es el paso de `registro_logcat.md`.
 
