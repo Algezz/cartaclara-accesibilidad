@@ -77,6 +77,24 @@ Comprobado y sin problema:
 - los platos se leen en una sola parada con rol de botón;
 - las casillas dicen estado, nombre y rol.
 
+## Fase 5: ajustes para que la app coincida con la memoria v4
+
+Encargo del grupo (`Semana_5/Prompt_Claude_Code_ajustes_memoria.md`), aplicado el 24/11 salvo el punto 4. Tests en `test/memoria_v4_test.dart`.
+
+| # | Punto | Estado | Archivo | Test |
+|---|---|---|---|---|
+| 1 | Carta de 12 platos del prototipo; «Mostrando 7 de 12» con frutos de cáscara | Hecho | `demo_data.dart` | «1 · La carta tiene los 12 platos…», «1 · Filtrar por frutos de cáscara…» |
+| 2 | Acompañamiento opcional («Sin extras», +1,50 €) | Ya estaba (fase 2). Ahora también en la hamburguesa | `plato_screen.dart` | «2 · La hamburguesa tiene acompañamiento…» |
+| 3 | «Cambiar» en Mi pedido | Ya estaba (fase 2) | `pedido_screen.dart` | sem «P5: «Cambiar» nombra el plato…» |
+| 4 | Fallo de envío en P6 | **No aplicado.** Por decisión del grupo (17/11) se queda en P5, sin cambio de contexto. El éxito con n.º de pedido y hora sí está en P6 | `pedido_screen.dart`, `envio_screen.dart` | nav «R2: si el envío falla…», sem «P6: la confirmación…» |
+| 5 | «1 filtro activo» / «N filtros activos» | Hecho (fase 4) | `carta_screen.dart` | sem «TalkBack: el filtro dice…» |
+| 6 | Vibración al avisar al camarero | Hecho (`HapticFeedback.mediumImpact`, solo el primer aviso) | `cc_widgets.dart` | «6 · Avisar al camarero vibra una vez…» |
+| 7 | Ningún texto por debajo de 14 px | Hecho (`labelSmall` de 13 a 14) | `theme.dart` | «7 · Ningún estilo…», «7 · Ningún texto de P2, P4 y P5…» |
+| 8 | Bloque de mesa en P2 y P4–P7, no en P1 ni P3 | Ya se cumplía | `cc_widgets.dart` y pantallas | «8 · Bloque de mesa…» |
+| 9 | «Volver» con destino; la carta sin «Volver» | Ya se cumplía | `cc_widgets.dart` y pantallas | «9 · «Volver» nombra el destino…» |
+| 10 | Solo TalkBack en Android, sin iOS | Ya se cumplía (no hay `ios/`). README actualizado | `README.md` | — |
+| 11 | README con el enlace al repo y cómo ejecutar la app y los tests | Hecho | `README.md` | — |
+
 ## Queda para comprobar con TalkBack (fase 4) o para la semana 6
 
 1. ~~**P1:** el error puede oírse dos veces~~. Comprobado en la fase 4: se oye una sola vez.

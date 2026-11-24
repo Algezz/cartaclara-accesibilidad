@@ -132,3 +132,9 @@ Lo que hay que comprobar con TalkBack está en la sección final de `docs/semana
 - **Ajustes de los tests:** `buscar()` desplaza la lista en las dos direcciones. En R2 se comprueba la pantalla y no el título, porque al 200 % el título se desplaza con el contenido.
 - **Árbol de P2:** el volcado de `uiautomator` coincide con el orden esperado (`docs/semana5/comparacion_orden_P2.md`). Destapó que Android anunciaba «Mesa 12, Carta»; ya está corregido a «Carta, Mesa 12».
 - **Siguiente:** fase 4, TalkBack con persona.
+
+### Fases 4 y 5 terminadas (24/11/2026)
+
+- **Fase 4:** prueba de R1 con TalkBack, automatizada (no con persona). Los gestos se mandan por la consola del emulador y la voz se lee de `logcat`. Se corrigieron 5 problemas; quedan 3 abiertos. Detalle en `docs/semana5/registro_talkback.md`.
+- **Fase 5:** ajustes para que la app coincida con la memoria v4 y el prototipo: carta de 12 platos, vibración al avisar al camarero, texto mínimo de 14 px y README. El fallo de envío se mantiene en P5 por decisión del grupo. Detalle en la tabla «Fase 5» de `docs/semana5/revision_fase2.md` y en `test/memoria_v4_test.dart`.
+- **Estado final:** `flutter analyze` sin incidencias; 69 tests de widgets en verde (14 de ellos, capturas golden); integration tests R1–R3 en verde en el emulador al 100 % y al 200 %.

@@ -1,46 +1,91 @@
 # CartaClara
 
-Carta y pedido accesibles en bares y restaurantes. Práctica final de **Accesibilidad** (4.º Ingeniería Informática, Universidad de León, curso 2026/2027) · **Grupo E**: Carlos Miragaya Muiños, Javier González García, Lucas Fuente Rodríguez (coordinador) y Raul Adrian Duca.
+**Repositorio:** <https://github.com/Algezz/cartaclara-accesibilidad>
 
-Estado: **semana 5** · app funcional v1. Los tres recorridos (R1 consultar y filtrar la carta, R2 hacer el pedido, R3 llamar al camarero y pedir la cuenta) se completan de principio a fin con datos locales.
+Carta y pedido accesibles en bares y restaurantes. Práctica final de **Accesibilidad** (4.º de Ingeniería Informática, Universidad de León, curso 2026/2027). **Grupo E**: Carlos Miragaya Muiños, Javier González García, Lucas Fuente Rodríguez (coordinador) y Raul Adrian Duca.
 
-## Puesta en marcha
+**Estado: semana 5, app funcional v1.** Los tres recorridos críticos se completan de principio a fin con datos locales, sin backend:
+- **R1:** consultar la carta y filtrar por alérgenos.
+- **R2:** hacer y enviar el pedido.
+- **R3:** llamar al camarero y pedir la cuenta.
+
+Código de mesa de demostración: **4821**.
+
+## Ejecutar la app
+
+Requisitos: Flutter 3.47 o superior y un dispositivo o emulador Android. Está probado con Flutter 3.47.3 en un emulador Pixel con Android 16 (API 36). La accesibilidad se prueba con **TalkBack en Android**; iOS y VoiceOver quedan fuera de esta entrega.
+
+La carpeta `android/` no se sube al repositorio: cada integrante la genera con su versión de Flutter, para no fijar versiones de Gradle distintas a las de su SDK. La primera vez:
 
 ```bash
-flutter create --platforms=android --org es.unileon.grupoe .   # solo la primera vez: genera android/
-rm test/widget_test.dart                                        # test del contador que añade la plantilla
-sed -i '' 's/android:label="cartaclara"/android:label="CartaClara"/' android/app/src/main/AndroidManifest.xml  # nombre que anuncia TalkBack (en Linux: sed -i)
+flutter create --platforms=android --org es.unileon.grupoe .
+rm test/widget_test.dart
+sed -i '' 's/android:label="cartaclara"/android:label="CartaClara"/' android/app/src/main/AndroidManifest.xml
 flutter pub get
-flutter analyze
-flutter test                                    # todo, incluidas las capturas golden
-flutter test --exclude-tags capturas            # sin capturas (en otro equipo pueden variar unos píxeles)
-flutter test --update-goldens --tags capturas   # regenera las capturas al 100 % y al 200 % en test/capturas/
-flutter run
-flutter run --dart-define=FALLO_ENVIO=true       # simula un fallo al enviar el pedido
 ```
 
-`flutter test` deja en `test/salida/` el orden de lectura que anunciaría el lector de pantalla en P2, P3 y P4, para compararlo con TalkBack.
+- `flutter create` genera `android/` y añade un test de plantilla que hay que borrar.
+- El `sed` pone el nombre de la app que anuncia TalkBack. En Linux, `sed -i` sin las comillas vacías.
 
-`android/` no se sube al repositorio: cada integrante la genera con su versión de Flutter para no fijar versiones de Gradle/AGP distintas a las de su SDK. Probado con Flutter 3.47.3 y un emulador con Android 16 (API 36). Las capturas golden de `test/capturas/` se generaron en macOS: en otro sistema pueden diferir en el suavizado del texto; en ese caso, usad `--exclude-tags capturas` o regeneradlas. Código de mesa de demostración: **4821**.
+Después:
+
+```bash
+flutter run                                  # app normal
+flutter run --dart-define=FALLO_ENVIO=true   # el primer envío del pedido falla (para probar el error y el reintento)
+```
+
+## Ejecutar los tests
+
+```bash
+flutter analyze
+flutter test                                    # tests de widgets, incluidas las capturas golden
+flutter test --exclude-tags capturas            # sin capturas (en otro sistema pueden variar unos píxeles)
+flutter test --update-goldens --tags capturas   # regenera las capturas al 100 % y al 200 % en test/capturas/
+flutter test integration_test -d <dispositivo>  # R1, R2 y R3 en un dispositivo o emulador Android
+```
+
+Con el emulador arrancado:
+
+```bash
+tool/capturas_emulador.sh docs/semana5/capturas_emulador 100
+```
+
+El script ejecuta los recorridos y hace capturas reales con `adb exec-out screencap`. Para el 200 %, antes `adb shell settings put system font_scale 2.0` y al acabar `1.0`.
+
+| Archivo de test | Qué comprueba |
+|---|---|
+| `test/navegacion_test.dart` | R1–R3: código erróneo, filtro, punto obligatorio, envío con fallo y reintento, cuenta |
+| `test/accesibilidad_test.dart` | Accessibility Guideline API (targets de 48 × 48, etiquetas y contraste) al 100 % y al 200 %, sin texto cortado y con la fuente Atkinson Hyperlegible |
+| `test/semantica_test.dart` | Orden de lectura, nombre, rol y estado de cada control, regiones vivas y correcciones de la prueba con TalkBack |
+| `test/memoria_v4_test.dart` | Que la app coincide con la memoria v4 y el prototipo: carta de 12 platos, opciones, vibración, texto mínimo de 14 px, bloque de mesa y «Volver» |
+| `test/capturas_test.dart` | Capturas golden al 100 % y al 200 % (etiqueta `capturas`) |
+| `integration_test/` | R1, R2 y R3 con la app real en el dispositivo |
+
+`flutter test` deja en `test/salida/` el orden de lectura esperado de P2, P3 y P4, para compararlo con TalkBack.
 
 ## Estructura
 
 | Ruta | Contenido |
 |---|---|
-| `lib/theme/tokens.dart` | Tokens medidos del sistema visual: colores, espaciado, objetivos táctiles y foco |
-| `lib/theme/theme.dart` | `ThemeData` (Material 3) construido con los tokens |
-| `lib/navigation/routes.dart` | Rutas P1–P7 con `Navigator` estándar |
+| `lib/theme/` | Tokens medidos del sistema visual (colores, espaciado, objetivos táctiles, foco) y el `ThemeData` |
+| `lib/navigation/routes.dart` | Rutas P1–P7 con el `Navigator` estándar |
 | `lib/widgets/cc_widgets.dart` | Estructura de pantalla, mensajes de estado, bloque fijo de mesa y fases del pedido |
 | `lib/screens/` | P1 Acceso · P2 Carta · P3 Filtro · P4 Plato · P5 Mi pedido · P6 Envío · P7 Cuenta |
-| `test/` | Recorridos R1–R3, Accessibility Guideline API, orden de lectura, texto al 200 % y capturas |
+| `lib/data/demo_data.dart` | Los 12 platos de demostración del prototipo |
+| `docs/semana5/` | Plan, revisión de la semana 5, prueba con TalkBack, capturas del emulador y salidas de los tests |
 | `assets/fonts/` | Atkinson Hyperlegible (SIL Open Font License 1.1, ver `OFL.txt`) |
 
-## Decisiones de accesibilidad incorporadas
+## Decisiones de accesibilidad
 
-- Objetivos táctiles de 48 × 48 px lógicos como mínimo (56 en acciones principales) y `MaterialTapTargetSize.padded`.
-- Contraste medido de toda la paleta: texto ≥ 4,5:1 y componentes ≥ 3:1 (WCAG 2.2, 1.4.3 y 1.4.11).
-- El azul de foco no contrasta con el primario (1,14:1): el anillo se dibuja por fuera del control, sobre el fondo.
-- Errores con «Error:», icono y texto que explica cómo corregir; selección y estados con forma y texto, no solo color.
-- No se fija `textScaler`: se respeta el tamaño de texto del sistema.
-- Widgets estándar (`CheckboxListTile`, `RadioListTile`, `FilledButton`, `TextField`) y `MergeSemantics` en la fila de plato para una única parada de TalkBack.
-- Semana 5: el número de mesa se anuncia como valor del título (antes se leía delante), los cambios de cantidad y «Deshacer» se anuncian, el bloque inferior se desplaza con texto muy grande y el fallo de envío se muestra en la misma pantalla sin perder el pedido.
+- **Controles:**
+  - widgets estándar siempre que se puede (`CheckboxListTile`, `RadioListTile`, `FilledButton`, `TextField`);
+  - `Semantics` solo donde hace falta: fila de plato en una sola parada, título con encabezado y mesa, y regiones vivas.
+- **Objetivos táctiles:** al menos 48 × 48 (56 en las acciones principales), separados 8 px o más; «Eliminar», 12 px o más.
+- **Contraste:** medido en toda la paleta, con texto a 4,5:1 o más y componentes a 3:1 o más. El anillo de foco se dibuja por fuera del control.
+- **Texto:**
+  - no se fija `textScaler`;
+  - con texto grande, la cabecera se desplaza con el contenido y las fases se apilan;
+  - ningún texto mide menos de 14 px.
+- **Errores:** empiezan por «Error:», llevan icono y explican cómo corregirlos. El fallo de envío se muestra en Mi pedido sin perder el pedido.
+- **Resultados de cada acción:** se ven y se anuncian sin mover el foco, en el bloque fijo inferior. Avisar al camarero también vibra.
+- **Más detalle:** las decisiones y lo encontrado en la prueba con TalkBack están en `docs/semana5/revision_fase2.md` y `docs/semana5/registro_talkback.md`.
