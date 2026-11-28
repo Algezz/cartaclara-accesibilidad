@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 
 import '../app_state.dart';
@@ -46,40 +47,34 @@ class CcPantalla extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              if (volverA != null)
-                TextButton.icon(
-                  onPressed: () => Navigator.of(context).maybePop(),
-                  icon: const Icon(Icons.chevron_left),
-                  // Semántica: «Volver a Carta, botón».
-                  label: Text(volverA!, semanticsLabel: 'Volver a $volverA'),
-                )
-              else
-                const SizedBox.shrink(),
-              // El número de mesa se lee con el título (abajo).
-              // Si se deja aquí, TalkBack lo anunciaba antes que el título.
-              if (mesa != null)
-                ExcludeSemantics(
-                  child: Text('Mesa $mesa', style: tt.labelMedium?.copyWith(color: CcColors.texto2)),
-                ),
-            ],
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                if (volverA != null)
+                  TextButton.icon(
+                    onPressed: () => Navigator.of(context).maybePop(),
+                    icon: const Icon(Icons.chevron_left),
+                    // Semántica: «Volver a Carta, botón».
+                    label: Text(volverA!, semanticsLabel: 'Volver a $volverA'),
+                  )
+                else
+                  const SizedBox.shrink(),
+                // El número de mesa se lee con el título (abajo).
+                // Si se deja aquí, TalkBack lo anunciaba antes que el título.
+                if (mesa != null)
+                  ExcludeSemantics(
+                    child: Text('Mesa $mesa', style: tt.labelMedium?.copyWith(color: CcColors.texto2)),
+                  ),
+              ],
             ),
           ),
           Padding(
             padding: const EdgeInsets.only(left: CcSpace.e2),
-            child: Semantics(
-              header: true,
-              // Sin nivel, Android no lo marca como encabezado fuera de una
-              // lista (TalkBack no decía «Encabezado» en el título, fase 4).
-              headingLevel: 1,
-              namesRoute: true,
-              // La mesa va en la etiqueta, detrás del título. Como «value» se
-              // anunciaba antes: Android compone valor, etiqueta, pista
-              // (AccessibilityBridge.getValueLabelHint), visto en uiautomator.
-              label: mesa == null ? titulo : '$titulo, Mesa $mesa',
-              excludeSemantics: true,
+            // La clave hace que, al cambiar el título (P1 → «¿Es tu mesa?»), el
+            // foco vuelva a ponerse en el nuevo título.
+            child: _TituloPantalla(
+              key: ValueKey(titulo),
+              etiqueta: mesa == null ? titulo : '$titulo, Mesa $mesa',
               child: Text(titulo, style: tt.titleLarge),
             ),
           ),
@@ -119,6 +114,87 @@ class CcPantalla extends StatelessWidget {
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Título de pantalla: encabezado que recibe el foco de TalkBack al entrar en
+/// la pantalla y al volver a ella (A07). Sin esto, TalkBack ponía el foco en el
+/// primer elemento («Volver» o el filtro).
+///
+/// No lleva `namesRoute`: TalkBack anunciaba primero el nombre de la ventana y
+/// luego el título enfocado, y el título se oía dos o tres veces.
+class _TituloPantalla extends StatefulWidget {
+  const _TituloPantalla({super.key, required this.etiqueta, required this.child});
+  final String etiqueta;
+  final Widget child;
+
+  @override
+  State<_TituloPantalla> createState() => _TituloPantallaState();
+}
+
+class _TituloPantallaState extends State<_TituloPantalla> with SingleTickerProviderStateMixin {
+  bool _pedido = false;
+  // Espera de 400 ms tras la transición. Va por frames (y no con un
+  // temporizador) para que los tests con pumpAndSettle también la esperen.
+  late final AnimationController _espera =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 400));
+
+  @override
+  void dispose() {
+    _espera.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_pedido) return;
+    _pedido = true;
+    // Se espera a que acabe la transición de la ruta: si el foco se pide antes,
+    // TalkBack lo coloca después en el primer elemento («Volver»).
+    final animacion = ModalRoute.of(context)?.animation;
+    if (animacion == null || animacion.isCompleted) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _enfocar());
+    } else {
+      void alTerminar(AnimationStatus estado) {
+        if (estado.isCompleted) {
+          animacion.removeStatusListener(alTerminar);
+          WidgetsBinding.instance.addPostFrameCallback((_) => _enfocar());
+        }
+      }
+
+      animacion.addStatusListener(alTerminar);
+    }
+  }
+
+  // Mecanismo estándar de Flutter para mover el foco de accesibilidad. Se
+  // envía un poco después de la transición: TalkBack descarta los eventos de
+  // foco anteriores al cambio de ventana que procesa al abrirse la pantalla.
+  void _enfocar() {
+    if (!mounted) return;
+    _espera.forward().whenCompleteOrCancel(() {
+      if (mounted) context.findRenderObject()?.sendSemanticsEvent(const FocusSemanticEvent());
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Focus con autofocus: el título recibe el foco de entrada al entrar en la
+    // ruta y TalkBack lo sigue. Solo con el evento de foco, TalkBack lo
+    // descartaba («failed all focusability tests») y enfocaba «Volver».
+    return Focus(
+      autofocus: true,
+      child: Semantics(
+        header: true,
+        // Sin nivel, Android no lo marca como encabezado fuera de una lista.
+        headingLevel: 1,
+          // La mesa va en la etiqueta, detrás del título: como «value» se leía
+        // antes, porque Android compone valor, etiqueta y pista.
+        label: widget.etiqueta,
+        excludeSemantics: true,
+        child: widget.child,
       ),
     );
   }

@@ -16,6 +16,8 @@ class FiltroScreen extends StatefulWidget {
 
 class _FiltroScreenState extends State<FiltroScreen> {
   late final Set<String> _borrador = {...MesaScope.of(context).filtro};
+  // Región viva solo tras el primer cambio: si no, «Mostrar N platos» se anunciaba al entrar.
+  bool _cambiado = false;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +32,7 @@ class _FiltroScreenState extends State<FiltroScreen> {
         for (final a in alergenos)
           CheckboxListTile(
             value: _borrador.contains(a),
-            onChanged: (v) => setState(() => v! ? _borrador.add(a) : _borrador.remove(a)),
+            onChanged: (v) => setState(() { v! ? _borrador.add(a) : _borrador.remove(a); _cambiado = true; }),
             title: Text(a),
             controlAffinity: ListTileControlAffinity.leading,
           ),
@@ -45,7 +47,7 @@ class _FiltroScreenState extends State<FiltroScreen> {
         },
         // Región viva: al marcar una casilla, TalkBack lee el nuevo recuento
         // (antes solo decía «seleccionado», fase 4).
-        child: Semantics(liveRegion: true, child: Text('Mostrar $n platos')),
+        child: Semantics(liveRegion: _cambiado, child: Text('Mostrar $n platos')),
       ),
     );
   }

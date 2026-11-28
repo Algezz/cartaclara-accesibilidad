@@ -33,6 +33,8 @@ class _PlatoScreenState extends State<PlatoScreen> {
   late String _acompanamiento = widget.editar?.acompanamiento ?? _sinExtras; // Opcional: «Sin extras».
   late int _cantidad = widget.editar?.cantidad ?? 1;
   bool _faltaPunto = false;
+  // Región viva solo tras el primer cambio: si no, «Cantidad 1» se anunciaba al entrar.
+  bool _cantidadCambiada = false;
   final _claveError = GlobalKey();
 
   void _confirmar(Plato p) {
@@ -131,16 +133,16 @@ class _PlatoScreenState extends State<PlatoScreen> {
               // El nombre del plato va en el nombre accesible (memoria v4, apartado 23).
               IconButton(
                 tooltip: 'Quitar uno de ${p.nombre}',
-                onPressed: _cantidad > 1 ? () => setState(() => _cantidad--) : null,
+                onPressed: _cantidad > 1 ? () => setState(() { _cantidad--; _cantidadCambiada = true; }) : null,
                 icon: const Icon(Icons.remove),
               ),
               const SizedBox(width: CcSpace.e4),
-              Semantics(liveRegion: true, label: 'Cantidad $_cantidad', excludeSemantics: true,
+              Semantics(liveRegion: _cantidadCambiada, label: 'Cantidad $_cantidad', excludeSemantics: true,
                   child: Text('$_cantidad', style: tt.headlineSmall)),
               const SizedBox(width: CcSpace.e4),
               IconButton(
                 tooltip: 'Añadir uno de ${p.nombre}',
-                onPressed: _cantidad < 9 ? () => setState(() => _cantidad++) : null,
+                onPressed: _cantidad < 9 ? () => setState(() { _cantidad++; _cantidadCambiada = true; }) : null,
                 icon: const Icon(Icons.add),
               ),
             ],

@@ -22,6 +22,9 @@ class _PedidoScreenState extends State<PedidoScreen> {
   String? _guardado;
   bool _falloEnvio = false;
   bool _enviando = false;
+  // Línea cuya cantidad acaba de cambiar: solo esa es región viva. Si lo
+  // fueran todas, TalkBack las leía todas al entrar en la pantalla.
+  LineaPedido? _cambiada;
 
   Future<void> _cambiar(LineaPedido l) async {
     setState(() { _guardado = null; _eliminado = null; });
@@ -66,7 +69,7 @@ class _PedidoScreenState extends State<PedidoScreen> {
                 children: [
                   // Al cambiar la cantidad, TalkBack lee la línea actualizada.
                   Semantics(
-                    liveRegion: true,
+                    liveRegion: identical(l, _cambiada),
                     label: '${l.cantidad} × ${l.plato.nombre}, ${euros(l.importe)}',
                     excludeSemantics: true,
                     child: Row(children: [
@@ -80,13 +83,13 @@ class _PedidoScreenState extends State<PedidoScreen> {
                   Wrap(spacing: CcSpace.e3, runSpacing: CcSpace.e3, children: [
                     IconButton(
                       tooltip: 'Quitar uno de ${l.plato.nombre}',
-                      onPressed: l.cantidad > 1 && !_enviando ? () => setState(() => l.cantidad--) : null,
+                      onPressed: l.cantidad > 1 && !_enviando ? () => setState(() { l.cantidad--; _cambiada = l; }) : null,
                       icon: const Icon(Icons.remove),
                     ),
                     IconButton(
                       tooltip: 'Añadir uno de ${l.plato.nombre}',
                       // Mismo límite que en la ficha del plato (1 a 9): RC-01 de la revisión cruzada.
-                      onPressed: l.cantidad < 9 && !_enviando ? () => setState(() => l.cantidad++) : null,
+                      onPressed: l.cantidad < 9 && !_enviando ? () => setState(() { l.cantidad++; _cambiada = l; }) : null,
                       icon: const Icon(Icons.add),
                     ),
                     if (l.plato.pideElPunto)
