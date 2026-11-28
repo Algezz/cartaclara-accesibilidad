@@ -56,7 +56,8 @@ void main() {
     await t.tap(find.textContaining('Camarero avisado ('));
     await t.pumpAndSettle();
     expect(llamadas.where((c) => c.method == 'HapticFeedback.vibrate'), hasLength(1));
-    expect(find.textContaining('Camarero avisado a las'), findsOneWidget);
+    // La segunda pulsación no duplica el aviso: lo recuerda (prueba de R3).
+    expect(find.textContaining('El camarero ya está avisado desde las'), findsOneWidget);
   });
 
   testWidgets('7 · Ningún estilo de texto del tema baja de 14 px', (t) async {

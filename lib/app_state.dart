@@ -41,6 +41,10 @@ class MesaState extends ChangeNotifier {
   final List<LineaPedido> enviados = [];
   final List<Envio> envios = [];
   DateTime? camareroAvisado;
+  // Resultados del bloque de mesa que se anuncian (prueba de R3): pulsar otra
+  // vez «Camarero avisado» y cancelar el aviso no decían nada.
+  bool camareroYaAvisado = false;
+  bool camareroCancelado = false;
   DateTime? cuentaPedida;
 
   int get platosSinEnviar => pedido.fold(0, (s, l) => s + l.cantidad);
@@ -48,8 +52,8 @@ class MesaState extends ChangeNotifier {
   int get totalCuenta => enviados.fold(0, (s, l) => s + l.importe);
 
   void abrirMesa(String m) { mesa = m; notifyListeners(); }
-  void aplicarFiltro(Set<String> f) { filtro..clear()..addAll(f); notifyListeners(); }
-  void anadir(LineaPedido l) { pedido.add(l); notifyListeners(); }
+  void aplicarFiltro(Set<String> f) { _limpiarAvisosMesa(); filtro..clear()..addAll(f); notifyListeners(); }
+  void anadir(LineaPedido l) { _limpiarAvisosMesa(); pedido.add(l); notifyListeners(); }
   void eliminar(LineaPedido l) { pedido.remove(l); notifyListeners(); }
   void recuperar(int i, LineaPedido l) { pedido.insert(i, l); notifyListeners(); }
   void actualizar(LineaPedido l, {required int cantidad, String? punto, String? acompanamiento}) {
@@ -70,17 +74,36 @@ class MesaState extends ChangeNotifier {
       notifyListeners();
       return false;
     }
+    _limpiarAvisosMesa();
     envios.add(Envio((42 + envios.length).toString().padLeft(4, '0'), reloj(), [...pedido]));
     enviados.addAll(pedido);
     pedido.clear();
     notifyListeners();
     return true;
   }
-  void avisarCamarero() { camareroAvisado ??= reloj(); notifyListeners(); }
-  void cancelarCamarero() { camareroAvisado = null; notifyListeners(); }
+  void avisarCamarero() {
+    camareroYaAvisado = camareroAvisado != null;
+    camareroCancelado = false;
+    camareroAvisado ??= reloj();
+    notifyListeners();
+  }
+
+  void cancelarCamarero() {
+    camareroAvisado = null;
+    camareroYaAvisado = false;
+    camareroCancelado = true;
+    notifyListeners();
+  }
+
+  /// «Aviso cancelado» y «ya avisado» desaparecen con la siguiente acción.
+  void _limpiarAvisosMesa() {
+    camareroYaAvisado = false;
+    camareroCancelado = false;
+  }
 
   /// No se registra la cuenta si aún no hay pedidos enviados (PN-01, semana 3).
   bool pedirCuenta() {
+    _limpiarAvisosMesa();
     if (enviados.isEmpty) return false;
     cuentaPedida ??= reloj();
     notifyListeners();

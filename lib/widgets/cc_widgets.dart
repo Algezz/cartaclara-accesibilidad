@@ -102,13 +102,16 @@ class CcPantalla extends StatelessWidget {
                   color: CcColors.superficie,
                   border: Border(top: BorderSide(color: CcColors.borde)),
                 ),
-                // Con texto muy grande el bloque inferior podría tapar la carta:
-                // se limita a algo menos de la mitad de la pantalla y se desplaza.
+                // El bloque inferior se limita para no tapar la carta: 45 % de la
+                // pantalla y, con texto grande, 70 %, para que quepa entero y
+                // TalkBack llegue a todos sus botones (no tiene nodo de desplazamiento).
                 child: ConstrainedBox(
-                  constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.45),
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(CcSpace.e4),
-                    child: inferior,
+                  constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * (grande ? 0.7 : 0.45)),
+                  // Al crecer el bloque (p. ej. con «Añadido al pedido»), Android se
+                  // quedaba con su posición antigua y TalkBack no encontraba sus
+                  // botones al explorar al tocar (prueba de R2).
+                  child: _BloqueDesplazable(
+                    child: Padding(padding: const EdgeInsets.all(CcSpace.e4), child: inferior),
                   ),
                 ),
               ),
@@ -211,6 +214,27 @@ class TextoVoz extends StatelessWidget {
   Widget build(BuildContext context) => Text(texto, style: style, semanticsLabel: voz(texto));
 }
 
+/// Bloque inferior desplazable que se ajusta a su contenido (hasta el tope que
+/// le dé el padre) sin crear un nodo semántico propio. Con SingleChildScrollView,
+/// Android se quedaba con el tamaño y la posición del primer dibujo del bloque;
+/// al crecer (por ejemplo con «Añadido al pedido»), TalkBack no encontraba sus
+/// botones al explorar al tocar (prueba de R2, visto con uiautomator).
+class _BloqueDesplazable extends StatelessWidget {
+  const _BloqueDesplazable({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scrollable(
+      excludeFromSemantics: true,
+      viewportBuilder: (context, offset) => ShrinkWrappingViewport(
+        offset: offset,
+        slivers: [SliverToBoxAdapter(child: child)],
+      ),
+    );
+  }
+}
+
 enum TipoMensaje { exito, error, info, aviso }
 
 /// Mensaje de estado: icono + texto + borde lateral. Nunca depende solo del
@@ -277,28 +301,57 @@ class MensajeEstado extends StatelessWidget {
 }
 
 /// Bloque fijo de mesa (A07): mismas dos acciones, mismo orden y lugar.
-class BloqueMesa extends StatelessWidget {
+class BloqueMesa extends StatefulWidget {
   const BloqueMesa({super.key, this.mostrarPedido = false, this.encima});
 
   final bool mostrarPedido;
   final Widget? encima;
 
   @override
+  State<BloqueMesa> createState() => _BloqueMesaState();
+}
+
+class _BloqueMesaState extends State<BloqueMesa> {
+  // Al cancelar el aviso, el foco vuelve a «Llamar al camarero»: el botón
+  // «Cancelar aviso» desaparece y TalkBack se iba al título.
+  final _focoLlamar = FocusNode();
+
+  @override
+  void dispose() {
+    _focoLlamar.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final encima = widget.encima;
+    final mostrarPedido = widget.mostrarPedido;
     final s = MesaScope.of(context);
     final avisado = s.camareroAvisado;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (encima != null) ...[encima!, const SizedBox(height: CcSpace.e3)],
+        if (encima != null) ...[encima, const SizedBox(height: CcSpace.e3)],
         if (avisado != null)
           MensajeEstado(
             tipo: TipoMensaje.exito,
-            titulo: 'Camarero avisado a las ${hora(avisado)} (demostración)',
-            detalle: 'Viene a tu mesa.',
-            accion: TextButton(onPressed: s.cancelarCamarero, child: const Text('Cancelar aviso')),
+            titulo: s.camareroYaAvisado
+                ? 'El camarero ya está avisado desde las ${hora(avisado)} (demostración)'
+                : 'Camarero avisado a las ${hora(avisado)} (demostración)',
+            detalle: s.camareroYaAvisado ? 'Viene a tu mesa. Si ya no lo necesitas, cancela el aviso.' : 'Viene a tu mesa.',
+            accion: TextButton(
+              onPressed: () {
+                s.cancelarCamarero();
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted) _focoLlamar.requestFocus();
+                });
+              },
+              child: const Text('Cancelar aviso'),
+            ),
           ),
+        if (s.camareroCancelado)
+          const MensajeEstado(tipo: TipoMensaje.info, anunciar: true, titulo: 'Aviso al camarero cancelado.'),
         if (mostrarPedido && s.platosSinEnviar > 0) ...[
           FilledButton(
             onPressed: () => Navigator.of(context).pushNamed(Rutas.pedido),
@@ -322,6 +375,7 @@ class BloqueMesa extends StatelessWidget {
             runSpacing: CcSpace.e3,
             children: [
               _AccionMesa(
+                focusNode: _focoLlamar,
                 icono: avisado == null ? Icons.notifications : Icons.check,
                 texto: avisado == null ? 'Llamar al camarero' : 'Camarero avisado (${hora(avisado)})',
                 onPressed: () {
@@ -351,7 +405,8 @@ class BloqueMesa extends StatelessWidget {
 }
 
 class _AccionMesa extends StatelessWidget {
-  const _AccionMesa({required this.icono, required this.texto, required this.onPressed});
+  const _AccionMesa({required this.icono, required this.texto, required this.onPressed, this.focusNode});
+  final FocusNode? focusNode;
   final IconData icono;
   final String texto;
   final VoidCallback onPressed;
@@ -364,6 +419,7 @@ class _AccionMesa extends StatelessWidget {
       return SizedBox(
         width: ancho,
         child: OutlinedButton.icon(
+          focusNode: focusNode,
           style: OutlinedButton.styleFrom(minimumSize: const Size(CcTarget.minimo, CcTarget.principal)),
           onPressed: onPressed,
           icon: Icon(icono),

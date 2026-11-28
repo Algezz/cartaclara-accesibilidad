@@ -25,10 +25,30 @@ class _PedidoScreenState extends State<PedidoScreen> {
   // Línea cuya cantidad acaba de cambiar: solo esa es región viva. Si lo
   // fueran todas, TalkBack las leía todas al entrar en la pantalla.
   LineaPedido? _cambiada;
+  String? _recuperado;
+  // Foco de entrada para llevar a TalkBack al control lógico tras eliminar o
+  // deshacer (prueba de R2): si no, saltaba a otra línea o al título.
+  final _focoDeshacer = FocusNode();
+  final _focoEliminar = <LineaPedido, FocusNode>{};
+
+  FocusNode _focoDe(LineaPedido l) => _focoEliminar.putIfAbsent(l, FocusNode.new);
+
+  void _enfocarTrasFrame(FocusNode nodo) =>
+      WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted) nodo.requestFocus(); });
+
+  @override
+  void dispose() {
+    _focoDeshacer.dispose();
+    for (final n in _focoEliminar.values) {
+      n.dispose();
+    }
+    super.dispose();
+  }
 
   Future<void> _cambiar(LineaPedido l) async {
     setState(() {
       _guardado = null;
+      _recuperado = null;
       _eliminado = null;
     });
     final r = await Navigator.of(context).pushNamed(Rutas.plato, arguments: l);
@@ -42,6 +62,7 @@ class _PedidoScreenState extends State<PedidoScreen> {
       _falloEnvio = false;
       _eliminado = null;
       _guardado = null;
+      _recuperado = null;
     });
     await Future<void>.delayed(retrasoEnvio);
     if (!mounted) return;
@@ -82,6 +103,9 @@ class _PedidoScreenState extends State<PedidoScreen> {
         if (s.pedido.isEmpty) const MensajeEstado(tipo: TipoMensaje.info, titulo: 'Tu pedido está vacío'),
         for (final (i, l) in s.pedido.indexed)
           Card(
+            // Clave por línea: al eliminar una, las demás no se recrean y
+            // TalkBack no cambia de control por su cuenta.
+            key: ObjectKey(l),
             margin: const EdgeInsets.symmetric(vertical: CcSpace.e2),
             shape: RoundedRectangleBorder(
               side: const BorderSide(color: CcColors.borde),
@@ -139,12 +163,17 @@ class _PedidoScreenState extends State<PedidoScreen> {
                         foregroundColor: CcColors.error,
                         side: const BorderSide(color: CcColors.error, width: 2),
                       ),
+                      focusNode: _focoDe(l),
                       onPressed: _enviando
                           ? null
-                          : () => setState(() {
+                          : () {
+                              setState(() {
                                 _eliminado = (i, l);
+                                _recuperado = null;
                                 s.eliminar(l);
-                              }),
+                              });
+                              _enfocarTrasFrame(_focoDeshacer);
+                            },
                       icon: const Icon(Icons.delete),
                       label: Text('Eliminar', semanticsLabel: 'Eliminar ${l.plato.nombre}'),
                     ),
@@ -189,13 +218,21 @@ class _PedidoScreenState extends State<PedidoScreen> {
                 anunciar: true,
                 titulo: 'Eliminado: ${_eliminado!.$2.plato.nombre}',
                 accion: TextButton(
-                  onPressed: () => setState(() {
-                    s.recuperar(_eliminado!.$1, _eliminado!.$2);
-                    _eliminado = null;
-                  }),
+                  focusNode: _focoDeshacer,
+                  onPressed: () {
+                    final (i, l) = _eliminado!;
+                    setState(() {
+                      s.recuperar(i, l);
+                      _eliminado = null;
+                      _recuperado = 'Recuperado: ${l.plato.nombre}';
+                    });
+                    // De vuelta al «Eliminar» de la línea recuperada, donde se estaba.
+                    _enfocarTrasFrame(_focoDe(l));
+                  },
                   child: const Text('Deshacer'),
                 ),
               ),
+            if (_recuperado != null) MensajeEstado(tipo: TipoMensaje.info, anunciar: true, titulo: _recuperado!),
             if (s.pedido.isNotEmpty && !(grande && _falloEnvio)) botonEnviar,
           ],
         ),

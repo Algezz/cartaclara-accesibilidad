@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 
 import '../app_state.dart';
 import '../data/demo_data.dart';
@@ -90,23 +91,34 @@ class _PlatoScreenState extends State<PlatoScreen> {
               detalle: 'Este plato no se puede añadir al pedido. Pregunta al camarero por alternativas.'),
         if (p.pideElPunto && !p.agotado) ...[
           const SizedBox(height: CcSpace.e4),
-          Semantics(
-              key: _claveError, // se desplaza hasta aquí: encabezado y error debajo
-              header: true,
-              headingLevel: 2,
-              child: Text('Punto de la carne (obligatorio: elige uno)', style: tt.titleMedium)),
-          if (_faltaPunto)
-            const MensajeEstado(tipo: TipoMensaje.error, titulo: 'falta elegir el punto de la carne.',
-                detalle: 'Elige una opción para poder añadir el plato.'),
-          RadioGroup<String>(
-            groupValue: _punto,
-            onChanged: (v) => setState(() { _punto = v; _faltaPunto = false; }),
-            child: Column(
-              children: [
-                for (final MapEntry(key: o, value: explicacion) in _puntos.entries)
-                  RadioListTile<String>(value: o, title: Text(o), subtitle: Text(explicacion)),
-              ],
-            ),
+          // Encabezado, error y opciones en un solo elemento de la lista: al
+          // desaparecer el error, la lista ya no recrea las opciones y TalkBack
+          // no pierde el foco de la opción elegida (prueba de R2).
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Semantics(
+                  key: _claveError, // se desplaza hasta aquí: encabezado y error debajo
+                  header: true,
+                  headingLevel: 2,
+                  child: Text('Punto de la carne (obligatorio: elige uno)', style: tt.titleMedium)),
+              if (_faltaPunto)
+                const MensajeEstado(tipo: TipoMensaje.error, titulo: 'falta elegir el punto de la carne.',
+                    detalle: 'Elige una opción para poder añadir el plato.'),
+              RadioGroup<String>(
+                groupValue: _punto,
+                onChanged: (v) => setState(() {
+                  _punto = v;
+                  _faltaPunto = false;
+                }),
+                child: Column(
+                  children: [
+                    for (final MapEntry(key: o, value: explicacion) in _puntos.entries)
+                      RadioListTile<String>(value: o, title: Text(o), subtitle: Text(explicacion)),
+                  ],
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: CcSpace.e4),
           Semantics(header: true, headingLevel: 2, child: Text('Acompañamiento (opcional)', style: tt.titleMedium)),
@@ -128,24 +140,40 @@ class _PlatoScreenState extends State<PlatoScreen> {
         if (!p.agotado) ...[
           const SizedBox(height: CcSpace.e4),
           Semantics(header: true, headingLevel: 2, child: Text('Cantidad', style: tt.titleMedium)),
-          Row(
-            children: [
-              // El nombre del plato va en el nombre accesible (memoria v4, apartado 23).
-              IconButton(
-                tooltip: 'Quitar uno de ${p.nombre}',
-                onPressed: _cantidad > 1 ? () => setState(() { _cantidad--; _cantidadCambiada = true; }) : null,
-                icon: const Icon(Icons.remove),
-              ),
-              const SizedBox(width: CcSpace.e4),
-              Semantics(liveRegion: _cantidadCambiada, label: 'Cantidad $_cantidad', excludeSemantics: true,
-                  child: Text('$_cantidad', style: tt.headlineSmall)),
-              const SizedBox(width: CcSpace.e4),
-              IconButton(
-                tooltip: 'Añadir uno de ${p.nombre}',
-                onPressed: _cantidad < 9 ? () => setState(() { _cantidad++; _cantidadCambiada = true; }) : null,
-                icon: const Icon(Icons.add),
-              ),
-            ],
+          // Orden explícito: −, cantidad, +. Sin él, TalkBack leía «Cantidad 1»
+          // antes que «Quitar uno» (prueba de R2).
+          Semantics(
+            container: true,
+            explicitChildNodes: true,
+            child: Row(
+              children: [
+                // El nombre del plato va en el nombre accesible (memoria v4, apartado 23).
+                Semantics(
+                  sortKey: const OrdinalSortKey(0),
+                  child: IconButton(
+                    tooltip: 'Quitar uno de ${p.nombre}',
+                    onPressed: _cantidad > 1 ? () => setState(() { _cantidad--; _cantidadCambiada = true; }) : null,
+                    icon: const Icon(Icons.remove),
+                  ),
+                ),
+                const SizedBox(width: CcSpace.e4),
+                Semantics(
+                    sortKey: const OrdinalSortKey(1),
+                    liveRegion: _cantidadCambiada,
+                    label: 'Cantidad $_cantidad',
+                    excludeSemantics: true,
+                    child: Text('$_cantidad', style: tt.headlineSmall)),
+                const SizedBox(width: CcSpace.e4),
+                Semantics(
+                  sortKey: const OrdinalSortKey(2),
+                  child: IconButton(
+                    tooltip: 'Añadir uno de ${p.nombre}',
+                    onPressed: _cantidad < 9 ? () => setState(() { _cantidad++; _cantidadCambiada = true; }) : null,
+                    icon: const Icon(Icons.add),
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ],

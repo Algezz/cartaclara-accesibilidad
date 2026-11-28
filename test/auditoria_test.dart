@@ -140,4 +140,106 @@ void main() {
     expect(orden.firstWhere((l) => l.contains('Croquetas')), startsWith('1 por Croquetas caseras (6 uds.)'));
     h.dispose();
   });
+
+  // ---- Hallazgos de la prueba con TalkBack de R2 y R3 ----
+
+  bool enfocado(WidgetTester t, Finder f) =>
+      // ignore: deprecated_member_use
+      t.getSemantics(f).getSemanticsData().hasFlag(ui.SemanticsFlag.isFocused);
+
+  testWidgets('R2: en P4 la fila de cantidad se lee en orden: −, cantidad, +', (t) async {
+    pantallaMovil(t, altoLogico: 2400);
+    final h = t.ensureSemantics();
+    await t.pumpWidget(CartaClaraApp(estado: mesaDePrueba(), rutaInicial: Rutas.plato));
+    await t.pumpAndSettle();
+    final orden = ordenDeLectura(t);
+    int pos(String x) => orden.indexWhere((l) => l.startsWith(x));
+    expect(pos('Quitar uno de'), lessThan(pos('Cantidad 1')));
+    expect(pos('Cantidad 1'), lessThan(pos('Añadir uno de')));
+    h.dispose();
+  });
+
+  testWidgets('R2: al elegir una opción tras el error, la opción no se recrea (TalkBack no pierde el foco)', (t) async {
+    pantallaMovil(t, altoLogico: 2400);
+    final h = t.ensureSemantics();
+    await t.pumpWidget(CartaClaraApp(estado: mesaDePrueba(), rutaInicial: Rutas.plato));
+    await t.pumpAndSettle();
+    await t.tap(find.textContaining('Añadir al pedido'));
+    await t.pumpAndSettle();
+    final antes = t.getSemantics(find.text('Al punto')).id;
+    await t.tap(find.text('Al punto'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Error:'), findsNothing);
+    expect(t.getSemantics(find.text('Al punto')).id, antes); // mismo nodo
+    h.dispose();
+  });
+
+  testWidgets('R2: al eliminar, el foco va a «Deshacer»; al deshacer, se anuncia y vuelve a «Eliminar»', (t) async {
+    pantallaMovil(t, altoLogico: 2400);
+    final h = t.ensureSemantics();
+    final s = mesaDePrueba(conPedido: true);
+    await t.pumpWidget(CartaClaraApp(estado: s, rutaInicial: Rutas.pedido));
+    await t.pumpAndSettle();
+    await t.tap(find.bySemanticsLabel('Eliminar Croquetas caseras (6 uds.)'));
+    await t.pumpAndSettle();
+    expect(enfocado(t, find.text('Deshacer')), isTrue);
+    await t.tap(find.text('Deshacer'));
+    await t.pumpAndSettle();
+    final recuperado = find.text('Recuperado: Croquetas caseras (6 uds.)');
+    expect(recuperado, findsOneWidget);
+    expect(enRegionViva(t.getSemantics(recuperado)), isTrue);
+    expect(enfocado(t, find.bySemanticsLabel('Eliminar Croquetas caseras (6 uds.)')), isTrue);
+    expect(s.pedido.length, 2);
+    h.dispose();
+  });
+
+  testWidgets('R3: pulsar otra vez «Camarero avisado» lo recuerda, y cancelar se anuncia y enfoca «Llamar»', (t) async {
+    pantallaMovil(t);
+    final h = t.ensureSemantics();
+    final s = mesaDePrueba();
+    await t.pumpWidget(CartaClaraApp(estado: s, rutaInicial: Rutas.carta));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Llamar al camarero'));
+    await t.pumpAndSettle();
+    await t.tap(find.textContaining('Camarero avisado ('));
+    await t.pumpAndSettle();
+    final ya = find.textContaining('El camarero ya está avisado desde las');
+    expect(ya, findsOneWidget);
+    expect(enRegionViva(t.getSemantics(ya)), isTrue);
+    await t.tap(find.text('Cancelar aviso'));
+    await t.pumpAndSettle();
+    final cancelado = find.text('Aviso al camarero cancelado.');
+    expect(enRegionViva(t.getSemantics(cancelado)), isTrue);
+    expect(enfocado(t, find.text('Llamar al camarero')), isTrue);
+    expect(s.camareroAvisado, isNull);
+    h.dispose();
+  });
+
+  testWidgets('R2: al 200 % y con «Añadido al pedido», los botones del bloque inferior se ven enteros', (t) async {
+    // Pantalla del emulador de referencia (Pixel, 1080 × 2424 a 2,625).
+    t.view.physicalSize = const Size(1080, 2424);
+    t.view.devicePixelRatio = 2.625;
+    t.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(t.view.reset);
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    final s = mesaDePrueba();
+    await t.pumpWidget(CartaClaraApp(estado: s, rutaInicial: Rutas.carta));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Ensalada de la huerta'));
+    await t.pumpAndSettle();
+    await t.tap(find.textContaining('Añadir al pedido'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Añadido al pedido'), findsOneWidget);
+    final alto = t.getSize(find.byType(Scaffold)).height;
+    // Con ×2 lineal, «Pedir la cuenta» queda por debajo y se alcanza desplazando
+    // el bloque; con el escalado de Android 16 (no lineal) cabe entero.
+    for (final texto in ['Revisar y enviar mi pedido', 'Llamar al camarero']) {
+      final r = t.getRect(find.ancestor(of: find.textContaining(texto), matching: find.byWidgetPredicate((w) => w is ButtonStyleButton)).first);
+      expect(r.top, greaterThanOrEqualTo(alto * 0.25), reason: texto); // dentro del bloque inferior
+      expect(r.bottom, lessThanOrEqualTo(alto), reason: texto); // entero en pantalla
+    }
+    // El bloque no tiene nodo de desplazamiento propio: Android recibe la
+    // posición real de sus botones (antes la del primer dibujo).
+    expect(find.byType(SingleChildScrollView), findsNothing);
+  });
 }
