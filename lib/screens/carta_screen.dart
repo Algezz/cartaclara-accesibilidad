@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import '../app_state.dart';
 import '../data/demo_data.dart';
@@ -30,52 +31,65 @@ class _CartaScreenState extends State<CartaScreen> {
     final visibles = carta.where((p) => p.cumple(s.filtro)).toList();
     final secciones = {for (final p in carta) p.seccion};
     final tt = Theme.of(context).textTheme;
-    return CcPantalla(
-      titulo: 'Carta',
-      cuerpo: [
-        // Botón de filtro destacado (PN-02 de la semana 3).
-        FilledButton.tonalIcon(
-          style: FilledButton.styleFrom(
-            backgroundColor: CcColors.primarioContenedor,
-            foregroundColor: CcColors.sobrePrimarioContenedor,
-            alignment: Alignment.centerLeft,
-            side: const BorderSide(color: CcColors.primario, width: 2),
-          ),
-          onPressed: () {
-            setState(() => _aviso = null);
-            Navigator.of(context).pushNamed(Rutas.filtro);
-          },
-          icon: const Icon(Icons.filter_list),
-          label: Text('¿Tienes alguna alergia? Filtrar la carta por alérgenos · ${switch (s.filtro.length) {
-            0 => 'ningún filtro activo',
-            1 => '1 filtro activo', // antes «1 activos» (fase 4)
-            final n => '$n filtros activos',
-          }}'),
-        ),
-        if (s.filtro.isNotEmpty)
-          MensajeEstado(
-            tipo: TipoMensaje.info,
-            titulo: 'Mostrando ${visibles.length} de ${carta.length} platos',
-            detalle: 'Sin: ${s.filtro.join(', ').toLowerCase()}. Se ocultan también los platos con posibles trazas o sin información.',
-            accion: TextButton(onPressed: () => s.aplicarFiltro({}), child: const Text('Quitar filtros')),
-          ),
-        if (visibles.isEmpty)
-          const MensajeEstado(tipo: TipoMensaje.aviso, anunciar: true, titulo: 'Ningún plato cumple todos los filtros',
-              detalle: 'Quita algún alérgeno o pregunta al camarero.'),
-        for (final sec in secciones)
-          if (visibles.any((p) => p.seccion == sec)) ...[
-            Padding(
-              padding: const EdgeInsets.only(top: CcSpace.e5, bottom: CcSpace.e2),
-              child: Semantics(header: true, headingLevel: 2, child: Text(sec, style: tt.titleMedium)),
+    // Al desplazar la carta se quita «Añadido al pedido»: ya se ha visto y
+    // anunciado, y con texto grande dejaba solo una franja de carta (prueba U01).
+    return NotificationListener<UserScrollNotification>(
+      onNotification: (n) {
+        if (_aviso != null && n.direction != ScrollDirection.idle) setState(() => _aviso = null);
+        return false;
+      },
+      child: CcPantalla(
+        titulo: 'Carta',
+        cuerpo: [
+          // Botón de filtro destacado (PN-02 de la semana 3).
+          FilledButton.tonalIcon(
+            style: FilledButton.styleFrom(
+              backgroundColor: CcColors.primarioContenedor,
+              foregroundColor: CcColors.sobrePrimarioContenedor,
+              alignment: Alignment.centerLeft,
+              side: const BorderSide(color: CcColors.primario, width: 2),
             ),
-            for (final p in visibles.where((p) => p.seccion == sec)) _FilaPlato(plato: p, onTap: () => _abrirPlato(p.id)),
-          ],
-      ],
-      // El resultado va en el bloque fijo: dentro de la lista quedaba fuera de
-      // la pantalla si la carta estaba desplazada, y TalkBack no lo leía.
-      inferior: BloqueMesa(
-        mostrarPedido: true,
-        encima: _aviso == null ? null : MensajeEstado(tipo: TipoMensaje.exito, titulo: _aviso!),
+            onPressed: () {
+              setState(() => _aviso = null);
+              Navigator.of(context).pushNamed(Rutas.filtro);
+            },
+            icon: const Icon(Icons.filter_list),
+            label: Text('¿Tienes alguna alergia? Filtrar la carta por alérgenos · ${switch (s.filtro.length) {
+              0 => 'ningún filtro activo',
+              1 => '1 filtro activo', // antes «1 activos» (fase 4)
+              final n => '$n filtros activos',
+            }}'),
+          ),
+          if (s.filtro.isNotEmpty)
+            MensajeEstado(
+              tipo: TipoMensaje.info,
+              titulo: 'Mostrando ${visibles.length} de ${carta.length} platos',
+              detalle:
+                  'Sin: ${s.filtro.join(', ').toLowerCase()}. Se ocultan también los platos con posibles trazas o sin información.',
+              accion: TextButton(onPressed: () => s.aplicarFiltro({}), child: const Text('Quitar filtros')),
+            ),
+          if (visibles.isEmpty)
+            const MensajeEstado(
+                tipo: TipoMensaje.aviso,
+                anunciar: true,
+                titulo: 'Ningún plato cumple todos los filtros',
+                detalle: 'Quita algún alérgeno o pregunta al camarero.'),
+          for (final sec in secciones)
+            if (visibles.any((p) => p.seccion == sec)) ...[
+              Padding(
+                padding: const EdgeInsets.only(top: CcSpace.e5, bottom: CcSpace.e2),
+                child: Semantics(header: true, headingLevel: 2, child: Text(sec, style: tt.titleMedium)),
+              ),
+              for (final p in visibles.where((p) => p.seccion == sec))
+                _FilaPlato(plato: p, onTap: () => _abrirPlato(p.id)),
+            ],
+        ],
+        // El resultado va en el bloque fijo: dentro de la lista quedaba fuera de
+        // la pantalla si la carta estaba desplazada, y TalkBack no lo leía.
+        inferior: BloqueMesa(
+          mostrarPedido: true,
+          encima: _aviso == null ? null : MensajeEstado(tipo: TipoMensaje.exito, titulo: _aviso!),
+        ),
       ),
     );
   }
@@ -119,7 +133,8 @@ class _FilaPlato extends StatelessWidget {
                           children: [
                             Text(plato.nombre, style: tt.titleSmall),
                             if (plato.agotado)
-                              const Text('Agotado hoy', style: TextStyle(fontWeight: FontWeight.w700, color: CcColors.sobreDeshabilitado)),
+                              const Text('Agotado hoy',
+                                  style: TextStyle(fontWeight: FontWeight.w700, color: CcColors.sobreDeshabilitado)),
                             Text(plato.textoAlergenos, style: tt.bodySmall),
                           ],
                         ),

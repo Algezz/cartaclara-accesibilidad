@@ -242,4 +242,18 @@ void main() {
     // posición real de sus botones (antes la del primer dibujo).
     expect(find.byType(SingleChildScrollView), findsNothing);
   });
+
+  testWidgets('U01: al desplazar la carta se quita «Añadido al pedido» y vuelve el espacio', (t) async {
+    pantallaMovil(t, escalaTexto: 2.0);
+    await t.pumpWidget(CartaClaraApp(estado: mesaDePrueba(), rutaInicial: Rutas.carta));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Ensalada de la huerta'));
+    await t.pumpAndSettle();
+    await t.tap(find.textContaining('Añadir al pedido'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Añadido al pedido'), findsOneWidget);
+    await t.drag(find.byType(ListView), const Offset(0, -150));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Añadido al pedido'), findsNothing);
+  });
 }
