@@ -105,4 +105,24 @@ void main() {
     expect(find.text('18,00 €'), findsOneWidget);
     expect(find.byType(PedidoScreen), findsNothing);
   });
+
+  testWidgets('PR09: tras el error del punto se conservan la cantidad y el acompañamiento elegidos', (t) async {
+    pantallaMovil(t, altoLogico: 2400);
+    final s = mesaDePrueba();
+    await t.pumpWidget(CartaClaraApp(estado: s, rutaInicial: Rutas.plato));
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip('Añadir uno de Entrecot de ternera'));
+    await t.tap(find.text('Patatas fritas'));
+    await t.pumpAndSettle();
+    await t.tap(find.textContaining('Añadir al pedido'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Error: falta elegir el punto'), findsOneWidget);
+    expect(find.text('Añadir al pedido · 39,00\u00A0€'), findsOneWidget); // 2 × (18 + 1,50)
+    await t.tap(find.text('Al punto'));
+    await t.pumpAndSettle();
+    await t.tap(find.textContaining('Añadir al pedido'));
+    await t.pumpAndSettle();
+    final l = s.pedido.single;
+    expect((l.cantidad, l.punto, l.acompanamiento), (2, 'Al punto', 'Patatas fritas'));
+  });
 }
