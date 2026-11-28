@@ -27,6 +27,8 @@ void main() {
       final cuenta = t.getRect(find.text('Pedir la cuenta'));
       expect(llamar.left, lessThan(cuenta.left), reason: '$ruta: «Llamar» a la izquierda');
       posiciones[ruta] = (llamar, cuenta);
+      // ignore: avoid_print
+      print('PR07 $ruta llamar=$llamar cuenta=$cuenta');
     }
     final (llamarP2, cuentaP2) = posiciones[Rutas.carta]!;
     for (final MapEntry(key: ruta, value: (llamar, cuenta)) in posiciones.entries) {
@@ -76,6 +78,8 @@ void main() {
       }
     }
     expect(combinaciones, 14 + 91);
+    // ignore: avoid_print
+    print('PR15 combinaciones=$combinaciones');
   });
 
   test('PR15: los importes de la cuenta cuadran (líneas, suplemento y total)', () {

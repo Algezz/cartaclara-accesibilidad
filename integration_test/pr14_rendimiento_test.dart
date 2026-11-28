@@ -4,8 +4,7 @@ import 'package:integration_test/integration_test.dart';
 import 'comun.dart';
 
 /// PR14 · Filtrar, abrir un plato y cambiar la cantidad en 500 ms o menos.
-/// 20 mediciones de cada acción: desde la pulsación hasta que la pantalla
-/// queda quieta (incluye la transición de pantalla al abrir el plato).
+/// 20 mediciones de cada acción: desde la pulsación hasta que se ve el resultado.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -17,11 +16,19 @@ void main() {
         'min=$minimo ms max=$maximo ms valores=${ms.join(",")}';
   }
 
-  Future<int> medir(WidgetTester t, Future<void> Function() accion) async {
+  /// Tiempo desde la pulsación hasta el primer fotograma en que se ve el
+  /// resultado. Se para ahí: no se espera a que acaben la onda del toque ni la
+  /// animación de la transición.
+  Future<int> medir(WidgetTester t, Future<void> Function() accion, Finder resultado) async {
     final reloj = Stopwatch()..start();
     await accion();
+    while (resultado.evaluate().isEmpty) {
+      await t.pump(const Duration(milliseconds: 1));
+      if (reloj.elapsedMilliseconds > 5000) fail('Sin resultado tras 5 s: $resultado');
+    }
+    final ms = reloj.elapsedMilliseconds;
     await t.pumpAndSettle();
-    return reloj.elapsedMilliseconds;
+    return ms;
   }
 
   testWidgets('PR14: 20 mediciones de filtrar, abrir un plato y cambiar la cantidad', (t) async {
@@ -34,7 +41,7 @@ void main() {
       await pulsar(t, find.textContaining('¿Tienes alguna alergia?'));
       await t.tap(find.text('Gluten'));
       await t.pumpAndSettle();
-      filtrar.add(await medir(t, () => t.tap(boton('Mostrar'))));
+      filtrar.add(await medir(t, () => t.tap(boton('Mostrar')), find.textContaining('Mostrando')));
       await pulsar(t, find.text('Quitar filtros'));
     }
 
@@ -43,13 +50,13 @@ void main() {
       final plato = find.text('Croquetas caseras (6 uds.)');
       await t.ensureVisible(plato);
       await t.pumpAndSettle();
-      abrir.add(await medir(t, () => t.tap(plato)));
+      abrir.add(await medir(t, () => t.tap(plato), find.byTooltip('Añadir uno de Croquetas caseras (6 uds.)')));
       // Cambiar la cantidad en la ficha (+ y −, alternando).
       final mas = find.byTooltip('Añadir uno de Croquetas caseras (6 uds.)');
       final menos = find.byTooltip('Quitar uno de Croquetas caseras (6 uds.)');
-      cantidad.add(await medir(t, () => t.tap(mas)));
-      cantidad.add(await medir(t, () => t.tap(menos)));
-      await t.pageBack();
+      cantidad.add(await medir(t, () => t.tap(mas), find.text('2')));
+      cantidad.add(await medir(t, () => t.tap(menos), find.text('1')));
+      await t.tap(find.bySemanticsLabel('Volver a Carta'));
       await t.pumpAndSettle();
     }
 

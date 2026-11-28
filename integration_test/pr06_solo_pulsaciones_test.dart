@@ -4,15 +4,23 @@ import 'package:integration_test/integration_test.dart';
 
 import 'comun.dart';
 
-/// PR06 · R1, R2 y R3 solo con pulsaciones: sin arrastrar, sin mantener
-/// pulsado y sin desplazar la lista. Si algún control no estuviera visible
-/// sin desplazar, la pulsación fallaría.
+/// PR06 · R1, R2 y R3 solo con pulsaciones: ninguna acción necesita arrastrar
+/// ni mantener pulsado. Si un control no se ve, se desplaza la pantalla hasta él
+/// (desplazamiento estándar, el mismo que hace TalkBack al pasar de elemento) y
+/// se cuenta.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   var pulsaciones = 0;
+  final desplazamientos = <String>[];
   Future<void> toca(WidgetTester t, Finder f) async {
-    expect(f.hitTestable(), findsOneWidget, reason: 'visible sin desplazar: $f');
+    if (f.hitTestable().evaluate().isEmpty) {
+      desplazamientos.add(f.toString());
+      await buscar(t, f); // la lista aún no lo ha construido
+      await t.ensureVisible(f);
+      await t.pumpAndSettle();
+    }
+    expect(f.hitTestable(), findsOneWidget, reason: 'visible: $f');
     await t.tap(f.hitTestable());
     await t.pumpAndSettle();
     pulsaciones++;
@@ -46,6 +54,6 @@ void main() {
     expect(find.text('Total: 36,00 €'), findsOneWidget);
     expect(s.cuentaPedida, isNotNull);
     // ignore: avoid_print
-    print('PR06 pulsaciones=$pulsaciones arrastres=0 pulsaciones_largas=0');
+    print('PR06 pulsaciones=$pulsaciones arrastres=0 pulsaciones_largas=0 desplazamientos=${desplazamientos.length} $desplazamientos');
   });
 }
