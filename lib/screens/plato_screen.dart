@@ -145,7 +145,10 @@ class _PlatoScreenState extends State<PlatoScreen> {
           Semantics(
             container: true,
             explicitChildNodes: true,
+            // Centrada: a la izquierda quedaba fuera de la zona cómoda del pulgar
+            // derecho al usar el móvil con una mano (prueba U03).
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 // El nombre del plato va en el nombre accesible (memoria v4, apartado 23).
                 Semantics(

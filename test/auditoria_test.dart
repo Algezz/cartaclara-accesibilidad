@@ -256,4 +256,14 @@ void main() {
     await t.pumpAndSettle();
     expect(find.textContaining('Añadido al pedido'), findsNothing);
   });
+
+  testWidgets('U03: en P4 la fila de cantidad está centrada (zona del pulgar con una mano)', (t) async {
+    pantallaMovil(t, altoLogico: 2400);
+    await t.pumpWidget(CartaClaraApp(estado: mesaDePrueba(), rutaInicial: Rutas.plato));
+    await t.pumpAndSettle();
+    final ancho = t.getSize(find.byType(Scaffold)).width;
+    final menos = t.getCenter(find.byTooltip('Quitar uno de Entrecot de ternera'));
+    final mas = t.getCenter(find.byTooltip('Añadir uno de Entrecot de ternera'));
+    expect(((menos.dx + mas.dx) / 2 - ancho / 2).abs(), lessThan(8));
+  });
 }
