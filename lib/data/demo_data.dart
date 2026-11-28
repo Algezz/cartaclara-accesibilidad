@@ -47,6 +47,10 @@ class Plato {
       (conInformacion && !contiene.any(filtro.contains) && !trazas.any(filtro.contains));
 }
 
+/// Versión hablada de un texto con importes o cantidades: TalkBack recibía
+/// «9,00 €» y «2 × Croquetas» tal cual. Lo que se ve no cambia.
+String voz(String visible) => visible.replaceAll('\u00A0€', ' euros').replaceAll(' × ', ' por ');
+
 /// Espacio de no separación: el importe y «€» no se parten de línea con texto grande.
 String euros(int centimos) => '${(centimos / 100).toStringAsFixed(2).replaceAll('.', ',')}\u00A0€';
 

@@ -27,18 +27,29 @@ class _PedidoScreenState extends State<PedidoScreen> {
   LineaPedido? _cambiada;
 
   Future<void> _cambiar(LineaPedido l) async {
-    setState(() { _guardado = null; _eliminado = null; });
+    setState(() {
+      _guardado = null;
+      _eliminado = null;
+    });
     final r = await Navigator.of(context).pushNamed(Rutas.plato, arguments: l);
     if (mounted) setState(() => _guardado = r as String?);
   }
 
   Future<void> _enviar(MesaState s) async {
     // Botón desactivado mientras se envía: una doble pulsación no duplica el pedido (F01).
-    setState(() { _enviando = true; _falloEnvio = false; _eliminado = null; _guardado = null; });
+    setState(() {
+      _enviando = true;
+      _falloEnvio = false;
+      _eliminado = null;
+      _guardado = null;
+    });
     await Future<void>.delayed(retrasoEnvio);
     if (!mounted) return;
     if (!s.enviar()) {
-      setState(() { _enviando = false; _falloEnvio = true; });
+      setState(() {
+        _enviando = false;
+        _falloEnvio = true;
+      });
       return;
     }
     Navigator.of(context).pushReplacementNamed(Rutas.envio);
@@ -49,6 +60,20 @@ class _PedidoScreenState extends State<PedidoScreen> {
     final s = MesaScope.of(context);
     final tt = Theme.of(context).textTheme;
     final total = euros(s.totalSinEnviar);
+    final grande = MediaQuery.textScalerOf(context).scale(16) > 24;
+    final botonEnviar = FilledButton(
+      onPressed: _enviando ? null : () => _enviar(s),
+      child: _enviando
+          ? const Row(mainAxisSize: MainAxisSize.min, children: [
+              // El estado ya lo anuncia el mensaje de arriba: el indicador es decorativo.
+              ExcludeSemantics(
+                child: SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 3)),
+              ),
+              SizedBox(width: CcSpace.e3),
+              Flexible(child: Text('Enviando…')),
+            ])
+          : TextoVoz(_falloEnvio ? 'Reintentar el envío · $total' : 'Enviar pedido a cocina · $total'),
+    );
     return CcPantalla(
       titulo: 'Mi pedido',
       volverA: 'Seguir eligiendo',
@@ -70,7 +95,7 @@ class _PedidoScreenState extends State<PedidoScreen> {
                   // Al cambiar la cantidad, TalkBack lee la línea actualizada.
                   Semantics(
                     liveRegion: identical(l, _cambiada),
-                    label: '${l.cantidad} × ${l.plato.nombre}, ${euros(l.importe)}',
+                    label: voz('${l.cantidad} × ${l.plato.nombre}, ${euros(l.importe)}'),
                     excludeSemantics: true,
                     child: Row(children: [
                       Expanded(child: Text('${l.cantidad} × ${l.plato.nombre}', style: tt.titleSmall)),
@@ -83,13 +108,23 @@ class _PedidoScreenState extends State<PedidoScreen> {
                   Wrap(spacing: CcSpace.e3, runSpacing: CcSpace.e3, children: [
                     IconButton(
                       tooltip: 'Quitar uno de ${l.plato.nombre}',
-                      onPressed: l.cantidad > 1 && !_enviando ? () => setState(() { l.cantidad--; _cambiada = l; }) : null,
+                      onPressed: l.cantidad > 1 && !_enviando
+                          ? () => setState(() {
+                                l.cantidad--;
+                                _cambiada = l;
+                              })
+                          : null,
                       icon: const Icon(Icons.remove),
                     ),
                     IconButton(
                       tooltip: 'Añadir uno de ${l.plato.nombre}',
                       // Mismo límite que en la ficha del plato (1 a 9): RC-01 de la revisión cruzada.
-                      onPressed: l.cantidad < 9 && !_enviando ? () => setState(() { l.cantidad++; _cambiada = l; }) : null,
+                      onPressed: l.cantidad < 9 && !_enviando
+                          ? () => setState(() {
+                                l.cantidad++;
+                                _cambiada = l;
+                              })
+                          : null,
                       icon: const Icon(Icons.add),
                     ),
                     if (l.plato.pideElPunto)
@@ -104,7 +139,12 @@ class _PedidoScreenState extends State<PedidoScreen> {
                         foregroundColor: CcColors.error,
                         side: const BorderSide(color: CcColors.error, width: 2),
                       ),
-                      onPressed: _enviando ? null : () => setState(() { _eliminado = (i, l); s.eliminar(l); }),
+                      onPressed: _enviando
+                          ? null
+                          : () => setState(() {
+                                _eliminado = (i, l);
+                                s.eliminar(l);
+                              }),
                       icon: const Icon(Icons.delete),
                       label: Text('Eliminar', semanticsLabel: 'Eliminar ${l.plato.nombre}'),
                     ),
@@ -115,9 +155,11 @@ class _PedidoScreenState extends State<PedidoScreen> {
           ),
         if (s.pedido.isNotEmpty) ...[
           const SizedBox(height: CcSpace.e3),
-          Text('Total: $total', style: tt.titleLarge),
-          Text('El pedido no se envía hasta que pulses «Enviar pedido a cocina». '
-              'Al enviarlo llega a cocina y después puedes seguir pidiendo.', style: tt.bodySmall),
+          TextoVoz('Total: $total', style: tt.titleLarge),
+          Text(
+              'El pedido no se envía hasta que pulses «Enviar pedido a cocina». '
+              'Al enviarlo llega a cocina y después puedes seguir pidiendo.',
+              style: tt.bodySmall),
         ],
       ],
       // Los mensajes de resultado van en el bloque fijo, junto al botón que los
@@ -130,11 +172,15 @@ class _PedidoScreenState extends State<PedidoScreen> {
           children: [
             if (_enviando)
               const MensajeEstado(tipo: TipoMensaje.info, anunciar: true, titulo: 'Enviando el pedido a cocina…'),
+            // Con texto grande, el error ocupa todo el bloque inferior y el botón
+            // quedaba debajo: en ese caso «Reintentar» va primero (auditoría).
+            if (s.pedido.isNotEmpty && grande && _falloEnvio) botonEnviar,
             if (_falloEnvio)
               const MensajeEstado(
                 tipo: TipoMensaje.error,
                 titulo: 'no se ha podido enviar el pedido.',
-                detalle: 'No se ha perdido nada: tu pedido sigue guardado. Comprueba la conexión y vuelve a intentarlo.',
+                detalle:
+                    'No se ha perdido nada: tu pedido sigue guardado. Comprueba la conexión y vuelve a intentarlo.',
               ),
             if (_guardado != null) MensajeEstado(tipo: TipoMensaje.exito, titulo: _guardado!),
             if (_eliminado != null)
@@ -143,24 +189,14 @@ class _PedidoScreenState extends State<PedidoScreen> {
                 anunciar: true,
                 titulo: 'Eliminado: ${_eliminado!.$2.plato.nombre}',
                 accion: TextButton(
-                  onPressed: () => setState(() { s.recuperar(_eliminado!.$1, _eliminado!.$2); _eliminado = null; }),
+                  onPressed: () => setState(() {
+                    s.recuperar(_eliminado!.$1, _eliminado!.$2);
+                    _eliminado = null;
+                  }),
                   child: const Text('Deshacer'),
                 ),
               ),
-            if (s.pedido.isNotEmpty)
-              FilledButton(
-                onPressed: _enviando ? null : () => _enviar(s),
-                child: _enviando
-                    ? const Row(mainAxisSize: MainAxisSize.min, children: [
-                        // El estado ya lo anuncia el mensaje de arriba: el indicador es decorativo.
-                        ExcludeSemantics(
-                          child: SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 3)),
-                        ),
-                        SizedBox(width: CcSpace.e3),
-                        Flexible(child: Text('Enviando…')),
-                      ])
-                    : Text(_falloEnvio ? 'Reintentar el envío · $total' : 'Enviar pedido a cocina · $total'),
-              ),
+            if (s.pedido.isNotEmpty && !(grande && _falloEnvio)) botonEnviar,
           ],
         ),
       ),

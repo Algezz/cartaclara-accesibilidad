@@ -125,7 +125,7 @@ class _FilaPlato extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: CcSpace.e3),
-                      Text(euros(plato.precioCentimos), style: tt.titleSmall?.copyWith(color: CcColors.primario)),
+                      TextoVoz(euros(plato.precioCentimos), style: tt.titleSmall?.copyWith(color: CcColors.primario)),
                     ],
                   ),
                 ),

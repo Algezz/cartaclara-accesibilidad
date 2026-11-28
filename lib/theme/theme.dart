@@ -14,7 +14,27 @@ import 'tokens.dart';
 ///   fondo de la página, porque el azul de foco no contrasta con el primario.
 /// * Selección, error y deshabilitado no dependen solo del color: el tema añade
 ///   bordes de distinto grosor y los componentes muestran icono y texto.
-ThemeData buildCartaClaraTheme() {
+/// Factor de los iconos según el texto del sistema: crecen con él, con un
+/// máximo de 1,75× (24 → 42 px) para que no tapen el texto (auditoría).
+double escalaIconos(TextScaler escala) => (escala.scale(24) / 24).clamp(1.0, 1.75);
+
+/// Tema con los iconos escalados por [escalaIconos]. Los botones fijan su propio
+/// tamaño de icono, así que se ajusta en cada tema de botón.
+ThemeData buildCartaClaraTheme({double escalaIconos = 1}) {
+  final base = _temaBase();
+  if (escalaIconos == 1) return base;
+  final enBoton = WidgetStatePropertyAll(20 * escalaIconos);
+  return base.copyWith(
+    iconTheme: base.iconTheme.copyWith(size: 24 * escalaIconos),
+    filledButtonTheme: FilledButtonThemeData(style: base.filledButtonTheme.style?.copyWith(iconSize: enBoton)),
+    outlinedButtonTheme: OutlinedButtonThemeData(style: base.outlinedButtonTheme.style?.copyWith(iconSize: enBoton)),
+    textButtonTheme: TextButtonThemeData(style: base.textButtonTheme.style?.copyWith(iconSize: enBoton)),
+    iconButtonTheme: IconButtonThemeData(
+        style: (base.iconButtonTheme.style ?? const ButtonStyle()).copyWith(iconSize: WidgetStatePropertyAll(24 * escalaIconos))),
+  );
+}
+
+ThemeData _temaBase() {
   const scheme = ColorScheme(
     brightness: Brightness.light,
     primary: CcColors.primario,

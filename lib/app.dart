@@ -25,6 +25,11 @@ class CartaClaraApp extends StatelessWidget {
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         initialRoute: rutaInicial,
         onGenerateRoute: generarRuta,
+        // Los iconos crecen con el texto del sistema (con un máximo).
+        builder: (context, child) => Theme(
+          data: buildCartaClaraTheme(escalaIconos: escalaIconos(MediaQuery.textScalerOf(context))),
+          child: child!,
+        ),
         // No se fija textScaler: se respeta el tamaño de texto del sistema.
       ),
     );

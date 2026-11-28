@@ -1,7 +1,7 @@
 1. Volver a Carta · botón
 2. Entrecot de ternera, Mesa 12 · encabezado
 3. Fase 1 de 3: Preparar pedido
-4. 18,00 €
+4. 18,00 euros
 5. 250 g a la plancha.
 6. Alérgenos · encabezado
 7. Sin alérgenos declarados.
@@ -17,9 +17,9 @@ sin rosa por dentro · opción · sin marcar
 13. Acompañamiento (opcional) · encabezado
 14. Sin extras · opción · marcada
 15. Patatas fritas
-más 1,50 € · opción · sin marcar
+más 1,50 euros · opción · sin marcar
 16. Ensalada
-más 1,50 € · opción · sin marcar
-17. Añadir al pedido · 18,00 € · botón
+más 1,50 euros · opción · sin marcar
+17. Añadir al pedido · 18,00 euros · botón
 18. Llamar al camarero · botón
 19. Pedir la cuenta · botón

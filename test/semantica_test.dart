@@ -47,7 +47,7 @@ void main() {
     final orden = ordenDeLectura(t);
     final croquetas = orden.firstWhere((l) => l.contains('Croquetas'));
     expect(croquetas, contains('Contiene: gluten, leche, huevo'));
-    expect(croquetas, contains('9,00\u00A0€'));
+    expect(croquetas, contains('9,00 euros')); // etiqueta hablada: «euros», no «€»
     expect(croquetas, contains('botón'));
     h.dispose();
   });
@@ -240,9 +240,9 @@ void main() {
     await t.pumpAndSettle();
     final orden = ordenDeLectura(t);
     int pos(String x) => orden.indexWhere((l) => l.contains(x));
-    expect(pos('Total: 27,00\u00A0€'), lessThan(pos('Detalle · encabezado')));
+    expect(pos('Total: 27,00 euros'), lessThan(pos('Detalle · encabezado')));
     expect(pos('Detalle · encabezado'), lessThan(pos('Croquetas')));
-    expect(orden.firstWhere((l) => l.contains('Croquetas')), contains('1 × 9,00\u00A0€'));
+    expect(orden.firstWhere((l) => l.contains('Croquetas')), contains('1 por 9,00 euros'));
     h.dispose();
   });
 

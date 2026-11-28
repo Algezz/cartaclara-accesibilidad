@@ -32,7 +32,7 @@ class EnvioScreen extends StatelessWidget {
           for (final l in envio.lineas)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: CcSpace.e1),
-              child: Text(
+              child: TextoVoz(
                 '${l.cantidad} × ${l.plato.nombre}${l.opciones.isEmpty ? '' : ' · ${l.opciones}'}',
                 style: tt.bodyMedium,
               ),

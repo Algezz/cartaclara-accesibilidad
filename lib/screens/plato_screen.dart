@@ -76,7 +76,7 @@ class _PlatoScreenState extends State<PlatoScreen> {
       cuerpo: [
         const FasesPedido(actual: 1),
         const SizedBox(height: CcSpace.e3),
-        Text(euros(p.precioCentimos), style: tt.headlineSmall?.copyWith(color: CcColors.primario)),
+        TextoVoz(euros(p.precioCentimos), style: tt.headlineSmall?.copyWith(color: CcColors.primario)),
         if (p.descripcion.isNotEmpty) Text(p.descripcion),
         const SizedBox(height: CcSpace.e4),
         Semantics(header: true, headingLevel: 2, child: Text('Alérgenos', style: tt.titleMedium)),
@@ -119,7 +119,7 @@ class _PlatoScreenState extends State<PlatoScreen> {
                   RadioListTile<String>(
                     value: o,
                     title: Text(o),
-                    subtitle: o == _sinExtras ? null : Text('más ${euros(suplementoAcompanamiento)}'),
+                    subtitle: o == _sinExtras ? null : TextoVoz('más ${euros(suplementoAcompanamiento)}'),
                   ),
               ],
             ),
@@ -152,7 +152,7 @@ class _PlatoScreenState extends State<PlatoScreen> {
       inferior: BloqueMesa(
         encima: FilledButton(
           onPressed: p.agotado ? null : () => _confirmar(p),
-          child: Text(p.agotado ? 'No disponible' : '$accion · ${euros(unitario * _cantidad)}'),
+          child: TextoVoz(p.agotado ? 'No disponible' : '$accion · ${euros(unitario * _cantidad)}'),
         ),
       ),
     );

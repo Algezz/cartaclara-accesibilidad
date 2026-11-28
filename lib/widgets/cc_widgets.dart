@@ -200,6 +200,17 @@ class _TituloPantallaState extends State<_TituloPantalla> with SingleTickerProvi
   }
 }
 
+/// Texto con importes o cantidades: se ve igual y TalkBack lo lee con
+/// «euros» y «por» (ver [voz]).
+class TextoVoz extends StatelessWidget {
+  const TextoVoz(this.texto, {super.key, this.style});
+  final String texto;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) => Text(texto, style: style, semanticsLabel: voz(texto));
+}
+
 enum TipoMensaje { exito, error, info, aviso }
 
 /// Mensaje de estado: icono + texto + borde lateral. Nunca depende solo del
@@ -252,8 +263,8 @@ class MensajeEstado extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(tituloVisible, style: tt.titleSmall?.copyWith(color: texto)),
-                  if (detalle != null) Text(detalle!, style: tt.bodyMedium?.copyWith(color: texto)),
+                  Text(tituloVisible, semanticsLabel: voz(tituloVisible), style: tt.titleSmall?.copyWith(color: texto)),
+                  if (detalle != null) Text(detalle!, semanticsLabel: voz(detalle!), style: tt.bodyMedium?.copyWith(color: texto)),
                   if (accion != null) accion!,
                 ],
               ),
@@ -296,7 +307,7 @@ class BloqueMesa extends StatelessWidget {
                 const Icon(Icons.shopping_cart),
                 const SizedBox(width: CcSpace.e2),
                 Expanded(child: Text('Revisar y enviar mi pedido · ${s.platosSinEnviar} sin enviar')),
-                Text(euros(s.totalSinEnviar)),
+                TextoVoz(euros(s.totalSinEnviar)),
               ],
             ),
           ),

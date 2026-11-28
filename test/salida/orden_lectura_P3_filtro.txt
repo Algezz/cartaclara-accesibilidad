@@ -10,5 +10,5 @@
 10. Leche · casilla · sin marcar
 11. Frutos de cáscara · casilla · sin marcar
 12. Apio · casilla · sin marcar
-13. Mostaza · casilla · sin marcar
-14. Mostrar 7 platos · botón
+13. Mostrar 7 platos · botón
+14. Desmarcar todo · botón

@@ -40,14 +40,32 @@ class _FiltroScreenState extends State<FiltroScreen> {
         Text('Información declarada por el restaurante de demostración. Si tienes una alergia grave, '
             'confírmalo también con el personal.', style: Theme.of(context).textTheme.bodySmall),
       ],
-      inferior: FilledButton(
-        onPressed: () {
-          MesaScope.of(context).aplicarFiltro(_borrador);
-          Navigator.of(context).pop();
-        },
-        // Región viva: al marcar una casilla, TalkBack lee el nuevo recuento
-        // (antes solo decía «seleccionado», fase 4).
-        child: Semantics(liveRegion: _cambiado, child: Text('Mostrar $n platos')),
+      inferior: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          FilledButton(
+            onPressed: () {
+              MesaScope.of(context).aplicarFiltro(_borrador);
+              Navigator.of(context).pop();
+            },
+            // Región viva: al marcar una casilla, TalkBack lee el nuevo recuento
+            // (antes solo decía «seleccionado», fase 4).
+            child: Semantics(liveRegion: _cambiado, child: Text('Mostrar $n platos')),
+          ),
+          const SizedBox(height: CcSpace.e3),
+          // Como en el prototipo. Desactivado si no hay nada marcado; al pulsarlo,
+          // la región viva de arriba anuncia el nuevo recuento.
+          OutlinedButton(
+            onPressed: _borrador.isEmpty
+                ? null
+                : () => setState(() {
+                      _borrador.clear();
+                      _cambiado = true;
+                    }),
+            child: const Text('Desmarcar todo'),
+          ),
+        ],
       ),
     );
   }

@@ -4,13 +4,15 @@ import 'package:cartaclara/app.dart';
 import 'package:cartaclara/app_state.dart';
 import 'package:cartaclara/navigation/routes.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'utilidades.dart';
 
 /// Correcciones de la auditoría (apartado 27 de la memoria v5).
 void main() {
+  setUpAll(cargarFuentes); // medidas con la fuente real
+
   /// Mensajes que la app manda a la plataforma por el canal de accesibilidad
   /// (por ejemplo, el evento de foco).
   List<Map<Object?, Object?>> escucharAccesibilidad(WidgetTester t) {
@@ -71,6 +73,71 @@ void main() {
     await t.tap(find.byTooltip('Añadir uno de Entrecot de ternera'));
     await t.pumpAndSettle();
     expect(enRegionViva(t.getSemantics(find.text('2'))), isTrue);
+    h.dispose();
+  });
+
+  testWidgets('P5 al 200 %: con el error de envío, «Reintentar el envío» se ve sin desplazar el bloque', (t) async {
+    pantallaMovil(t, escalaTexto: 2.0);
+    final s = mesaDePrueba(conPedido: true)..simularFallo = true;
+    await t.pumpWidget(CartaClaraApp(estado: s, rutaInicial: Rutas.pedido));
+    await t.pumpAndSettle();
+    final enviar = find.textContaining('Enviar pedido a cocina');
+    await t.tap(enviar);
+    await t.pumpAndSettle();
+    expect(find.textContaining('Error: no se ha podido enviar'), findsOneWidget);
+    final boton = find.textContaining('Reintentar el envío');
+    final pantalla = t.getRect(find.byType(Scaffold));
+    final r = t.getRect(boton);
+    // Entero dentro de la pantalla, sin haber desplazado nada.
+    expect(r.top, greaterThanOrEqualTo(0));
+    expect(r.bottom, lessThanOrEqualTo(pantalla.bottom));
+    expect(boton.hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('Iconos: crecen con el texto del sistema, hasta 1,75×', (t) async {
+    double campana() => t.getSize(find.byIcon(Icons.notifications)).width;
+    pantallaMovil(t);
+    await t.pumpWidget(CartaClaraApp(estado: mesaDePrueba(), rutaInicial: Rutas.carta));
+    await t.pumpAndSettle();
+    final normal = campana();
+    pantallaMovil(t, escalaTexto: 2.0);
+    await t.pumpWidget(const SizedBox());
+    await t.pumpWidget(CartaClaraApp(estado: mesaDePrueba(), rutaInicial: Rutas.carta));
+    await t.pumpAndSettle();
+    expect(campana(), greaterThan(normal));
+    expect(campana(), lessThanOrEqualTo(20 * 1.75));
+  });
+
+  testWidgets('P3: «Desmarcar todo» quita todas las marcas y se anuncia el nuevo recuento', (t) async {
+    pantallaMovil(t, altoLogico: 2400);
+    final h = t.ensureSemantics();
+    await t.pumpWidget(CartaClaraApp(estado: mesaDePrueba(), rutaInicial: Rutas.filtro));
+    await t.pumpAndSettle();
+    expect(ordenDeLectura(t), contains('Desmarcar todo · botón · desactivado'));
+    await t.tap(find.text('Gluten'));
+    await t.tap(find.text('Leche'));
+    await t.pumpAndSettle();
+    expect(ordenDeLectura(t), contains('Desmarcar todo · botón'));
+    await t.tap(find.text('Desmarcar todo'));
+    await t.pumpAndSettle();
+    expect(find.byWidgetPredicate((w) => w is CheckboxListTile && w.value == true), findsNothing);
+    final mostrar = find.text('Mostrar 12 platos');
+    expect(mostrar, findsOneWidget);
+    expect(enRegionViva(t.getSemantics(mostrar)), isTrue);
+    h.dispose();
+  });
+
+  testWidgets('Importes y cantidades en voz: «euros» y «por», sin cambiar lo que se ve', (t) async {
+    pantallaMovil(t, altoLogico: 2400);
+    final h = t.ensureSemantics();
+    final s = mesaDePrueba(conPedido: true)..enviar();
+    await t.pumpWidget(CartaClaraApp(estado: s, rutaInicial: Rutas.cuenta));
+    await t.pumpAndSettle();
+    expect(find.text('Total: 27,00 €'), findsOneWidget); // se ve igual
+    final orden = ordenDeLectura(t);
+    expect(orden, contains('Total: 27,00 euros'));
+    expect(orden.where((l) => l.contains('€') || l.contains('×')), isEmpty);
+    expect(orden.firstWhere((l) => l.contains('Croquetas')), startsWith('1 por Croquetas caseras (6 uds.)'));
     h.dispose();
   });
 }
