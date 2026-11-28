@@ -1,54 +1,14 @@
-00:00 +0: loading /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/integration_test/r3_test.dart
+00:00 +0: loading /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/integration_test/r1_test.dart
 Running Gradle task 'assembleDebug'...                          
 WARNING: A restricted method in java.lang.System has been called
 WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/Users/javier/.gradle/wrapper/dists/gradle-9.3.1-all/9ot9r568e8zfvvd4mn8rbu1j0/gradle-9.3.1/lib/native-platform-0.22-milestone-29.jar)
 WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
 
-Running Gradle task 'assembleDebug'...                             11,2s
+Running Gradle task 'assembleDebug'...                             12,3s
 ✓ Built build/app/outputs/flutter-apk/app-debug.apk
-Installing build/app/outputs/flutter-apk/app-debug.apk...          319ms
-00:00 +0: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/integration_test/r3_test.dart: R3: camarero, cuenta sin pedidos y cuenta con pedido enviado
-CAPTURA:P2_camarero
-  -> docs/semana5/capturas_emulador/emulador_P2_camarero_200.png
-CAPTURA:P7_cuenta
-  -> docs/semana5/capturas_emulador/emulador_P7_cuenta_200.png
-00:17 +1: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/integration_test/r3_test.dart: (tearDownAll)
-00:17 +1: loading /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/integration_test/r2_test.dart
-Running Gradle task 'assembleDebug'...                          
-WARNING: A restricted method in java.lang.System has been called
-WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/Users/javier/.gradle/wrapper/dists/gradle-9.3.1-all/9ot9r568e8zfvvd4mn8rbu1j0/gradle-9.3.1/lib/native-platform-0.22-milestone-29.jar)
-WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
-WARNING: Restricted methods will be blocked in a future release unless native access is enabled
-
-Running Gradle task 'assembleDebug'...                             11,2s
-✓ Built build/app/outputs/flutter-apk/app-debug.apk
-Installing build/app/outputs/flutter-apk/app-debug.apk...          418ms
-00:32 +1: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/integration_test/r2_test.dart: R2: añadir, corregir, deshacer, fallo de envío y reintento
-CAPTURA:P2_anadido
-  -> docs/semana5/capturas_emulador/emulador_P2_anadido_200.png
-CAPTURA:P4_plato_error
-  -> docs/semana5/capturas_emulador/emulador_P4_plato_error_200.png
-CAPTURA:P5_pedido
-  -> docs/semana5/capturas_emulador/emulador_P5_pedido_200.png
-CAPTURA:P5_eliminado
-  -> docs/semana5/capturas_emulador/emulador_P5_eliminado_200.png
-CAPTURA:P5_fallo_envio
-  -> docs/semana5/capturas_emulador/emulador_P5_fallo_envio_200.png
-CAPTURA:P6_envio
-  -> docs/semana5/capturas_emulador/emulador_P6_envio_200.png
-01:10 +2: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/integration_test/r2_test.dart: (tearDownAll)
-01:10 +2: loading /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/integration_test/r1_test.dart
-Running Gradle task 'assembleDebug'...                          
-WARNING: A restricted method in java.lang.System has been called
-WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/Users/javier/.gradle/wrapper/dists/gradle-9.3.1-all/9ot9r568e8zfvvd4mn8rbu1j0/gradle-9.3.1/lib/native-platform-0.22-milestone-29.jar)
-WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
-WARNING: Restricted methods will be blocked in a future release unless native access is enabled
-
-Running Gradle task 'assembleDebug'...                             11,5s
-✓ Built build/app/outputs/flutter-apk/app-debug.apk
-Installing build/app/outputs/flutter-apk/app-debug.apk...          723ms
-01:26 +2: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/integration_test/r1_test.dart: R1: código erróneo, mesa, filtro y detalle de un plato
+Installing build/app/outputs/flutter-apk/app-debug.apk...          214ms
+00:00 +0: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/integration_test/r1_test.dart: R1: código erróneo, mesa, filtro y detalle de un plato
 CAPTURA:P1_acceso
   -> docs/semana5/capturas_emulador/emulador_P1_acceso_200.png
 CAPTURA:P1_error
@@ -61,5 +21,45 @@ CAPTURA:P2_carta_filtrada
   -> docs/semana5/capturas_emulador/emulador_P2_carta_filtrada_200.png
 CAPTURA:P4_plato
   -> docs/semana5/capturas_emulador/emulador_P4_plato_200.png
-01:58 +3: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/integration_test/r1_test.dart: (tearDownAll)
-01:59 +3: All tests passed!
+00:33 +1: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/integration_test/r1_test.dart: (tearDownAll)
+00:33 +1: loading /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/integration_test/r2_test.dart
+Running Gradle task 'assembleDebug'...                          
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/Users/javier/.gradle/wrapper/dists/gradle-9.3.1-all/9ot9r568e8zfvvd4mn8rbu1j0/gradle-9.3.1/lib/native-platform-0.22-milestone-29.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Running Gradle task 'assembleDebug'...                              8,1s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          186ms
+00:43 +1: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/integration_test/r2_test.dart: R2: añadir, corregir, deshacer, fallo de envío y reintento
+CAPTURA:P2_anadido
+  -> docs/semana5/capturas_emulador/emulador_P2_anadido_200.png
+CAPTURA:P4_plato_error
+  -> docs/semana5/capturas_emulador/emulador_P4_plato_error_200.png
+CAPTURA:P5_pedido
+  -> docs/semana5/capturas_emulador/emulador_P5_pedido_200.png
+CAPTURA:P5_eliminado
+  -> docs/semana5/capturas_emulador/emulador_P5_eliminado_200.png
+CAPTURA:P5_fallo_envio
+  -> docs/semana5/capturas_emulador/emulador_P5_fallo_envio_200.png
+CAPTURA:P6_envio
+  -> docs/semana5/capturas_emulador/emulador_P6_envio_200.png
+01:21 +2: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/integration_test/r2_test.dart: (tearDownAll)
+01:21 +2: loading /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/integration_test/r3_test.dart
+Running Gradle task 'assembleDebug'...                          
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/Users/javier/.gradle/wrapper/dists/gradle-9.3.1-all/9ot9r568e8zfvvd4mn8rbu1j0/gradle-9.3.1/lib/native-platform-0.22-milestone-29.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Running Gradle task 'assembleDebug'...                              6,0s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          197ms
+01:29 +2: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/integration_test/r3_test.dart: R3: camarero, cuenta sin pedidos y cuenta con pedido enviado
+CAPTURA:P2_camarero
+  -> docs/semana5/capturas_emulador/emulador_P2_camarero_200.png
+CAPTURA:P7_cuenta
+  -> docs/semana5/capturas_emulador/emulador_P7_cuenta_200.png
+01:47 +3: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/integration_test/r3_test.dart: (tearDownAll)
+01:47 +3: All tests passed!

@@ -91,10 +91,17 @@ Para el 200 %, antes `adb shell settings put system font_scale 2.0` y al acabar 
 | `test/accesibilidad_test.dart` | Accessibility Guideline API (targets de 48 × 48, etiquetas y contraste) al 100 % y al 200 %, sin texto cortado y con la fuente Atkinson Hyperlegible |
 | `test/semantica_test.dart` | Orden de lectura, nombre, rol y estado de cada control, regiones vivas y correcciones de la prueba con TalkBack |
 | `test/memoria_v4_test.dart` | Que la app coincide con la memoria v4 y el prototipo: carta de 12 platos, opciones, vibración, texto mínimo de 14 px, bloque de mesa y «Volver» |
+| `test/auditoria_test.dart` | Correcciones de la auditoría: foco al título, sin lectura doble, importes en voz, iconos, «Desmarcar todo», bloque inferior al 200 % y hallazgos de TalkBack y de las pruebas con personas |
+| `test/pruebas_tecnicas_test.dart` | PR07 (bloque de mesa), PR09 (errores sin perder datos), PR12 (envío único) y PR15 (filtro e importes) |
 | `test/capturas_test.dart` | Capturas golden al 100 % y al 200 % (etiqueta `capturas`) |
-| `integration_test/` | R1, R2 y R3 con la app real en el dispositivo |
+| `integration_test/` | R1, R2 y R3 con la app real en el dispositivo, PR06 (solo pulsaciones) y PR14 (tiempos de respuesta) |
 
 `flutter test` deja en `test/salida/` el orden de lectura esperado de P2, P3 y P4, para compararlo con TalkBack.
+
+## Auditoría
+
+- [`docs/semana5/auditoria.md`](docs/semana5/auditoria.md): correcciones, TalkBack en R2 y R3 y pruebas técnicas PR06–PR15, con resultados.
+- [`docs/semana5/pruebas_personas.md`](docs/semana5/pruebas_personas.md): pruebas U01 (65 años o más, texto al 200 %), U03 (una sola mano) y repetición del primer clic de T1 y T2.
 
 ## Estructura
 
@@ -116,4 +123,6 @@ Para el 200 %, antes `adb shell settings put system font_scale 2.0` y al acabar 
 - **Texto:** no se fija `textScaler`. Con texto grande, la cabecera se desplaza con el contenido y las fases se apilan. Ningún texto mide menos de 14 px.
 - **Errores:** empiezan por «Error:», llevan icono y explican cómo corregirlos. El fallo de envío se muestra en Mi pedido sin perder el pedido.
 - **Resultados de cada acción:** se ven y se anuncian sin mover el foco, en el bloque fijo inferior. Avisar al camarero también vibra.
+- **TalkBack:** al entrar en una pantalla, el foco va al título; los importes y cantidades se leen con «euros» y «por».
+- **Iconos:** crecen con el texto, hasta 1,75×.
 - **Más detalle:** las decisiones y lo encontrado en la prueba con TalkBack están en `docs/semana5/revision_fase2.md` y `docs/semana5/registro_talkback.md`.

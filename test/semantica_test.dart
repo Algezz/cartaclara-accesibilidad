@@ -24,7 +24,7 @@ void main() {
         [for (final (i, l) in orden.indexed) '${i + 1}. $l'].join('\n'));
 
     int pos(String texto) => orden.indexWhere((l) => l.contains(texto));
-    // Título con el número de mesa como valor, en primer lugar.
+    // Título con el número de mesa en la etiqueta, en primer lugar.
     expect(pos('Carta, Mesa 12 · encabezado'), 0);
     expect(pos('Carta'), lessThan(pos('Filtrar la carta')));
     expect(pos('Filtrar la carta'), lessThan(pos('Entrantes')));

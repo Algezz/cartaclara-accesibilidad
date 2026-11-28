@@ -6,10 +6,12 @@
 #   tool/capturas_emulador.sh docs/semana5/capturas_emulador 100
 #   tool/capturas_emulador.sh docs/semana5/capturas_emulador 200 integration_test/r2_test.dart
 set -euo pipefail
-salida="$1"; sufijo="$2"; objetivo="${3:-integration_test}"
+salida="$1"; sufijo="$2"
+# Por defecto, los tres recorridos (PR06 y PR14 se ejecutan aparte, con el texto normal).
+objetivos=("${@:3}"); [ ${#objetivos[@]} -eq 0 ] && objetivos=(integration_test/r1_test.dart integration_test/r2_test.dart integration_test/r3_test.dart)
 adb="${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb"
 mkdir -p "$salida"
-flutter test "$objetivo" -d emulator-5554 --dart-define=CAPTURAS=true --reporter expanded 2>&1 |
+flutter test "${objetivos[@]}" -d emulator-5554 --dart-define=CAPTURAS=true --reporter expanded 2>&1 |
   while IFS= read -r linea; do
     printf '%s\n' "$linea"
     if [[ "$linea" =~ CAPTURA:([A-Za-z0-9_]+) ]]; then

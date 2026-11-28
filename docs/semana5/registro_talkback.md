@@ -7,7 +7,7 @@ Semana 5, punto 7 del enunciado. Recorrido R1: del acceso a la mesa al detalle d
 > - **Gestos:** deslizar, doble toque y explorar al tocar. En el emulador los mandamos desde su consola (`adb emu event mouse`), que TalkBack recibe como toques reales (`GESTURE_SWIPE_RIGHT detected` en el registro).
 > - **Lo que dice TalkBack:** está copiado del registro detallado de TalkBack (`logcat`, `SpeechControllerImpl: Speaking fragment text=…`).
 > - **Registro y capturas:** `talkback/registro_logcat.md` y una captura por paso en `talkback/paso_*.jpg`. La franja oscura de abajo de cada captura es la «salida de voz» de TalkBack.
-> - **Para la auditoría:** R2 y R3 con TalkBack y comprobar cómo pronuncia la voz los importes («€»).
+> - **Auditoría:** R2 y R3 con TalkBack están en `talkback_R2_R3/`. Los tres puntos abiertos (A1–A3) se corrigieron en la auditoría (`auditoria.md`).
 
 ## Datos de la prueba
 
@@ -48,17 +48,17 @@ En la columna «Anuncia», cada «|» separa los fragmentos que TalkBack manda a
 | 17 | Navegar por encabezados | Salta entre «Carta» y las secciones | No probado con el control de lectura. Las secciones dicen «Encabezado» [27, 31, 37, 40]. El título no, hasta la corrección [v4b] | Ver el paso 9 | Ver el paso 9 |
 | 18 | Final de la carta (sin filtro) | «Llamar al camarero» y «Pedir la cuenta» | «Agua mineral 50 cl… \| Botón…» [41], «**Acciones de la mesa**» [42], «Llamar al camarero \| Botón…» [43] y «Pedir la cuenta \| Botón…» [44] | «Acciones de la mesa» es una parada sin rol ni acción (ruido, punto 3) | Quitada la etiqueta del grupo. Verificado: antes de «Llamar al camarero» ya no aparece [v6] |
 | 19 | Activar «Entrecot de ternera» | Plato y luego «Entrecot de ternera, Mesa 12, encabezado» | «Entrecot de ternera / Sin alérgenos declarados / 18,00 € \| Botón…» [63]. Al activarlo: «Entrecot de ternera, Mesa 12 \| Volver a Carta \| Botón…» [64] | Igual que en el paso 11: foco en «Volver». El título sin «Encabezado» [65] | Ver los pasos 9 y 11 |
-| 20 | Recorrer P4 | Fase, precio, descripción, «Alérgenos, encabezado» y alérgenos | «Fase 1 de 3: Preparar pedido» [66], «18,00 €» [67], «250 g a la plancha.» [68], «Alérgenos \| Encabezado» [69] y «Sin alérgenos declarados.» [70] | No se puede saber si la voz dice «euros» (no se escuchó) | Abierto (K12) |
-| 21 | Volver a la carta | Vuelve a P2 con el filtro activo | «Carta, Mesa 12 \| Entrecot de ternera / … / 18,00 € \| Botón \| Entrecot de ternera / … / 18,00 €» [71] | El foco vuelve al plato, bien, pero se lee dos veces | Abierto |
+| 20 | Recorrer P4 | Fase, precio, descripción, «Alérgenos, encabezado» y alérgenos | «Fase 1 de 3: Preparar pedido» [66], «18,00 €» [67], «250 g a la plancha.» [68], «Alérgenos \| Encabezado» [69] y «Sin alérgenos declarados.» [70] | TalkBack recibía «18,00 €», no «euros» | Corregido en la auditoría: «18,00 euros» (K12) |
+| 21 | Volver a la carta | Vuelve a P2 con el filtro activo | «Carta, Mesa 12 \| Entrecot de ternera / … / 18,00 € \| Botón \| Entrecot de ternera / … / 18,00 €» [71] | El foco vuelve al plato, bien, pero se lee dos veces | Corregido en la auditoría (lectura doble) |
 
 ## Comprobaciones generales
 
 | # | Comprobación | Resultado (logcat) |
 |---|---|---|
-| G1 | Al cambiar de pantalla, ¿el foco va al título o a «Volver»? (A07) | TalkBack lee el título de la pantalla y deja el foco en el primer elemento: «Volver…» en P3 y P4 [48, 64] y el filtro en P2 [26]. **No va al título**, como decía la memoria v4 (A07), pero el título siempre se oye |
+| G1 | Al cambiar de pantalla, ¿el foco va al título o a «Volver»? (A07) | TalkBack lee el título de la pantalla y deja el foco en el primer elemento: «Volver…» en P3 y P4 [48, 64] y el filtro en P2 [26]. **No iba al título**, como decía la memoria v4 (A07). Corregido en la auditoría: ahora el foco va al título |
 | G2 | ¿Algún elemento que no diga qué es o qué hace? (A01) | «Acciones de la mesa» [42]: corregido. Todos los botones, casillas y el campo dicen su rol |
-| G3 | ¿Algún icono o decoración que se lea y sobre? (punto 3) | No se leyó ningún icono. Ruido encontrado: «Acciones de la mesa» (corregido) y la lectura doble al volver a una pantalla (abierto) |
-| G4 | ¿Los importes se entienden («8,50 euros»)? (K12) | TalkBack manda «8,50 €» a la voz. Cómo lo pronuncia no se ha podido comprobar |
+| G3 | ¿Algún icono o decoración que se lea y sobre? (punto 3) | No se leyó ningún icono. Ruido encontrado: «Acciones de la mesa» (corregido) y la lectura doble al volver a una pantalla (corregida en la auditoría) |
+| G4 | ¿Los importes se entienden («8,50 euros»)? (K12) | TalkBack recibía «8,50 €». Corregido en la auditoría: ahora recibe «8,50 euros» |
 | G5 | ¿Algún paso que no se pueda hacer sin ver la pantalla? | Ninguno: R1 se completó solo con gestos de TalkBack |
 
 ## Problemas encontrados y correcciones
@@ -70,9 +70,9 @@ En la columna «Anuncia», cada «|» separa los fragmentos que TalkBack manda a
 | T3 | 13 | Al marcar un alérgeno no se anunciaba cuántos platos quedan | Media | Región viva en «Mostrar N platos» | `filtro_screen.dart`. Test sem «TalkBack: en P3 el recuento… es región viva» |
 | T4 | 15 | «1 activos» | Baja | «1 filtro activo» / «N filtros activos» | `carta_screen.dart`. Test sem «TalkBack: el filtro dice «1 filtro activo»…» |
 | T5 | 1 | La app se anunciaba como «cartaclara» | Baja | `android:label="CartaClara"`. `android/` no está en el repo: el README lo indica tras `flutter create` | Manifiesto local y README. Sin test automático |
-| A1 | 11, 19 | El foco va a «Volver» y no al título al cambiar de pantalla (A07) | Baja | **Abierto** (semana 6). El título se oye siempre como título de la ventana | — |
-| A2 | 15, 21 | Al volver a una pantalla, el elemento con foco se lee dos veces | Baja | **Abierto** (semana 6) | — |
-| A3 | 20 | Pronunciación de los importes («€» o «euros») | Baja | **Abierto**: hay que comprobarlo de oído con una persona | — |
+| A1 | 11, 19 | El foco iba a «Volver» y no al título al cambiar de pantalla (A07) | Baja | **Corregido en la auditoría:** el título recibe el foco | `cc_widgets.dart` · `auditoria_test` «A07…» |
+| A2 | 15, 21 | Al volver a una pantalla, el elemento con foco se leía dos veces | Baja | **Corregido en la auditoría:** el título ya no nombra la ruta | `cc_widgets.dart` · `auditoria_test` «Lectura doble…» |
+| A3 | 20 | Los importes llegaban a la voz como «€» | Baja | **Corregido en la auditoría:** etiqueta hablada «euros» y «por» | `demo_data.dart`, `cc_widgets.dart` · `auditoria_test` «Importes y cantidades en voz…» |
 
 Artefactos de la prueba, que no son de la app:
 - En el paso 64, TalkBack deletreó «Volver a Carta» al revés: es un efecto de los toques inyectados durante la transición de pantalla.

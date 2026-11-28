@@ -1,0 +1,101 @@
+00:00 +0: loading /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart
+00:00 +0: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: (setUpAll)
+00:00 +1: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: (setUpAll)
+00:00 +1: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: P2 Carta: el orden de lectura sigue la lógica de la pantalla
+00:00 +2: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: P2 Carta: el orden de lectura sigue la lógica de la pantalla
+00:00 +2: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/pruebas_tecnicas_test.dart: PR07: el bloque de mesa está en el mismo sitio y orden en P2 y P4–P7
+PR07 /carta llamar=Rect.fromLTRB(58.0, 712.0, 158.0, 752.0) cuenta=Rect.fromLTRB(228.0, 712.0, 328.0, 752.0)
+00:00 +3: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P1_acceso al 100 %
+00:00 +4: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/pruebas_tecnicas_test.dart: PR07: el bloque de mesa está en el mismo sitio y orden en P2 y P4–P7
+00:00 +5: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/pruebas_tecnicas_test.dart: PR07: el bloque de mesa está en el mismo sitio y orden en P2 y P4–P7
+PR07 /plato llamar=Rect.fromLTRB(58.0, 712.0, 158.0, 752.0) cuenta=Rect.fromLTRB(228.0, 712.0, 328.0, 752.0)
+00:00 +6: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/pruebas_tecnicas_test.dart: PR07: el bloque de mesa está en el mismo sitio y orden en P2 y P4–P7
+PR07 /pedido llamar=Rect.fromLTRB(58.0, 712.0, 158.0, 752.0) cuenta=Rect.fromLTRB(228.0, 712.0, 328.0, 752.0)
+PR07 /envio llamar=Rect.fromLTRB(58.0, 712.0, 158.0, 752.0) cuenta=Rect.fromLTRB(228.0, 712.0, 328.0, 752.0)
+00:00 +7: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/pruebas_tecnicas_test.dart: PR07: el bloque de mesa está en el mismo sitio y orden en P2 y P4–P7
+PR07 /cuenta llamar=Rect.fromLTRB(58.0, 712.0, 158.0, 752.0) cuenta=Rect.fromLTRB(228.0, 712.0, 328.0, 752.0)
+00:00 +8: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/memoria_v4_test.dart: 2 · La hamburguesa tiene acompañamiento opcional con «Sin extras» por defecto
+00:00 +9: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P1_error al 100 %
+00:00 +10: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P1_error al 100 %
+00:00 +11: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/auditoria_test.dart: Regiones vivas: «Mostrar N platos» y «Cantidad» solo se anuncian al cambiar, no al entrar
+00:00 +12: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/auditoria_test.dart: Regiones vivas: «Mostrar N platos» y «Cantidad» solo se anuncian al cambiar, no al entrar
+00:00 +13: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/auditoria_test.dart: Regiones vivas: «Mostrar N platos» y «Cantidad» solo se anuncian al cambiar, no al entrar
+00:00 +14: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/auditoria_test.dart: Regiones vivas: «Mostrar N platos» y «Cantidad» solo se anuncian al cambiar, no al entrar
+00:00 +15: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/auditoria_test.dart: Regiones vivas: «Mostrar N platos» y «Cantidad» solo se anuncian al cambiar, no al entrar
+00:00 +16: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/pruebas_tecnicas_test.dart: PR12: con fallo de envío y doble pulsación no se duplica el pedido
+00:00 +17: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/memoria_v4_test.dart: 7 · Ningún texto de P2, P4 y P5 se dibuja por debajo de 14 px
+00:01 +17: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/pruebas_tecnicas_test.dart: PR15: con cualquier filtro (1 o 2 alérgenos) nunca se muestran platos con el alérgeno, trazas o sin información
+PR15 combinaciones=105
+00:01 +18: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/memoria_v4_test.dart: 7 · Ningún texto de P2, P4 y P5 se dibuja por debajo de 14 px
+00:01 +19: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/memoria_v4_test.dart: 7 · Ningún texto de P2, P4 y P5 se dibuja por debajo de 14 px
+00:01 +20: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/memoria_v4_test.dart: 7 · Ningún texto de P2, P4 y P5 se dibuja por debajo de 14 px
+00:01 +21: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: Volver nombra la pantalla de destino
+00:01 +22: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: Volver nombra la pantalla de destino
+00:01 +23: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P4_plato_error al 100 %
+00:01 +24: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P4_plato_error al 100 %
+00:01 +25: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/pruebas_tecnicas_test.dart: PR09: tras el error del punto se conservan la cantidad y el acompañamiento elegidos
+00:01 +26: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/pruebas_tecnicas_test.dart: PR09: tras el error del punto se conservan la cantidad y el acompañamiento elegidos
+00:01 +27: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/pruebas_tecnicas_test.dart: PR09: tras el error del punto se conservan la cantidad y el acompañamiento elegidos
+00:01 +28: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/pruebas_tecnicas_test.dart: PR09: tras el error del punto se conservan la cantidad y el acompañamiento elegidos
+00:01 +29: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/pruebas_tecnicas_test.dart: PR09: tras el error del punto se conservan la cantidad y el acompañamiento elegidos
+00:01 +30: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/memoria_v4_test.dart: 8 · Bloque de mesa en P2 y P4–P7, y no en P1 ni P3
+00:01 +31: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/memoria_v4_test.dart: 8 · Bloque de mesa en P2 y P4–P7, y no en P1 ni P3
+00:01 +32: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: P4: − y + nombran el plato y se desactivan en 1 y en 9
+00:01 +33: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: P4: − y + nombran el plato y se desactivan en 1 y en 9
+00:01 +34: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: P4: − y + nombran el plato y se desactivan en 1 y en 9
+00:01 +35: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/memoria_v4_test.dart: 9 · «Volver» nombra el destino; la carta no tiene «Volver»
+00:01 +36: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/memoria_v4_test.dart: 9 · «Volver» nombra el destino; la carta no tiene «Volver»
+00:01 +37: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/memoria_v4_test.dart: 9 · «Volver» nombra el destino; la carta no tiene «Volver»
+00:01 +38: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/memoria_v4_test.dart: 9 · «Volver» nombra el destino; la carta no tiene «Volver»
+00:01 +39: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P1_acceso al 200 %
+00:01 +40: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/semantica_test.dart: P4: el acompañamiento es opcional, empieza en «Sin extras» y suma 1,50 € (RF04)
+00:01 +41: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/auditoria_test.dart: R3: pulsar otra vez «Camarero avisado» lo recuerda, y cancelar se anuncia y enfoca «Llamar»
+00:01 +42: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P1_error al 200 %
+00:01 +43: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/capturas_test.dart: Captura P1_error al 200 %
+00:01 +44: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/auditoria_test.dart: R2: al 200 % y con «Añadido al pedido», los botones del bloque inferior se ven enteros
+00:01 +45: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:01 +46: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:01 +47: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:01 +48: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:01 +49: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:01 +50: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:01 +51: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:01 +52: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:02 +53: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:02 +54: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:02 +55: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:02 +56: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:02 +57: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:02 +58: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:02 +59: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:02 +60: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:02 +61: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:02 +62: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:02 +63: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:02 +64: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: P1 → P2: el código erróneo muestra el error y conserva el texto
+00:02 +65: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/accesibilidad_test.dart: Guidelines en /
+00:02 +66: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R1: filtrar por alérgenos y volver a la carta
+00:02 +67: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R1: filtrar por alérgenos y volver a la carta
+00:02 +68: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R1: filtrar por alérgenos y volver a la carta
+00:02 +69: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/accesibilidad_test.dart: Guidelines en /plato
+00:02 +70: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: el punto obligatorio muestra un error con texto
+00:02 +71: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: el punto obligatorio muestra un error con texto
+00:02 +72: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: el punto obligatorio muestra un error con texto
+00:02 +73: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: el punto obligatorio muestra un error con texto
+00:02 +74: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/accesibilidad_test.dart: /carta sigue siendo operable con texto al 200 %
+00:02 +75: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R3: pedir la cuenta sin pedidos enviados no registra solicitud
+00:02 +76: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R3: pedir la cuenta sin pedidos enviados no registra solicitud
+00:02 +77: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/accesibilidad_test.dart: /plato sigue siendo operable con texto al 200 %
+00:02 +78: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R3: llamar al camarero confirma en la misma pantalla
+00:02 +79: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/accesibilidad_test.dart: /pedido sigue siendo operable con texto al 200 %
+00:02 +80: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: si el envío falla, el pedido se conserva y se puede reintentar
+00:02 +81: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: si el envío falla, el pedido se conserva y se puede reintentar
+00:02 +82: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: si el envío falla, el pedido se conserva y se puede reintentar
+00:02 +83: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: si el envío falla, el pedido se conserva y se puede reintentar
+00:02 +84: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2: si el envío falla, el pedido se conserva y se puede reintentar
+00:02 +85: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/accesibilidad_test.dart: /pedido: todo el texto usa Atkinson Hyperlegible (19.2)
+00:02 +86: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2 completo: carta → plato → pedido → envío
+00:02 +87: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2 completo: carta → plato → pedido → envío
+00:02 +88: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R2 completo: carta → plato → pedido → envío
+00:03 +89: /Users/javier/Documents/repos/ule/cartaclara-accesibilidad/test/navegacion_test.dart: R3 completo: con pedido enviado, la cuenta queda pedida
+00:03 +90: All tests passed!

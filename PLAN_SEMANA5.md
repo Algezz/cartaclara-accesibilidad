@@ -16,4 +16,6 @@ Decisiones del grupo:
 - El envío simulado tarda 800 ms para poder mostrar y anunciar el estado de carga.
 - Solo Android; iOS y VoiceOver quedan fuera.
 
-Estado final: `flutter analyze` sin incidencias, 69 tests en verde y R1–R3 en verde en el emulador al 100 % y al 200 %.
+Estado final: `flutter analyze` sin incidencias, 90 tests en verde y R1–R3 en verde en el emulador al 100 % y al 200 %.
+
+Auditoría (28–30/11/2026): las seis correcciones del apartado 27, TalkBack en R2 y R3, PR06–PR15 y las pruebas con personas U01, U03 y T1/T2. Detalle en `docs/semana5/auditoria.md` y `docs/semana5/pruebas_personas.md`.

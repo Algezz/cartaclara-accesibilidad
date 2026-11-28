@@ -42,7 +42,7 @@ Leyenda de la columna «Prueba»:
 | 2 · Widget estándar | P3: `CheckboxListTile` da nombre, rol de casilla y estado sin código adicional | sem «P3 Filtro: CheckboxListTile…» |
 | 2 · Widget estándar | P1: `TextField` con `InputDecoration` incluye el error en la semántica del campo («Código de mesa, 12», con la pista «Error: El código debe tener 4 cifras…») | sem «P1: el error del código forma parte del campo» |
 | 2 · `Semantics` explícito | P2: `MergeSemantics` + `Semantics(button: true)` en la fila de plato, para una sola parada con nombre, alérgenos, precio y rol | sem «P2 Carta: cada plato es una sola parada…» |
-| 2 · `Semantics` explícito | El título lleva el número de mesa como valor (`header`, `namesRoute`). «Mesa 12» se lee una vez | sem «P2 Carta: el orden de lectura…» |
+| 2 · `Semantics` explícito | El título lleva el número de mesa en la etiqueta («Carta, Mesa 12»), con `header` y `headingLevel: 1`. «Mesa 12» se lee una vez | sem «P2 Carta: el orden de lectura…» |
 | 3 · Orden | P2: título, filtro, secciones con sus platos, barra del pedido y acciones de mesa | `test/salida/orden_lectura_P2_carta.txt` |
 | 5 · Targets | Pautas de Android, iOS y etiquetas, más contraste, en 6 pantallas al 100 % y ahora también al 200 % | acc «Guidelines en …» |
 | 6 · Error | P1 (código), P4 (punto obligatorio) y P5 (envío) empiezan por «Error:», con icono, texto que explica cómo corregir y anuncio por región viva | cap `P1_error_*`, `P4_plato_error_*` |
@@ -95,17 +95,16 @@ Revisión del grupo, aplicada el 24/11 salvo el punto 4. Tests en `test/memoria_
 | 10 | Solo TalkBack en Android, sin iOS | Ya se cumplía (no hay `ios/`). README actualizado | `README.md` | — |
 | 11 | README con el enlace al repo y cómo ejecutar la app y los tests | Hecho | `README.md` | — |
 
-## Queda para comprobar con TalkBack (fase 4) o para la semana 6
+## Puntos que quedaron para la auditoría (cerrados)
 
-1. ~~**P1:** el error puede oírse dos veces~~. Comprobado en la fase 4: se oye una sola vez.
-2. ~~**«Acciones de la mesa»:**~~ era ruido. Corregido en la fase 4 (#22).
-3. **Regiones vivas en Android 16:** en R1 se comprobó que se leen el error de P1 y el recuento de P3 sin mover el foco. Quedan sin probar con TalkBack los mensajes de R2 y R3 («Añadido al pedido», «Enviando…», «Camarero avisado», «Eliminado») (A08).
-4. **Cambio de pantalla (A07):** comprobado en la fase 4. TalkBack lee el título como título de la ventana, pero el foco va al primer elemento («Volver»), no al título. Abierto (A1 de `registro_talkback.md`).
-5. **Símbolo «×»:** cómo lo lee TalkBack en «1 × Croquetas», y si los importes se leen como «euros» (K12).
-6. **P2 y P5 al 200 %:** el bloque inferior ocupa hasta el 45 % de la pantalla.
-   - En P2, de la carta solo se ve el filtro.
-   - En P5, con un mensaje largo (el fallo de envío), «Reintentar el envío» queda debajo del mensaje y hay que desplazar el bloque para llegar a él.
-   - No se pierde nada, porque las dos zonas se desplazan, pero la acción principal puede quedar oculta. Para la semana 6.
-7. **Iconos:** no crecen con el texto. Es un detalle visual, no bloquea nada.
-8. **P3:** no tiene «Desmarcar todo» como el prototipo. Es una función secundaria.
+Todo lo que este apartado dejaba pendiente se cerró en la auditoría (detalle en `auditoria.md`):
+
+1. **P1:** el error se oye una sola vez (comprobado en la fase 4).
+2. **«Acciones de la mesa»:** era ruido; corregido en la fase 4 (#22).
+3. **Regiones vivas en R2 y R3 (A08):** comprobadas con TalkBack en la auditoría; dos casos corregidos («Deshacer» y «Cancelar aviso»).
+4. **Cambio de pantalla (A07):** el foco va ahora al título (auditoría, A1).
+5. **«€» y «×» en voz (K12):** TalkBack dice ahora «euros» y «por» (auditoría, A6).
+6. **Bloque inferior al 200 %:** «Reintentar el envío» va antes del mensaje con texto grande (A3); el bloque puede ocupar hasta el 70 % y el mensaje «Añadido al pedido» se quita al desplazar la carta (hallazgo U01).
+7. **Iconos:** crecen con el texto, hasta 1,75× (A4).
+8. **P3:** tiene «Desmarcar todo» (A5).
 9. **Capturas de P1 con error en el emulador:** sale la barra flotante del teclado del emulador. No es de la app.
