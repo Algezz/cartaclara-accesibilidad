@@ -34,6 +34,9 @@ class _FiltroScreenState extends State<FiltroScreen> {
             value: _borrador.contains(a),
             onChanged: (v) => setState(() { v! ? _borrador.add(a) : _borrador.remove(a); _cambiado = true; }),
             title: Text(a),
+            // El nombre oficial no es el de la calle: quien busca «frutos secos»
+            // dudaba entre este y «Cacahuete» (prueba T1).
+            subtitle: a == 'Frutos de cáscara' ? const Text('Frutos secos: nueces, almendras, avellanas…') : null,
             controlAffinity: ListTileControlAffinity.leading,
           ),
         const SizedBox(height: CcSpace.e3),

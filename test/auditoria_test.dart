@@ -266,4 +266,14 @@ void main() {
     final mas = t.getCenter(find.byTooltip('Añadir uno de Entrecot de ternera'));
     expect(((menos.dx + mas.dx) / 2 - ancho / 2).abs(), lessThan(8));
   });
+
+  testWidgets('T1: «Frutos de cáscara» explica que son los frutos secos, también para TalkBack', (t) async {
+    pantallaMovil(t, altoLogico: 2400);
+    final h = t.ensureSemantics();
+    await t.pumpWidget(CartaClaraApp(estado: mesaDePrueba(), rutaInicial: Rutas.filtro));
+    await t.pumpAndSettle();
+    expect(find.text('Frutos secos: nueces, almendras, avellanas…'), findsOneWidget);
+    expect(ordenDeLectura(t).firstWhere((l) => l.startsWith('Frutos de cáscara')), contains('Frutos secos'));
+    h.dispose();
+  });
 }

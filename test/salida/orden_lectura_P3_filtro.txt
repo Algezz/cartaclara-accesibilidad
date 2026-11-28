@@ -8,7 +8,7 @@
 8. Cacahuete · casilla · sin marcar
 9. Soja · casilla · sin marcar
 10. Leche · casilla · sin marcar
-11. Frutos de cáscara · casilla · sin marcar
-12. Apio · casilla · sin marcar
-13. Mostrar 7 platos · botón
-14. Desmarcar todo · botón
+11. Frutos de cáscara
+Frutos secos: nueces, almendras, avellanas… · casilla · sin marcar
+12. Mostrar 7 platos · botón
+13. Desmarcar todo · botón
