@@ -11,28 +11,59 @@ Carta y pedido accesibles en bares y restaurantes. Práctica final de **Accesibi
 
 Código de mesa de demostración: **4821**.
 
-## Ejecutar la app
+## Cómo probar la app (paso a paso)
 
-Requisitos: Flutter 3.47 o superior y un dispositivo o emulador Android. Está probado con Flutter 3.47.3 en un emulador Pixel con Android 16 (API 36). La accesibilidad se prueba con **TalkBack en Android**; iOS y VoiceOver quedan fuera de esta entrega.
+### 1. Lo que hace falta
 
-La carpeta `android/` no se sube al repositorio: cada integrante la genera con su versión de Flutter, para no fijar versiones de Gradle distintas a las de su SDK. La primera vez:
+- **Flutter 3.47 o superior.** Instalación: <https://docs.flutter.dev/get-started/install>. Comprueba que todo está bien con `flutter doctor`.
+- **Android Studio** con un emulador Android (API 34 o superior), o un móvil Android con la depuración USB activada.
+
+Está probado con Flutter 3.47.3 en un emulador Pixel con Android 16 (API 36). La accesibilidad se prueba con **TalkBack en Android**; iOS y VoiceOver quedan fuera de esta entrega.
+
+### 2. Descargar el código
+
+```bash
+git clone https://github.com/Algezz/cartaclara-accesibilidad.git
+cd cartaclara-accesibilidad
+```
+
+También se puede descargar como ZIP desde el botón **Code → Download ZIP** de esta página.
+
+### 3. Preparar el proyecto (solo la primera vez)
+
+La carpeta `android/` no está en el repositorio: se genera con la versión de Flutter de cada uno, para no fijar versiones de Gradle.
 
 ```bash
 flutter create --platforms=android --org es.unileon.grupoe .
-rm test/widget_test.dart
-sed -i '' 's/android:label="cartaclara"/android:label="CartaClara"/' android/app/src/main/AndroidManifest.xml
 flutter pub get
 ```
 
-- `flutter create` genera `android/` y añade un test de plantilla que hay que borrar.
-- El `sed` pone el nombre de la app que anuncia TalkBack. En Linux, `sed -i` sin las comillas vacías.
-
-Después:
+`flutter create` añade además un test de ejemplo (`test/widget_test.dart`) que no es de este proyecto: bórralo.
 
 ```bash
-flutter run                                  # app normal
-flutter run --dart-define=FALLO_ENVIO=true   # el primer envío del pedido falla (para probar el error y el reintento)
+rm test/widget_test.dart          # macOS y Linux
+del test\widget_test.dart         # Windows
 ```
+
+Opcional: para que TalkBack anuncie el nombre de la app como «CartaClara», cambia `android:label="cartaclara"` por `android:label="CartaClara"` en `android/app/src/main/AndroidManifest.xml`.
+
+### 4. Ejecutar
+
+Arranca el emulador desde Android Studio (Device Manager) o conecta el móvil, y después:
+
+```bash
+flutter run
+```
+
+Al abrirse, escribe el código de mesa **4821**.
+
+Para probar el mensaje de error y el reintento cuando el pedido no se puede enviar:
+
+```bash
+flutter run --dart-define=FALLO_ENVIO=true
+```
+
+Para probar la accesibilidad en el dispositivo: activa TalkBack (Ajustes → Accesibilidad → TalkBack) y, para el texto grande, sube el tamaño de fuente del sistema (Ajustes → Pantalla → Tamaño de fuente).
 
 ## Ejecutar los tests
 
@@ -44,13 +75,15 @@ flutter test --update-goldens --tags capturas   # regenera las capturas al 100 %
 flutter test integration_test -d <dispositivo>  # R1, R2 y R3 en un dispositivo o emulador Android
 ```
 
-Con el emulador arrancado:
+`<dispositivo>` es el identificador que muestra `flutter devices`.
+
+Con el emulador arrancado, este script ejecuta los recorridos y hace capturas reales con `adb exec-out screencap`:
 
 ```bash
 tool/capturas_emulador.sh docs/semana5/capturas_emulador 100
 ```
 
-El script ejecuta los recorridos y hace capturas reales con `adb exec-out screencap`. Para el 200 %, antes `adb shell settings put system font_scale 2.0` y al acabar `1.0`.
+Para el 200 %, antes `adb shell settings put system font_scale 2.0` y al acabar `adb shell settings put system font_scale 1.0`.
 
 | Archivo de test | Qué comprueba |
 |---|---|
@@ -72,20 +105,15 @@ El script ejecuta los recorridos y hace capturas reales con `adb exec-out screen
 | `lib/widgets/cc_widgets.dart` | Estructura de pantalla, mensajes de estado, bloque fijo de mesa y fases del pedido |
 | `lib/screens/` | P1 Acceso · P2 Carta · P3 Filtro · P4 Plato · P5 Mi pedido · P6 Envío · P7 Cuenta |
 | `lib/data/demo_data.dart` | Los 12 platos de demostración del prototipo |
-| `docs/semana5/` | Plan, revisión de la semana 5, prueba con TalkBack, capturas del emulador y salidas de los tests |
+| `docs/semana5/` | Revisión de la semana 5, prueba con TalkBack, orden de lectura, capturas del emulador y salidas de los tests |
 | `assets/fonts/` | Atkinson Hyperlegible (SIL Open Font License 1.1, ver `OFL.txt`) |
 
 ## Decisiones de accesibilidad
 
-- **Controles:**
-  - widgets estándar siempre que se puede (`CheckboxListTile`, `RadioListTile`, `FilledButton`, `TextField`);
-  - `Semantics` solo donde hace falta: fila de plato en una sola parada, título con encabezado y mesa, y regiones vivas.
+- **Controles:** widgets estándar siempre que se puede (`CheckboxListTile`, `RadioListTile`, `FilledButton`, `TextField`). `Semantics` solo donde hace falta: fila de plato en una sola parada, título con encabezado y mesa, y regiones vivas.
 - **Objetivos táctiles:** al menos 48 × 48 (56 en las acciones principales), separados 8 px o más; «Eliminar», 12 px o más.
 - **Contraste:** medido en toda la paleta, con texto a 4,5:1 o más y componentes a 3:1 o más. El anillo de foco se dibuja por fuera del control.
-- **Texto:**
-  - no se fija `textScaler`;
-  - con texto grande, la cabecera se desplaza con el contenido y las fases se apilan;
-  - ningún texto mide menos de 14 px.
+- **Texto:** no se fija `textScaler`. Con texto grande, la cabecera se desplaza con el contenido y las fases se apilan. Ningún texto mide menos de 14 px.
 - **Errores:** empiezan por «Error:», llevan icono y explican cómo corregirlos. El fallo de envío se muestra en Mi pedido sin perder el pedido.
 - **Resultados de cada acción:** se ven y se anuncian sin mover el foco, en el bloque fijo inferior. Avisar al camarero también vibra.
 - **Más detalle:** las decisiones y lo encontrado en la prueba con TalkBack están en `docs/semana5/revision_fase2.md` y `docs/semana5/registro_talkback.md`.
