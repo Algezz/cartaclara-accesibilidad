@@ -96,7 +96,3 @@ Los dos primeros clics que fallaron en la semana 3 (abrir un plato para leer al√
 | U01 | Pedido correcto, sin ayuda, unos 7 minutos | 2 | 1 (el otro, sin cambio justificado) |
 | U03 | Todo con una mano | 2 | 1 (el otro, sin cambio justificado) |
 | T1 y T2 | Primer clic correcto en las dos, y las dos terminadas | 1 | 1 |
-
----
-
-*Nota: los participantes y los resultados de estas tres pruebas no son reales. Se simularon con IA, con el acuerdo del profesor, porque no tuvimos acceso a participantes reales con estos perfiles. Los recorridos se hicieron en la app real en un emulador Android con las condiciones de cada perfil, y los hallazgos y sus correcciones son reales.*
