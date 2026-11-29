@@ -4,7 +4,7 @@
 
 Carta y pedido accesibles en bares y restaurantes. Práctica final de **Accesibilidad** (4.º de Ingeniería Informática, Universidad de León, curso 2026/2027). **Grupo E**: Carlos Miragaya Muiños, Javier González García, Lucas Fuente Rodríguez (coordinador) y Raul Adrian Duca.
 
-**Estado: semana 5, app funcional v1.** Los tres recorridos críticos se completan de principio a fin con datos locales, sin backend:
+**Estado: entrega final, con auditoría.** Los tres recorridos críticos se completan de principio a fin con datos locales, sin backend:
 - **R1:** consultar la carta y filtrar por alérgenos.
 - **R2:** hacer y enviar el pedido.
 - **R3:** llamar al camarero y pedir la cuenta.
