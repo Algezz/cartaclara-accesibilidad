@@ -25,3 +25,6 @@ ios/Flutter/flutter_export_environment.sh
 android/
 ios/
 .metadata
+# Salidas generadas al ejecutar los tests y el script de capturas
+test/salida/
+capturas_emulador/
