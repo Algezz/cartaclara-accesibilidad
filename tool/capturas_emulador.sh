@@ -3,8 +3,8 @@
 # (adb exec-out screencap) cada vez que un test imprime «CAPTURA:<nombre>».
 #
 # Uso: tool/capturas_emulador.sh <carpeta_salida> <sufijo> [test]
-#   tool/capturas_emulador.sh docs/semana5/capturas_emulador 100
-#   tool/capturas_emulador.sh docs/semana5/capturas_emulador 200 integration_test/r2_test.dart
+#   tool/capturas_emulador.sh capturas_emulador 100
+#   tool/capturas_emulador.sh capturas_emulador 200 integration_test/r2_test.dart
 set -euo pipefail
 salida="$1"; sufijo="$2"
 # Por defecto, los tres recorridos (PR06 y PR14 se ejecutan aparte, con el texto normal).
