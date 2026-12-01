@@ -80,7 +80,7 @@ flutter test integration_test -d <dispositivo>  # R1, R2 y R3 en un dispositivo 
 Con el emulador arrancado, este script ejecuta los recorridos y hace capturas reales con `adb exec-out screencap`:
 
 ```bash
-tool/capturas_emulador.sh docs/semana5/capturas_emulador 100
+tool/capturas_emulador.sh capturas_emulador 100
 ```
 
 Para el 200 %, antes `adb shell settings put system font_scale 2.0` y al acabar `adb shell settings put system font_scale 1.0`.
@@ -98,11 +98,6 @@ Para el 200 %, antes `adb shell settings put system font_scale 2.0` y al acabar 
 
 `flutter test` deja en `test/salida/` el orden de lectura esperado de P2, P3 y P4, para compararlo con TalkBack.
 
-## Auditoría
-
-- [`docs/semana5/auditoria.md`](docs/semana5/auditoria.md): correcciones, TalkBack en R2 y R3 y pruebas técnicas PR06–PR15, con resultados.
-- [`docs/semana5/pruebas_personas.md`](docs/semana5/pruebas_personas.md): pruebas U01 (65 años o más, texto al 200 %), U03 (una sola mano) y repetición del primer clic de T1 y T2.
-
 ## Estructura
 
 | Ruta | Contenido |
@@ -112,7 +107,8 @@ Para el 200 %, antes `adb shell settings put system font_scale 2.0` y al acabar 
 | `lib/widgets/cc_widgets.dart` | Estructura de pantalla, mensajes de estado, bloque fijo de mesa y fases del pedido |
 | `lib/screens/` | P1 Acceso · P2 Carta · P3 Filtro · P4 Plato · P5 Mi pedido · P6 Envío · P7 Cuenta |
 | `lib/data/demo_data.dart` | Los 12 platos de demostración del prototipo |
-| `docs/semana5/` | Revisión de la semana 5, prueba con TalkBack, orden de lectura, capturas del emulador y salidas de los tests |
+| `test/` e `integration_test/` | Tests de widgets, capturas golden de referencia (`test/capturas/`) y pruebas en el dispositivo |
+| `tool/capturas_emulador.sh` | Capturas reales en el emulador durante los recorridos |
 | `assets/fonts/` | Atkinson Hyperlegible (SIL Open Font License 1.1, ver `OFL.txt`) |
 
 ## Decisiones de accesibilidad
@@ -125,4 +121,3 @@ Para el 200 %, antes `adb shell settings put system font_scale 2.0` y al acabar 
 - **Resultados de cada acción:** se ven y se anuncian sin mover el foco, en el bloque fijo inferior. Avisar al camarero también vibra.
 - **TalkBack:** al entrar en una pantalla, el foco va al título; los importes y cantidades se leen con «euros» y «por».
 - **Iconos:** crecen con el texto, hasta 1,75×.
-- **Más detalle:** las decisiones y lo encontrado en la prueba con TalkBack están en `docs/semana5/revision_fase2.md` y `docs/semana5/registro_talkback.md`.
